@@ -20,6 +20,7 @@ class TestoTemplateWhatsapp
         '{compagnia}' => 'AXA',
         '{targa}' => 'AB123CD',
         '{giorni_in_stato}' => '7',
+        '{rubrica.studio_peritale}' => 'Studio Peritale Bianchi',
         '{data_scadenza}' => '30/11/2026',
     ];
 

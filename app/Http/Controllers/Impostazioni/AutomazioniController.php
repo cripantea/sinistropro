@@ -192,7 +192,7 @@ class AutomazioniController extends Controller
 
         // Dati usati nel testo ma vuoti in questo sinistro (es. perizia non ancora fissata).
         $testo = $automazione->message_template.' '.$automazione->subject;
-        $etichette = AutomationPlanner::VARIABILI_PRATICA + collect($tenant->getCustomFieldsSchema())->mapWithKeys(fn ($f) => ['{campi_custom.'.$f['name'].'}' => $f['label']])->all();
+        $etichette = AutomationPlanner::variabiliPratica($tenant->id) + collect($tenant->getCustomFieldsSchema())->mapWithKeys(fn ($f) => ['{campi_custom.'.$f['name'].'}' => $f['label']])->all();
         $piano['mancanti'] = collect($etichette)
             ->filter(function ($etichetta, $codice) use ($testo, $planner, $pratica) {
                 if ($codice === '{nome_cliente}' || ! str_contains($testo, $codice)) {
@@ -226,7 +226,7 @@ class AutomazioniController extends Controller
             'contatti' => Contatto::where('tenant_id', $tenant->id)->where('is_active', true)->orderBy('nome')->get(['id', 'nome', 'email', 'telefono', 'tags'])
                 ->map(fn ($c) => ['id' => $c->id, 'nome' => $c->nome, 'email' => $c->email, 'telefono' => $c->telefono, 'tags' => $c->tags ?? []])->all(),
             'categorie' => $tenant->categorieDocumenti()->where('is_enabled', true)->map(fn ($c) => ['id' => $c['id'], 'name' => $c['name']])->values()->all(),
-            'variabiliPratica' => collect(AutomationPlanner::VARIABILI_PRATICA)->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values()
+            'variabiliPratica' => collect(AutomationPlanner::variabiliPratica($tenant->id))->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values()
                 ->merge(collect($tenant->getCustomFieldsSchema())->map(fn ($f) => ['codice' => '{campi_custom.'.$f['name'].'}', 'etichetta' => $f['label']]))->all(),
             'variabiliCliente' => collect(AutomationPlanner::VARIABILI_CLIENTE)->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values()
                 ->merge(collect($tenant->getClienteCustomFieldsSchema())->map(fn ($f) => ['codice' => '{cliente.'.$f['name'].'}', 'etichetta' => $f['label']]))->all(),

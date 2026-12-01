@@ -31,7 +31,7 @@ class WhatsappTemplateController extends Controller
         return Inertia::render('Impostazioni/WhatsappTemplate', [
             'templates' => WhatsappTemplate::where('tenant_id', $tenant->id)->orderBy('name')->get()->map->perUi(),
             'collegato' => $this->collegato($tenant),
-            'variabili' => collect(AutomationPlanner::VARIABILI_PRATICA)->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values()
+            'variabili' => collect(AutomationPlanner::variabiliPratica($tenant->id))->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values()
                 ->merge(collect($tenant->getCustomFieldsSchema())->map(fn ($f) => ['codice' => '{campi_custom.'.$f['name'].'}', 'etichetta' => $f['label']]))->all(),
             'usati' => Automation::where('tenant_id', $tenant->id)->whereNotNull('whatsapp_template_id')->get(['id', 'name', 'whatsapp_template_id'])
                 ->groupBy('whatsapp_template_id')->map(fn ($l) => $l->pluck('name'))->all(),

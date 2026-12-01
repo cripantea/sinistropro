@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Calcola COSA farebbe un'automazione (messaggio compilato, destinatari, CC, documenti)
@@ -200,6 +201,25 @@ class AutomationPlanner
         '{nome_tenant}'    => 'Nome dell\'agenzia',
     ];
 
+    /**
+     * Categorie della rubrica usabili nei messaggi come {rubrica.studio_peritale} (il nome di chi è scelto
+     * nel sinistro). Solo per le agenzie che le hanno in config/agenzie.php.
+     *
+     * @return array<string, string> codice => etichetta
+     */
+    public static function variabiliRubrica(int $tenantId): array
+    {
+        return collect(config("agenzie.{$tenantId}.variabili_rubrica", []))
+            ->mapWithKeys(fn ($categoria) => ['{rubrica.'.Str::slug($categoria, '_').'}' => Str::ucfirst($categoria)])
+            ->all();
+    }
+
+    /** Variabili dei sinistri per un'agenzia: quelle di tutti più quelle della sua rubrica. */
+    public static function variabiliPratica(int $tenantId): array
+    {
+        return self::VARIABILI_PRATICA + self::variabiliRubrica($tenantId);
+    }
+
     public function compilePratica(string $template, Pratica $pratica, ?string $recipientName, ?string $statusName = null): string
     {
         $ispezione = $pratica->relationLoaded('ispezioni') ? $pratica->ispezioni->first() : $pratica->ispezioni()->latest()->first();
@@ -219,6 +239,14 @@ class AutomationPlanner
 
         foreach ($pratica->custom_fields ?? [] as $key => $value) {
             $replacements["{campi_custom.{$key}}"] = \App\Support\Formato::valore($value);
+        }
+
+        // Nessuno scelto nel sinistro: vuoto, mai il codice nel messaggio.
+        foreach (config("agenzie.{$pratica->tenant_id}.variabili_rubrica", []) as $categoria) {
+            $codice = '{rubrica.'.Str::slug($categoria, '_').'}';
+            if (str_contains($template, $codice)) {
+                $replacements[$codice] = (string) $this->contattoCategoria($pratica, $categoria)?->nome;
+            }
         }
 
         return str_replace(array_keys($replacements), array_values($replacements), $template);
@@ -404,10 +432,16 @@ class AutomationPlanner
     }
 
     /** Contatto della rubrica scelto nel sinistro per quella categoria (es. lo studio peritale). */
-    private function resolveCategoria(Pratica $pratica, string $categoria): ?array
+    private function contattoCategoria(Pratica $pratica, string $categoria): ?Contatto
     {
         $id = ($pratica->contatti ?? [])[Contatto::normalizeTag($categoria)] ?? null;
-        $c = $id ? Contatto::acrossAllTenants()->where('tenant_id', $pratica->tenant_id)->where('is_active', true)->find($id) : null;
+
+        return $id ? Contatto::acrossAllTenants()->where('tenant_id', $pratica->tenant_id)->where('is_active', true)->find($id) : null;
+    }
+
+    private function resolveCategoria(Pratica $pratica, string $categoria): ?array
+    {
+        $c = $this->contattoCategoria($pratica, $categoria);
 
         // Nessuno scelto: si segnala come destinatario senza recapito, così in conferma si vede.
         return ['email' => $c?->email, 'phone' => $c?->telefono, 'name' => $c?->nome ?? ucfirst($categoria).' (non scelto nel sinistro)'];

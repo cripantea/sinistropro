@@ -2,6 +2,11 @@
 
 // Personalizzazioni chieste da una sola agenzia, per id tenant.
 return [
+    // Assiponte
+    10 => [
+        // Categorie della rubrica usabili come dato nei messaggi: {rubrica.studio_peritale} = nome di chi è scelto nel sinistro.
+        'variabili_rubrica' => ['studio peritale'],
+    ],
     // Infortunistica Milano (Carlo La Vecchia)
     11 => [
         // Pacchetto PDF: seconda riga con il liquidatore del sinistro (telefono, email).

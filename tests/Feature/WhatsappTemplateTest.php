@@ -163,3 +163,29 @@ test('il pulsante Salva di perito e carrozzeria nella scheda non dà più errore
         ->assertRedirect("/pratiche/{$this->pratica->id}")->assertSessionHas('success');
     expect($this->pratica->ispezioni()->first()->perito_contatto_id)->toBe($perito->id);
 });
+
+test('lo studio peritale scelto nel sinistro si usa nei messaggi, solo per l\'agenzia che lo ha in config', function () {
+    expect(collect(config('agenzie'))->filter(fn ($a) => ! empty($a['variabili_rubrica']))->keys()->all())->toBe([10]);
+    config(['agenzie' => []]);
+
+    $studio = Contatto::create(['tenant_id' => $this->tenant->id, 'nome' => 'Studio Magni', 'tags' => ['studio peritale'], 'is_active' => true]);
+    $altra = Tenant::create(['name' => 'Altra agenzia']);
+    $estraneo = Contatto::create(['tenant_id' => $altra->id, 'nome' => 'Studio Estraneo', 'tags' => ['studio peritale'], 'is_active' => true]);
+    $codice = '{rubrica.studio_peritale}';
+    $planner = app(\App\Services\AutomationPlanner::class);
+
+    // Chi non ce l'ha in config non la vede, anche con lo studio peritale in rubrica.
+    $this->actingAs($this->admin)->get('/impostazioni/automazioni/nuova')
+        ->assertInertia(fn ($p) => $p->where('opzioni.variabiliPratica', fn ($v) => ! collect($v)->contains('codice', $codice)));
+
+    config(["agenzie.{$this->tenant->id}.variabili_rubrica" => ['studio peritale']]);
+    $vede = fn ($v) => (collect($v)->firstWhere('codice', $codice)['etichetta'] ?? null) === 'Studio peritale';
+    $this->get('/impostazioni/automazioni/nuova')->assertInertia(fn ($p) => $p->where('opzioni.variabiliPratica', $vede));
+    $this->get('/impostazioni/whatsapp-template')->assertInertia(fn ($p) => $p->where('variabili', $vede));
+
+    expect($planner->compilePratica("Studio: {$codice}.", $this->pratica->fresh(), null))->toBe('Studio: .');
+    $this->pratica->update(['contatti' => ['studio peritale' => $studio->id]]);
+    expect($planner->compilePratica("Studio: {$codice}.", $this->pratica->fresh(), null))->toBe('Studio: Studio Magni.');
+    $this->pratica->update(['contatti' => ['studio peritale' => $estraneo->id]]);
+    expect($planner->compilePratica("Studio: {$codice}.", $this->pratica->fresh(), null))->toBe('Studio: .');
+});
