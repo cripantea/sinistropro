@@ -84,6 +84,7 @@
               v-if="field.type === 'text' || field.type === 'number'"
               v-model="form.custom_fields[field.name]"
               :type="field.type"
+              :step="field.type === 'number' ? 'any' : undefined"
               :class="inputClass()"
             />
             <DataItaliana

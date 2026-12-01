@@ -93,6 +93,7 @@
               :id="field.name"
               v-model="form.custom_fields[field.name]"
               :type="field.type"
+              :step="field.type === 'number' ? 'any' : undefined"
               :required="field.required"
               class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
               :placeholder="field.label"
