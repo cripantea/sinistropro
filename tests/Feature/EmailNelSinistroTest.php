@@ -84,3 +84,25 @@ test('casella email e WhatsApp si collegano anche quando l\'agenzia è in sola l
     $this->postJson('/whatsapp/embedded-signup', ['waba_id' => 'W', 'phone_number_id' => 'P', 'phone_number' => '+39 1'])->assertStatus(503);
     $this->post('/pratiche', [])->assertSessionHas('error');
 });
+
+test('nel sinistro si vedono anche le email dove il cliente è secondo destinatario o in copia', function () {
+    $this->cliente->update(['email' => 'Anna_B@Example.com; anna@lavoro.it']);
+    $id = $this->tenant->id;
+    $attese = [
+        emailRicevuta($id, 'anna@lavoro.it', 'Dal secondo indirizzo'),
+        emailRicevuta($id, 'perito@studio.it', 'Secondo destinatario', ['to_addresses' => ['x@y.it', 'ANNA_B@example.com']]),
+        emailRicevuta($id, 'perito@studio.it', 'In copia', ['cc_addresses' => ['anna_b@example.com']]),
+    ];
+    emailRicevuta($id, 'perito@studio.it', 'Indirizzo simile', ['cc_addresses' => ['annaxb@example.com', 'gianna_b@example.com']]);
+    emailRicevuta($id, 'perito@studio.it', 'Altro sinistro', ['cc_addresses' => ['anna_b@example.com'], 'pratica_id' => $this->altra->id]);
+    $estranea = Tenant::create(['name' => 'Estranea']);
+    emailRicevuta($estranea->id, 'anna@lavoro.it', 'Di un\'altra agenzia');
+
+    $ids = fn ($p) => collect($this->actingAs($this->admin)->getJson("/pratiche/{$p->id}/email")->assertOk()->json('messages'))->pluck('id')->sort()->values()->all();
+    expect($ids($this->pratica))->toBe(collect($attese)->pluck('id')->sort()->values()->all());
+
+    // Casella dell'agenzia scritta per sbaglio nella scheda cliente: non porta dentro tutta la posta.
+    \App\Models\TenantMailSettings::create(['tenant_id' => $id, 'from_address' => 'sinistri@agenzia.it', 'username' => 'sinistri@agenzia.it', 'is_active' => true]);
+    $this->cliente->update(['email' => 'Sinistri@agenzia.it']);
+    expect($ids($this->pratica))->toBe([]);
+});

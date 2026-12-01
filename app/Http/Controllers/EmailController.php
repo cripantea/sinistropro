@@ -160,16 +160,21 @@ class EmailController extends Controller
     public function perPratica(Pratica $pratica): JsonResponse
     {
         $pratica->loadMissing('cliente');
-        $clienteEmail = strtolower(trim((string) $pratica->cliente?->email));
+        $indirizzi = self::indirizziCliente($pratica);
         $numeri = collect([$pratica->numeroCompagnia()])->filter(fn ($n) => mb_strlen((string) $n) >= 5)->values();
 
         $messaggi = EmailMessage::query()
             // Sempre e solo l'agenzia del sinistro (anche per il superadmin senza agenzia scelta).
             ->where('email_messages.tenant_id', $pratica->tenant_id)
-            ->where(function ($q) use ($pratica, $clienteEmail, $numeri) {
+            ->where(function ($q) use ($pratica, $indirizzi, $numeri) {
                 $q->where('pratica_id', $pratica->id);
-                if ($clienteEmail !== '') {
-                    $q->orWhereHas('thread', fn ($t) => $t->whereRaw('lower(counterpart_email) = ?', [$clienteEmail]));
+                // Il cliente può essere mittente, uno qualsiasi dei destinatari o in copia.
+                foreach ($indirizzi as $indirizzo) {
+                    $like = '%"'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $indirizzo).'"%';
+                    $q->orWhereHas('thread', fn ($t) => $t->whereRaw('lower(counterpart_email) = ?', [$indirizzo]))
+                        ->orWhereRaw('lower(email_messages.from_address) = ?', [$indirizzo])
+                        ->orWhereRaw("lower(cast(email_messages.to_addresses as char)) like ? escape '!'", [$like])
+                        ->orWhereRaw("lower(cast(email_messages.cc_addresses as char)) like ? escape '!'", [$like]);
                 }
                 foreach ($numeri as $n) {
                     $q->orWhere('subject', 'like', '%'.$n.'%');
@@ -223,6 +228,22 @@ class EmailController extends Controller
             'oggetto' => 'Sinistro '.ltrim($pratica->numero, '#').($pratica->cliente?->nome ? ' — '.$pratica->cliente->nome : ''),
             'emailConfigured' => (bool) ($settings && $settings->is_active && $settings->host),
         ]);
+    }
+
+    /**
+     * Indirizzi email del cliente (nella scheda possono essercene più d'uno), esclusa la casella
+     * dell'agenzia: se è stata messa lì, porterebbe nel sinistro tutta la posta.
+     *
+     * @return array<int, string>
+     */
+    private static function indirizziCliente(Pratica $pratica): array
+    {
+        $settings = $pratica->tenant?->mailSettings;
+
+        return collect(preg_split('/[\s;,<>]+/', mb_strtolower((string) $pratica->cliente?->email)))
+            ->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))
+            ->reject(fn ($e) => in_array($e, [mb_strtolower((string) $settings?->from_address), mb_strtolower((string) $settings?->username)], true))
+            ->unique()->values()->all();
     }
 
     /** Dati dell'agenzia in cui si lavora; il superadmin può solo leggere quelli di tutte. */
