@@ -6,6 +6,8 @@ return [
     10 => [
         // Categorie della rubrica usabili come dato nei messaggi: {rubrica.studio_peritale} = nome di chi è scelto nel sinistro.
         'variabili_rubrica' => ['studio peritale'],
+        // Categorie proposte in rubrica, oltre a quelle di tutti (per l'amministratore, nella nota c'è il referente).
+        'categorie_rubrica' => ['amministratore di condominio'],
     ],
     // Infortunistica Milano (Carlo La Vecchia)
     11 => [
