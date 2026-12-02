@@ -8,6 +8,10 @@ return [
         'variabili_rubrica' => ['studio peritale'],
         // Categorie proposte in rubrica, oltre a quelle di tutti (per l'amministratore, nella nota c'è il referente).
         'categorie_rubrica' => ['amministratore di condominio'],
+        // Lista sinistri: pulsante "Esporta Excel" (stessi filtri della lista).
+        'esporta_sinistri' => true,
+        // Lista sinistri: "tutti tranne" questi stati, e campo personalizzato "diverso da".
+        'filtri_esclusione' => true,
     ],
     // Infortunistica Milano (Carlo La Vecchia)
     11 => [

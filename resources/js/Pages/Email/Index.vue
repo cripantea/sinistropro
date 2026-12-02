@@ -52,7 +52,7 @@
 
     <!-- Composizione nuova email -->
     <div v-if="composing" class="fixed inset-0 bg-black/30 flex items-center justify-center z-50 px-4">
-      <div class="bg-white rounded-xl shadow-lg w-full max-w-lg p-6">
+      <div class="bg-white rounded-xl shadow-lg w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
         <h3 class="text-sm font-semibold text-gray-800 mb-4">Nuova email</h3>
         <form @submit.prevent="submitCompose" class="space-y-3">
           <div>
@@ -68,7 +68,7 @@
             <textarea v-model="compose.body" rows="5" required class="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 resize-none" />
           </div>
           <SceltaFirma v-model="compose.firmaId" :stato="firme" />
-          <input ref="composeFileInput" type="file" multiple class="text-xs text-gray-500" />
+          <AllegatiEmail v-model="composeFiles" v-model:foto-nel-testo="composeFoto" />
           <p v-if="composeError" class="text-xs text-red-600">{{ composeError }}</p>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" @click="composing = false" class="px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">Annulla</button>
@@ -93,6 +93,8 @@ import type { ThreadSummary } from '@/Components/Email/ThreadList.vue'
 import EmailThread from '@/Components/Email/EmailThread.vue'
 import type { EmailMessageItem } from '@/Components/Email/EmailThread.vue'
 import type { PageProps } from '@/types'
+import AllegatiEmail from '@/Components/Email/AllegatiEmail.vue'
+import { accodaFile } from '@/allegatiEmail'
 import SceltaFirma from '@/Components/Email/SceltaFirma.vue'
 import type { StatoFirme } from '@/Components/Email/GestioneFirme.vue'
 
@@ -146,7 +148,7 @@ async function selectThread(id: number) {
   }
 }
 
-async function sendReply(body: string, files: File[], firmaId: number | null) {
+async function sendReply(body: string, files: File[], firmaId: number | null, fotoNelTesto: boolean) {
   if (!selectedThreadId.value) return
   sending.value = true
   sendError.value = null
@@ -154,7 +156,7 @@ async function sendReply(body: string, files: File[], firmaId: number | null) {
     const formData = new FormData()
     formData.append('body', body)
     if (firmaId) formData.append('firma_id', String(firmaId))
-    files.forEach((f) => formData.append('attachments[]', f))
+    accodaFile(formData, files, fotoNelTesto)
 
     const { data } = await axios.post(route('email.threads.reply', selectedThreadId.value), formData)
     messages.value.push(data.message)
@@ -164,8 +166,8 @@ async function sendReply(body: string, files: File[], firmaId: number | null) {
       thread.lastMessagePreview = body.slice(0, 200)
       thread.lastMessageAt = data.message.createdAt
     }
-  } catch {
-    sendError.value = 'Invio non riuscito. Riprova.'
+  } catch (err: unknown) {
+    sendError.value = (err as { response?: { data?: { message?: string } } })?.response?.data?.message ?? 'Invio non riuscito. Riprova.'
   } finally {
     sending.value = false
   }
@@ -192,7 +194,8 @@ async function downloadAttachment(attachmentId: number) {
 const composing = ref(false)
 const composeSending = ref(false)
 const composeError = ref<string | null>(null)
-const composeFileInput = ref<HTMLInputElement | null>(null)
+const composeFiles = ref<File[]>([])
+const composeFoto = ref(true)
 const compose = reactive<{ to: string; subject: string; body: string; firmaId: number | null }>({ to: '', subject: '', body: '', firmaId: firme.preferita })
 
 async function submitCompose() {
@@ -204,8 +207,7 @@ async function submitCompose() {
     formData.append('subject', compose.subject)
     formData.append('body', compose.body)
     if (compose.firmaId) formData.append('firma_id', String(compose.firmaId))
-    const files = composeFileInput.value?.files ? Array.from(composeFileInput.value.files) : []
-    files.forEach((f) => formData.append('attachments[]', f))
+    accodaFile(formData, composeFiles.value, composeFoto.value)
 
     const { data } = await axios.post(route('email.compose'), formData)
     threads.value.unshift(data.thread)
@@ -213,6 +215,7 @@ async function submitCompose() {
     compose.to = ''
     compose.subject = ''
     compose.body = ''
+    composeFiles.value = []
     compose.firmaId = firme.preferita
     await selectThread(data.thread.id)
   } catch (err: unknown) {

@@ -59,6 +59,7 @@ class AutomationPlanner
             'recipients' => $recipients,
             'cc'         => $cc,
             'documents'  => $documents,
+            'allegati'   => $this->allegatiPiano($automation),
             // Categorie di documenti collegate all'automazione: se ci sono ma nessun file
             // corrisponde, l'utente lo vede in conferma ("nessun allegato trovato").
             'document_categories' => $automation->documentCategories->pluck('name')->values()->all(),
@@ -72,6 +73,12 @@ class AutomationPlanner
                 ]
                 : null,
         ];
+    }
+
+    /** File e foto fissi dell'automazione (solo email), per anteprima e conferma. */
+    private function allegatiPiano(Automation $automation): array
+    {
+        return $automation->channel === 'whatsapp' ? [] : array_map(fn ($a) => ['nome' => $a['nome'], 'nel_testo' => ! empty($a['nel_testo'])], $automation->allegati ?? []);
     }
 
     /** Id della voce "email di cambio stato al cliente" nella finestra di conferma (non è un'automazione). */
@@ -328,6 +335,7 @@ class AutomationPlanner
             'recipients' => $recipients,
             'cc'         => [],
             'documents'  => [],
+            'allegati'   => $this->allegatiPiano($automation),
             'document_categories' => [],
             'message'    => $this->compileCliente($automation->message_template, $cliente, $cliente->custom_fields[$field] ?? null),
         ];

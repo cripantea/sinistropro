@@ -53,6 +53,7 @@ Route::get('/dashboard', DashboardController::class)->middleware(['auth', 'verif
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/pratiche',              [PraticaController::class, 'index'])->name('pratiche.index');
     Route::get('/pratiche/create',       [PraticaController::class, 'create'])->name('pratiche.create');
+    Route::get('/pratiche/esporta',      [PraticaController::class, 'esporta'])->name('pratiche.esporta');
     Route::get('/pratiche/kanban',       [PraticaController::class, 'kanban'])->name('pratiche.kanban');
     Route::post('/pratiche',             [PraticaController::class, 'store'])->name('pratiche.store');
     Route::get('/pratiche/{pratica}',    [PraticaController::class, 'show'])->name('pratiche.show');
@@ -200,6 +201,7 @@ Route::middleware(['auth', 'verified'])->prefix('impostazioni')->name('impostazi
     Route::get('/automazioni/nuova',                  [ImpAutomazioni::class, 'create'])->name('automazioni.create');
     Route::post('/automazioni',                       [ImpAutomazioni::class, 'store'])->name('automazioni.store');
     Route::post('/automazioni/anteprima',             [ImpAutomazioni::class, 'anteprima'])->middleware('throttle:60,1')->name('automazioni.anteprima');
+    Route::post('/automazioni/allegato',              [ImpAutomazioni::class, 'allegato'])->middleware('throttle:60,1')->name('automazioni.allegato');
     Route::post('/automazioni/prova',                 [ImpAutomazioni::class, 'prova'])->middleware('throttle:10,1')->name('automazioni.prova');
     Route::get('/automazioni/{automazione}',          [ImpAutomazioni::class, 'edit'])->name('automazioni.edit');
     Route::put('/automazioni/{automazione}',          [ImpAutomazioni::class, 'update'])->name('automazioni.update');

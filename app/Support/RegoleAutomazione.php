@@ -53,6 +53,12 @@ class RegoleAutomazione
             'recipients_cc.*.user_id' => ['required_if:recipients_cc.*.type,user', 'nullable', 'integer', $utenti],
             'recipients_cc.*.contatto_id' => ['required_if:recipients_cc.*.type,contatto', 'nullable', 'integer', $contatti],
             'message_template' => ['required', 'string', 'max:5000'],
+            'allegati' => ['nullable', 'array', 'max:'.AllegatiEmail::MAX_NUMERO],
+            'allegati.*.nome' => ['required', 'string', 'max:200'],
+            'allegati.*.key' => ['required', 'string', 'regex:'.AllegatiEmail::regolaChiave($tenant->id)],
+            'allegati.*.mime' => ['required', 'string', 'max:150'],
+            'allegati.*.size' => ['required', 'integer', 'min:0', 'max:'.AllegatiEmail::MAX_FILE],
+            'allegati.*.nel_testo' => ['boolean'],
             'document_category_ids' => ['nullable', 'array'],
             'document_category_ids.*' => ['integer', Rule::exists('document_categories', 'id')],
             'is_active' => ['boolean'],
@@ -90,7 +96,21 @@ class RegoleAutomazione
             throw ValidationException::withMessages(['recipients_to' => 'Scegli almeno un destinatario.']);
         }
 
+        // Chi non gestisce gli allegati (editor del superadmin) non li tocca.
+        $allegati = [];
+        if ($request->has('allegati')) {
+            $elenco = collect($data['allegati'] ?? [])->map(fn ($a) => [
+                'nome' => $a['nome'], 'key' => $a['key'], 'mime' => $a['mime'], 'size' => (int) $a['size'],
+                'nel_testo' => ! empty($a['nel_testo']) && AllegatiEmail::eFoto($a['mime']),
+            ])->unique('key')->values();
+            if ($elenco->sum('size') > AllegatiEmail::MAX_TOTALE) {
+                throw ValidationException::withMessages(['allegati' => 'Gli allegati insieme superano 18 MB: togline qualcuno.']);
+            }
+            $allegati = ['allegati' => $elenco->all() ?: null];
+        }
+
         return [
+            ...$allegati,
             'name' => $data['name'],
             'trigger_type' => $trigger,
             'tenant_status_id' => in_array($trigger, ['status', 'status_duration'], true) ? ($data['tenant_status_id'] ?? null) : null,
@@ -150,6 +170,7 @@ class RegoleAutomazione
             'recipients_to' => $a->recipients_to ?: ($a->recipient ? [['type' => $a->recipient]] : []),
             'recipients_cc' => $a->recipients_cc ?? [],
             'message_template' => $a->message_template,
+            'allegati' => $a->allegati ?? [],
             'is_active' => (bool) $a->is_active,
             'document_category_ids' => $a->documentCategories->pluck('id')->all(),
             'updated_at' => $a->updated_at?->toIso8601String(),

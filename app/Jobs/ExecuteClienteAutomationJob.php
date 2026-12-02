@@ -7,6 +7,7 @@ use App\Models\Automation;
 use App\Models\Cliente;
 use App\Models\WhatsappSession;
 use App\Services\AutomationPlanner;
+use App\Support\AllegatiEmail;
 use App\Services\TenantMailerResolver;
 use App\Services\WhatsappInvio;
 use App\Services\WhatsappCloudApiClient;
@@ -49,6 +50,8 @@ class ExecuteClienteAutomationJob implements ShouldQueue
         // altrimenti il cliente dell'anagrafica.
         $recipients = $this->override['recipients'] ?? [['name' => $cliente->nome, 'email' => $cliente->email, 'phone' => $cliente->telefono]];
 
+        $allegati = $automation->channel === 'whatsapp' ? [] : AllegatiEmail::contenuti($automation);
+
         foreach ($recipients as $r) {
             $compiled = $planner->compileCliente($automation->message_template, $cliente, $fieldValue);
             // {nome_cliente} = nome del destinatario scelto, se diverso dal cliente
@@ -57,7 +60,7 @@ class ExecuteClienteAutomationJob implements ShouldQueue
             }
 
             if (in_array($automation->channel, ['email', 'both'], true)) {
-                $this->sendEmail($r['email'] ?? null, $r['name'] ?? null, $compiled, $cliente, $mailer, $this->override['cc'] ?? []);
+                $this->sendEmail($r['email'] ?? null, $r['name'] ?? null, $compiled, $cliente, $mailer, $this->override['cc'] ?? [], $allegati);
             }
 
             if (in_array($automation->channel, ['whatsapp', 'both'], true)) {
@@ -74,7 +77,7 @@ class ExecuteClienteAutomationJob implements ShouldQueue
         ]);
     }
 
-    private function sendEmail(?string $email, ?string $name, string $compiled, Cliente $cliente, TenantMailerResolver $mailer, array $cc = []): void
+    private function sendEmail(?string $email, ?string $name, string $compiled, Cliente $cliente, TenantMailerResolver $mailer, array $cc = [], array $allegati = []): void
     {
         if (! $email) {
             Log::warning('ExecuteClienteAutomationJob: email mancante', ['cliente_id' => $cliente->id]);
@@ -93,6 +96,7 @@ class ExecuteClienteAutomationJob implements ShouldQueue
                 tenantName:    $cliente->tenant?->name ?? '',
                 documentLinks: [],
                 firma:         \App\Models\EmailFirma::predefinitaPer($cliente->tenant),
+                allegati:      $allegati,
             ),
             $cc,
             ['tipo' => 'promemoria_cliente', 'automation_id' => $this->automation->id]
@@ -121,6 +125,11 @@ class ExecuteClienteAutomationJob implements ShouldQueue
 
     public function failed(\Throwable $exception): void
     {
+        // Nel Registro email, così l'agenzia sa quale file ricaricare.
+        if (str_starts_with($exception->getMessage(), 'Allegato «')) {
+            app(TenantMailerResolver::class)->registraSaltata($this->cliente->tenant_id, $exception->getMessage(), ['tipo' => 'promemoria_cliente', 'automation_id' => $this->automation->id]);
+        }
+
         Log::error('ExecuteClienteAutomationJob: job fallito', [
             'cliente_id'    => $this->cliente->id,
             'automation_id' => $this->automation->id,

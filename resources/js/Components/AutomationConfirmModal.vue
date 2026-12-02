@@ -58,6 +58,9 @@
                   </div>
                 </div>
 
+                <!-- Foto e file fissi dell'automazione -->
+                <p v-if="a.allegati?.length" class="text-xs text-slate-600">🖼 Nell'email anche: {{ a.allegati.map((x) => x.nome).join(', ') }}</p>
+
                 <!-- Allegati -->
                 <div v-if="a.documents.length || a.document_categories.length">
                   <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-1">
@@ -185,6 +188,7 @@ export interface AutomationPlan {
   message: string
   whatsapp?: { template: string; approvato: boolean; testo: string } | null
   documents: { id: number; nome_file: string; categoria: string | null }[]
+  allegati?: { nome: string; nel_testo: boolean }[]
   document_categories: string[]
   recipients: PlanRecipient[]
   cc: { name?: string | null; email: string }[]

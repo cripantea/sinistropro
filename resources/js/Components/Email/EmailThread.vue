@@ -112,15 +112,8 @@
             class="text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 resize-none focus:ring-2 focus:ring-indigo-500 outline-none"
           />
           <SceltaFirma v-if="firme" v-model="firmaId" :stato="firme" />
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <input ref="fileInput" type="file" multiple class="hidden" @change="aggiornaFile" />
-              <button type="button" @click="fileInput?.click()" class="shrink-0 inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-white">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
-                Allega
-              </button>
-              <span v-if="fileScelti.length" class="text-xs text-gray-500 truncate" :title="fileScelti.join(', ')">{{ fileScelti.length === 1 ? fileScelti[0] : `${fileScelti.length} file` }}</span>
-            </div>
+          <div class="flex items-end justify-between gap-2">
+            <AllegatiEmail v-model="files" v-model:foto-nel-testo="fotoNelTesto" class="min-w-0 flex-1" />
             <button
               type="submit"
               :disabled="!draft.trim() || sending"
@@ -140,6 +133,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
+import AllegatiEmail from '@/Components/Email/AllegatiEmail.vue'
 import SceltaFirma from '@/Components/Email/SceltaFirma.vue'
 import type { StatoFirme } from '@/Components/Email/GestioneFirme.vue'
 import type { ThreadSummary } from './ThreadList.vue'
@@ -184,32 +178,26 @@ const props = defineProps<{
   firme?: StatoFirme
 }>()
 
-const emit = defineEmits<{ send: [body: string, files: File[], firmaId: number | null]; download: [attachmentId: number]; delete: [messageId: number] }>()
+const emit = defineEmits<{ send: [body: string, files: File[], firmaId: number | null, fotoNelTesto: boolean]; download: [attachmentId: number]; delete: [messageId: number] }>()
 
 const firmaId = ref<number | null>(props.firme?.preferita ?? null)
 
 const draft = ref('')
 const foto = ref<{ src: string; titolo: string } | null>(null)
 const rotte = ref<Record<number, boolean>>({})
-const fileScelti = ref<string[]>([])
-
-function aggiornaFile() {
-  fileScelti.value = fileInput.value?.files ? Array.from(fileInput.value.files).map((f) => f.name) : []
-}
+const files = ref<File[]>([])
+const fotoNelTesto = ref(true)
 
 /** Le immagini già dentro il testo non si ripetono nella lista allegati. */
 const allegati = (m: EmailMessageItem) => m.attachments.filter((a) => !a.inline)
 const scrollEl = ref<HTMLElement | null>(null)
-const fileInput = ref<HTMLInputElement | null>(null)
 
 function submit() {
   const body = draft.value.trim()
   if (!body || props.sending) return
-  const files = fileInput.value?.files ? Array.from(fileInput.value.files) : []
-  emit('send', body, files, firmaId.value)
+  emit('send', body, files.value, firmaId.value, fotoNelTesto.value)
   draft.value = ''
-  if (fileInput.value) fileInput.value.value = ''
-  fileScelti.value = []
+  files.value = []
 }
 
 function scrollToBottom() {
@@ -219,7 +207,10 @@ function scrollToBottom() {
 }
 
 watch(() => props.messages.length, scrollToBottom)
-watch(() => props.thread?.id, scrollToBottom)
+watch(() => props.thread?.id, () => {
+  files.value = [] // mai i file di una conversazione in un'altra
+  scrollToBottom()
+})
 
 function initials(name: string): string {
   return (name || '?').split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()

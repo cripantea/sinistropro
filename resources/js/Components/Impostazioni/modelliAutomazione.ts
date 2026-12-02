@@ -2,6 +2,8 @@
 
 export interface DestinatarioAuto { type: string; user_id?: number; contatto_id?: number; categoria?: string }
 
+export interface AllegatoAuto { nome: string; key: string; mime: string; size: number; nel_testo: boolean }
+
 export interface BozzaAutomazione {
   id?: number
   name: string
@@ -18,6 +20,7 @@ export interface BozzaAutomazione {
   recipients_to: DestinatarioAuto[]
   recipients_cc: DestinatarioAuto[]
   message_template: string
+  allegati: AllegatoAuto[]
   is_active: boolean
   document_category_ids: number[]
 }
@@ -37,6 +40,7 @@ export const BOZZA_VUOTA: BozzaAutomazione = {
   recipients_to: [{ type: 'cliente' }],
   recipients_cc: [],
   message_template: '',
+  allegati: [],
   is_active: true,
   document_category_ids: [],
 }

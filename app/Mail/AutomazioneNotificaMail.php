@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use App\Models\EmailFirma;
@@ -21,11 +22,16 @@ class AutomazioneNotificaMail extends Mailable
         public readonly string $tenantName,
         public readonly array  $documentLinks = [],
         public readonly ?EmailFirma $firma = null,
+        /** File e foto dell'automazione (AllegatiEmail::contenuti): con cid = foto dentro il testo. */
+        public readonly array $allegati = [],
     ) {
         // Immagine della firma incorporata nell'email (src="cid:…").
         $this->withSymfonyMessage(function (Email $email): void {
             if ($this->firma?->immagine && ($dati = $this->firma->contenutoImmagine())) {
                 $email->addPart((new DataPart($dati, 'firma.png', $this->firma->immagine_mime ?: 'image/png'))->asInline()->setContentId($this->firma->cid()));
+            }
+            foreach ($this->foto() as $f) {
+                $email->addPart((new DataPart($f['dati'], $f['nome'], $f['mime']))->asInline()->setContentId($f['cid']));
             }
         });
     }
@@ -33,6 +39,20 @@ class AutomazioneNotificaMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(subject: $this->emailSubject);
+    }
+
+    /** Foto da mostrare dentro il testo. */
+    public function foto(): array
+    {
+        return array_values(array_filter($this->allegati, fn ($a) => $a['cid'] !== null));
+    }
+
+    /** @return array<int, Attachment> */
+    public function attachments(): array
+    {
+        return collect($this->allegati)->whereNull('cid')
+            ->map(fn ($a) => Attachment::fromData(fn () => $a['dati'], $a['nome'])->withMime($a['mime']))
+            ->values()->all();
     }
 
     public function content(): Content

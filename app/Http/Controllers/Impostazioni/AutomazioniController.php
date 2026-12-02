@@ -15,6 +15,7 @@ use App\Models\WhatsappSession;
 use App\Services\AutomationPlanner;
 use App\Services\TenantMailerResolver;
 use App\Support\AccessoImpostazioni;
+use App\Support\AllegatiEmail;
 use App\Support\RegoleAutomazione;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -105,6 +106,16 @@ class AutomazioniController extends Controller
         return redirect()->route('impostazioni.automazioni.index')->with('success', "Automazione \"{$nome}\" eliminata.");
     }
 
+    /** Carica un file o una foto da allegare: si collega all'automazione quando la si salva. */
+    public function allegato(Request $request): JsonResponse
+    {
+        $tenant = AccessoImpostazioni::tenant();
+        $files = AllegatiEmail::daRichiesta($request, 'file');
+        $files ?: AllegatiEmail::rifiuta('Scegli un file (al massimo 10 MB).');
+
+        return response()->json(['allegato' => AllegatiEmail::caricaPerAutomazione($files[0], $tenant->id)]);
+    }
+
     /** Anteprima con i dati di un sinistro (o cliente) vero, senza salvare né inviare. */
     public function anteprima(Request $request, AutomationPlanner $planner): JsonResponse
     {
@@ -136,6 +147,7 @@ class AutomazioniController extends Controller
                 tenantName: $tenant->name,
                 documentLinks: array_map(fn ($d) => ['nome_file' => $d['nome_file'], 'url' => '#'], $piano['documents'] ?? []),
                 firma: \App\Models\EmailFirma::predefinitaPer($tenant),
+                allegati: AllegatiEmail::contenuti($automazione),
             ), [], ['tipo' => 'test', 'automation_id' => $automazione->id ?: null]);
         } catch (\Throwable $e) {
             return response()->json(['errori' => ['prova' => 'Invio non riuscito: '.$e->getMessage().' — controlla Impostazioni → Casella email.']], 422);

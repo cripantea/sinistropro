@@ -36,7 +36,7 @@
           <textarea v-model="bozza.body" rows="6" required class="w-full text-sm border border-gray-300 rounded-lg px-3 py-2" />
         </div>
         <SceltaFirma v-model="bozza.firmaId" :stato="firme" />
-        <input ref="fileInput" type="file" multiple class="text-xs text-gray-500" />
+        <AllegatiEmail v-model="files" v-model:foto-nel-testo="fotoNelTesto" />
         <p v-if="errore" class="text-xs text-red-600">{{ errore }}</p>
         <div class="flex justify-end gap-2">
           <button type="button" @click="scrivendo = false" class="px-4 py-2 text-sm text-gray-600 hover:bg-white rounded-lg">Annulla</button>
@@ -91,6 +91,8 @@
 import { onMounted, reactive, ref } from 'vue'
 import axios from 'axios'
 import { Link } from '@inertiajs/vue3'
+import AllegatiEmail from '@/Components/Email/AllegatiEmail.vue'
+import { accodaFile } from '@/allegatiEmail'
 import SceltaFirma from '@/Components/Email/SceltaFirma.vue'
 import type { StatoFirme } from '@/Components/Email/GestioneFirme.vue'
 import type { EmailMessageItem } from '@/Components/Email/EmailThread.vue'
@@ -108,7 +110,8 @@ const aperto = ref<number | null>(null)
 const scrivendo = ref(false)
 const invio = ref(false)
 const errore = ref<string | null>(null)
-const fileInput = ref<HTMLInputElement | null>(null)
+const files = ref<File[]>([])
+const fotoNelTesto = ref(true)
 const bozza = reactive<{ to: string; subject: string; body: string; firmaId: number | null }>({ to: '', subject: '', body: '', firmaId: null })
 
 async function carica() {
@@ -134,6 +137,7 @@ async function elimina(m: EmailMessageItem) {
 
 function apriNuova() {
   Object.assign(bozza, { to: destinatari.value[0]?.email ?? '', subject: oggettoPredefinito.value, body: '', firmaId: firme.preferita })
+  files.value = []
   errore.value = null
   scrivendo.value = true
 }
@@ -146,6 +150,7 @@ function rispondi(m: EmailMessageItem) {
     body: '',
     firmaId: firme.preferita,
   })
+  files.value = []
   errore.value = null
   scrivendo.value = true
 }
@@ -161,12 +166,13 @@ async function invia() {
     fd.append('body', bozza.body)
     fd.append('pratica_id', String(props.praticaId))
     if (bozza.firmaId) fd.append('firma_id', String(bozza.firmaId))
-    Array.from(fileInput.value?.files ?? []).forEach((f) => fd.append('attachments[]', f))
+    accodaFile(fd, files.value, fotoNelTesto.value)
     const { data } = await axios.post(route('email.compose'), fd)
     if (data.message?.status === 'failed') {
       errore.value = 'L\'email è stata salvata ma l\'invio non è riuscito: controlla la casella in Impostazioni.'
     } else {
       scrivendo.value = false
+      files.value = []
     }
     await carica()
   } catch (e: any) {

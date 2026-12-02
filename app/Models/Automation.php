@@ -30,6 +30,7 @@ class Automation extends Model
         'recipients_to',
         'recipients_cc',
         'message_template',
+        'allegati',
         'is_active',
         'requires_confirmation',
     ];
@@ -41,6 +42,7 @@ class Automation extends Model
         'offset_days'           => 'integer',
         'ripeti'                => 'boolean',
         'whatsapp_params'       => 'array',
+        'allegati'              => 'array',
         'recipients_to'         => 'array',
         'recipients_cc'         => 'array',
     ];
@@ -75,6 +77,19 @@ class Automation extends Model
     public function status(): BelongsTo
     {
         return $this->belongsTo(TenantStatus::class, 'tenant_status_id');
+    }
+
+    protected static function booted(): void
+    {
+        // I file tolti (o dell'automazione eliminata) si cancellano anche da S3.
+        static::updated(function (Automation $a): void {
+            if ($a->wasChanged('allegati')) {
+                $tenute = array_column($a->allegati ?? [], 'key');
+                $prima = json_decode((string) ($a->getPrevious()['allegati'] ?? ''), true) ?: [];
+                \App\Support\AllegatiEmail::elimina(array_filter($prima, fn ($x) => ! in_array($x['key'] ?? '', $tenute, true)), (int) $a->tenant_id);
+            }
+        });
+        static::deleted(fn (Automation $a) => \App\Support\AllegatiEmail::elimina($a->allegati ?? [], (int) $a->tenant_id));
     }
 
     public function documentCategories(): BelongsToMany

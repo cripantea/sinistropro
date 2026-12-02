@@ -7,6 +7,11 @@
 @endslot
 
 {!! nl2br(e($compiledBody)) !!}
+@foreach($allegati as $a)
+@if($a['cid'])
+{!! \App\Support\AllegatiEmail::img('cid:'.$a['cid'], $a['nome']) !!}
+@endif
+@endforeach
 @if($firma)
 {!! $firma->html(true) !!}
 @endif

@@ -3,6 +3,18 @@
     <template #header>
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-semibold text-gray-800 leading-tight">I tuoi Sinistri</h2>
+        <div class="flex items-center gap-2">
+        <a
+          v-if="esportaExcel"
+          :href="route('pratiche.esporta', filters)"
+          class="inline-flex items-center gap-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-50 transition"
+          title="Scarica in Excel i sinistri della lista, con i filtri attivi"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
+          </svg>
+          Esporta Excel
+        </a>
         <Link
           :href="route('pratiche.create')"
           class="inline-flex items-center gap-2 bg-indigo-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
@@ -12,6 +24,7 @@
           </svg>
           Nuovo Sinistro
         </Link>
+        </div>
       </div>
     </template>
 
@@ -39,6 +52,23 @@
           <option v-for="s in statuses" :key="s.id" :value="String(s.id)">{{ s.name }}</option>
         </select>
 
+        <!-- Tutti tranne: stati da escludere -->
+        <details v-if="filtriEsclusione && !selectedStatus" class="relative">
+          <summary
+            class="list-none cursor-pointer text-sm border rounded-lg px-3 py-2 bg-white select-none"
+            :class="escludiStati.length ? 'border-indigo-400 text-indigo-700' : 'border-gray-300 text-gray-700'"
+          >
+            {{ escludiStati.length ? `Tranne ${escludiStati.length} ${escludiStati.length === 1 ? 'stato' : 'stati'}` : 'Tutti tranne…' }}
+          </summary>
+          <div class="absolute z-20 mt-1 w-60 max-h-72 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg p-2">
+            <p class="text-xs text-gray-500 px-1 pb-1">Nascondi i sinistri in questi stati:</p>
+            <label v-for="s in statuses" :key="s.id" class="flex items-center gap-2 px-1 py-1 text-sm text-gray-700 rounded hover:bg-gray-50 cursor-pointer">
+              <input v-model="escludiStati" type="checkbox" :value="String(s.id)" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
+              {{ s.name }}
+            </label>
+          </div>
+        </details>
+
         <select
           v-if="tagUsati.length"
           v-model="selectedTag"
@@ -59,6 +89,14 @@
         </select>
 
         <template v-if="selectedFieldSchema">
+          <select
+            v-if="filtriEsclusione"
+            v-model="filterOp"
+            class="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 outline-none"
+          >
+            <option value="">è</option>
+            <option value="diverso">non è</option>
+          </select>
           <select
             v-if="selectedFieldSchema.type === 'boolean'"
             v-model="filterValue"
@@ -246,7 +284,9 @@ const props = defineProps<{
   statuses: Status[]
   customFieldsSchema: CustomFieldSchema[]
   tagUsati: string[]
-  filters: { search?: string; status_id?: string; tag?: string; sort_field?: string; sort_dir?: string; filter_field?: string; filter_value?: string }
+  esportaExcel?: boolean
+  filtriEsclusione?: boolean
+  filters: { search?: string; status_id?: string; tag?: string; sort_field?: string; sort_dir?: string; filter_field?: string; filter_value?: string; filter_op?: string; escludi_stati?: string[] }
 }>()
 
 const search         = ref(props.filters.search ?? '')
@@ -256,8 +296,10 @@ const sortField       = ref(props.filters.sort_field ?? 'data_prossimo_avviso')
 const sortDir         = ref<'asc' | 'desc'>(props.filters.sort_dir === 'asc' ? 'asc' : 'desc')
 const filterField     = ref(props.filters.filter_field ?? '')
 const filterValue     = ref(props.filters.filter_value ?? '')
+const filterOp        = ref(props.filters.filter_op ?? '')
+const escludiStati    = ref<string[]>(props.filters.escludi_stati ?? [])
 
-const hasFilters = computed(() => !!search.value || !!selectedStatus.value || !!selectedTag.value || !!filterField.value)
+const hasFilters = computed(() => !!search.value || !!selectedStatus.value || !!selectedTag.value || !!filterField.value || escludiStati.value.length > 0)
 
 const selectedFieldSchema = computed(() =>
   props.customFieldsSchema.find(f => f.name === filterField.value) ?? null
@@ -269,6 +311,8 @@ watch(search, (v) => {
   searchTimer = setTimeout(() => navigate(), v ? 350 : 0)
 })
 watch(selectedStatus, () => navigate())
+watch(escludiStati, () => navigate())
+watch(filterOp, () => { if (filterValue.value) navigate() })
 watch(selectedTag, () => navigate())
 watch(sortField, () => navigate())
 watch(sortDir, () => navigate())
@@ -280,6 +324,7 @@ watch(filterValue, (v) => {
 })
 watch(filterField, () => {
   filterValue.value = ''
+  filterOp.value = ''
   navigate()
 })
 
@@ -301,6 +346,8 @@ function navigate() {
     sort_dir:     sortDir.value || undefined,
     filter_field: filterField.value || undefined,
     filter_value: filterValue.value || undefined,
+    filter_op:    (filterValue.value && filterOp.value) || undefined,
+    escludi_stati: (!selectedStatus.value && escludiStati.value.length) ? escludiStati.value : undefined,
   }, { preserveState: true, replace: true })
 }
 
@@ -310,6 +357,8 @@ function resetFilters() {
   selectedTag.value = ''
   filterField.value = ''
   filterValue.value = ''
+  filterOp.value = ''
+  escludiStati.value = []
 }
 
 function goTo(id: number) { router.visit(route('pratiche.show', id)) }

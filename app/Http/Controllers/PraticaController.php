@@ -40,7 +40,59 @@ class PraticaController extends Controller
         $statuses = $tenant?->statuses ?? collect();
 
         $customFieldsSchema = $tenant?->getCustomFieldsSchema() ?? [];
-        $customFieldNames   = collect($customFieldsSchema)->pluck('name')->all();
+
+        $pratiche = $this->queryElenco($request, $customFieldsSchema)
+            ->with(['currentStatus', 'utenteCreatore:id,name', 'cliente:id,nome'])
+            ->paginate(25)
+            ->withQueryString();
+
+        return Inertia::render('Pratiche/Index', [
+            'pratiche'           => $pratiche,
+            'statuses'           => $statuses,
+            'customFieldsSchema' => $customFieldsSchema,
+            'filters'            => $request->only(['search', 'status_id', 'tag', 'sort_field', 'sort_dir', 'filter_field', 'filter_value', 'filter_op', 'escludi_stati']),
+            'tagUsati'           => Pratica::tagUsati((int) TenantContext::id()),
+            'esportaExcel'       => self::puoEsportare(),
+            'filtriEsclusione'   => self::filtriEsclusione(),
+        ]);
+    }
+
+    /** Esportazione Excel dei sinistri: solo per le agenzie che l'hanno in config/agenzie.php. */
+    public static function puoEsportare(): bool
+    {
+        return (bool) config('agenzie.'.TenantContext::id().'.esporta_sinistri');
+    }
+
+    /** Filtri "tutti tranne" (stati esclusi, campo diverso da): solo per le agenzie che li hanno in config/agenzie.php. */
+    public static function filtriEsclusione(): bool
+    {
+        return (bool) config('agenzie.'.TenantContext::id().'.filtri_esclusione');
+    }
+
+    /** Excel dei sinistri con gli stessi filtri e lo stesso ordine della lista, tutti (non solo la pagina). */
+    public function esporta(Request $request): \Symfony\Component\HttpFoundation\StreamedResponse
+    {
+        abort_unless(self::puoEsportare(), 403);
+
+        $schema = auth()->user()->tenant?->getCustomFieldsSchema() ?? [];
+        $righe = \App\Support\EsportaSinistri::righe(
+            $this->queryElenco($request, $schema)
+                ->with(['currentStatus', 'utenteCreatore:id,name', 'cliente:id,nome,email,telefono', 'veicolo:id,targa,marca,modello'])
+                ->get(),
+            $schema,
+        );
+
+        return response()->streamDownload(
+            fn () => \App\Support\EsportaSinistri::xlsx($righe),
+            'sinistri-'.now()->format('Y-m-d').'.xlsx',
+            ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+        );
+    }
+
+    /** Filtri e ordinamento della lista sinistri (usati anche dall'esportazione Excel). */
+    private function queryElenco(Request $request, array $customFieldsSchema): Builder
+    {
+        $customFieldNames = collect($customFieldsSchema)->pluck('name')->all();
 
         // Ordinamento: colonne fisse oppure un campo personalizzato del tenant (whitelist,
         // per evitare che un valore arbitrario finisca in un path JSON della query).
@@ -56,8 +108,10 @@ class PraticaController extends Controller
         $filterField       = $request->input('filter_field');
         $filterValue       = $request->input('filter_value');
         $filterFieldSchema = collect($customFieldsSchema)->firstWhere('name', $filterField);
+        $diverso           = self::filtriEsclusione() && $request->input('filter_op') === 'diverso';
+        $escludiStati      = array_values(array_filter(array_map('intval', (array) $request->input('escludi_stati', []))));
 
-        $pratiche = Pratica::with(['currentStatus', 'utenteCreatore:id,name', 'cliente:id,nome'])
+        return Pratica::query()
             ->when(
                 $request->filled('search'),
                 fn (Builder $q) => $q->where(function (Builder $q) use ($request): void {
@@ -81,15 +135,24 @@ class PraticaController extends Controller
                 $request->filled('status_id'),
                 fn (Builder $q) => $q->where('current_status_id', $request->integer('status_id'))
             )
+            // "Tutti tranne": stati da escludere (anche più di uno).
+            ->when(
+                self::filtriEsclusione() && $escludiStati !== [],
+                fn (Builder $q) => $q->where(fn (Builder $q) => $q->whereNull('current_status_id')->orWhereNotIn('current_status_id', $escludiStati))
+            )
             ->when(
                 $filterFieldSchema && $filterValue !== null && $filterValue !== '',
-                function (Builder $q) use ($filterFieldSchema, $filterValue): void {
+                function (Builder $q) use ($filterFieldSchema, $filterValue, $diverso): void {
                     $key = "custom_fields->{$filterFieldSchema['name']}";
-                    match ($filterFieldSchema['type']) {
-                        'boolean'                  => $q->where($key, '=', filter_var($filterValue, FILTER_VALIDATE_BOOLEAN)),
-                        'date', 'number', 'select' => $q->where($key, '=', $filterValue),
-                        default                    => $q->where($key, 'like', '%' . $filterValue . '%'),
+                    $valore = $filterFieldSchema['type'] === 'boolean' ? filter_var($filterValue, FILTER_VALIDATE_BOOLEAN) : $filterValue;
+                    [$op, $valore] = match ($filterFieldSchema['type']) {
+                        'boolean', 'date', 'number', 'select' => ['=', $valore],
+                        default                               => ['like', '%' . $filterValue . '%'],
                     };
+                    // "Diverso da": anche i sinistri dove il campo è vuoto.
+                    $diverso
+                        ? $q->where(fn (Builder $q) => $q->whereNull($key)->orWhere($key, $op === 'like' ? 'not like' : '!=', $valore))
+                        : $q->where($key, $op, $valore);
                 }
             )
             ->when(
@@ -111,17 +174,7 @@ class PraticaController extends Controller
             ->when(
                 ! $isCustomFieldSort && in_array($sortField, ['id', 'data_prossimo_avviso', 'created_at'], true),
                 fn (Builder $q) => $q->orderBy($sortField, $sortDir)
-            )
-            ->paginate(25)
-            ->withQueryString();
-
-        return Inertia::render('Pratiche/Index', [
-            'pratiche'           => $pratiche,
-            'statuses'           => $statuses,
-            'customFieldsSchema' => $customFieldsSchema,
-            'filters'            => $request->only(['search', 'status_id', 'tag', 'sort_field', 'sort_dir', 'filter_field', 'filter_value']),
-            'tagUsati'           => Pratica::tagUsati((int) TenantContext::id()),
-        ]);
+            );
     }
 
     public function kanban(): Response

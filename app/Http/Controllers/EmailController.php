@@ -12,6 +12,7 @@ use App\Models\EmailThread;
 use App\Models\Pratica;
 use App\Models\Tenant;
 use App\Services\TenantMailerResolver;
+use App\Support\AllegatiEmail;
 use App\Support\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -94,10 +95,11 @@ class EmailController extends Controller
         $authed = auth()->user();
         abort_unless($thread->tenant_id === $authed->tenant_id, 403);
 
+        $files = AllegatiEmail::daRichiesta($request);
         $data = $request->validate([
             'body' => ['required', 'string'],
             'firma_id' => ['nullable', 'integer'],
-            'attachments.*' => ['file', 'max:10240'],
+            'foto_nel_testo' => ['nullable', 'boolean'],
         ]);
 
         $lastMessage = $thread->messages()->orderByDesc('email_timestamp')->first();
@@ -112,7 +114,8 @@ class EmailController extends Controller
             bodyHtml: nl2br(e($data['body'])),
             firma: $this->firma($data['firma_id'] ?? null),
             inReplyTo: $lastMessage?->message_id,
-            files: $request->file('attachments', []),
+            files: $files,
+            fotoNelTesto: $request->boolean('foto_nel_testo'),
             userId: $authed->id,
         );
 
@@ -123,13 +126,14 @@ class EmailController extends Controller
     {
         $authed = auth()->user();
 
+        $files = AllegatiEmail::daRichiesta($request);
         $data = $request->validate([
             'to' => ['required', 'email'],
             'subject' => ['required', 'string', 'max:255'],
             'pratica_id' => ['nullable', 'integer'],
             'body' => ['required', 'string'],
             'firma_id' => ['nullable', 'integer'],
-            'attachments.*' => ['file', 'max:10240'],
+            'foto_nel_testo' => ['nullable', 'boolean'],
         ]);
 
         $thread = EmailThread::firstOrCreate(
@@ -146,7 +150,8 @@ class EmailController extends Controller
             bodyHtml: nl2br(e($data['body'])),
             firma: $this->firma($data['firma_id'] ?? null),
             inReplyTo: null,
-            files: $request->file('attachments', []),
+            files: $files,
+            fotoNelTesto: $request->boolean('foto_nel_testo'),
             userId: $authed->id,
         );
 
@@ -334,15 +339,28 @@ class EmailController extends Controller
         int $userId,
         ?int $praticaId = null,
         ?EmailFirma $firma = null,
+        bool $fotoNelTesto = false,
     ): array {
         $host = parse_url(config('app.url'), PHP_URL_HOST) ?: 'localhost';
         $messageIdValue = Str::uuid()."@{$host}";
 
+        // Foto mostrate dentro il testo: nell'email incorporate (cid), nella copia salvata dal nostro indirizzo.
+        $foto = $fotoNelTesto ? array_values(array_filter($files, fn ($f) => AllegatiEmail::eFoto($f->getMimeType()))) : [];
+        $cid = fn (int $i) => "foto-{$i}-{$messageIdValue}";
+        $inline = [];
+        $htmlFoto = '';
+        foreach ($foto as $i => $f) {
+            $inline[] = ['cid' => $cid($i), 'data' => $f->getContent(), 'mime' => $f->getMimeType(), 'nome' => $f->getClientOriginalName()];
+            $htmlFoto .= AllegatiEmail::img('cid:'.$cid($i), $f->getClientOriginalName());
+        }
+        $daAllegare = array_values(array_filter($files, fn ($f) => ! in_array($f, $foto, true)));
+
         // Nell'email l'immagine della firma è incorporata; nella copia salvata punta a SinistroPro.
-        $htmlEmail = $bodyHtml.($firma?->html(true) ?? '');
-        $mailable = new OutboundEmailMessage($subject, $htmlEmail, $messageIdValue, $inReplyTo, $files, $firma?->immagine ? [[
+        $htmlEmail = $bodyHtml.$htmlFoto.($firma?->html(true) ?? '');
+        $mailable = new OutboundEmailMessage($subject, $htmlEmail, $messageIdValue, $inReplyTo, $daAllegare, [...$inline, ...($firma?->immagine ? [[
             'cid' => $firma->cid(), 'data' => $firma->contenutoImmagine(), 'mime' => $firma->immagine_mime ?: 'image/png', 'nome' => 'firma.png',
-        ]] : []);
+        ]] : [])]);
+        $testo = $bodyHtml;
         $bodyHtml .= $firma?->html(false) ?? '';
 
         $status = 'sent';
@@ -379,8 +397,17 @@ class EmailController extends Controller
             'email_timestamp' => $now,
         ]);
 
-        foreach ($files as $file) {
+        foreach ($daAllegare as $file) {
             $this->storeAttachment($file, $emailMessage);
+        }
+        if ($foto) {
+            $copia = '';
+            foreach ($foto as $i => $file) {
+                $allegato = $this->storeAttachment($file, $emailMessage, $cid($i));
+                $copia .= AllegatiEmail::img(route('email.attachments.view', $allegato, false), $file->getClientOriginalName());
+            }
+            $bodyHtml = $testo.$copia.($firma?->html(false) ?? '');
+            $emailMessage->update(['body_html' => $bodyHtml]);
         }
 
         $thread->update([
@@ -392,7 +419,7 @@ class EmailController extends Controller
         return $this->messagePayload($emailMessage->load('attachments'));
     }
 
-    private function storeAttachment(UploadedFile $file, EmailMessage $message): void
+    private function storeAttachment(UploadedFile $file, EmailMessage $message, ?string $cid = null): EmailAttachment
     {
         $extension = $file->getClientOriginalExtension();
         $s3Key = sprintf(
@@ -404,13 +431,15 @@ class EmailController extends Controller
 
         Storage::disk('s3')->put($s3Key, $file->getContent(), 'private');
 
-        EmailAttachment::create([
+        return EmailAttachment::create([
             'tenant_id' => $message->tenant_id,
             'email_message_id' => $message->id,
             'filename' => $file->getClientOriginalName(),
-            'mime_type' => $file->getClientMimeType(),
+            'mime_type' => $cid ? $file->getMimeType() : $file->getClientMimeType(),
             'size' => $file->getSize(),
             's3_key' => $s3Key,
+            'content_id' => $cid,
+            'is_inline' => $cid !== null,
         ]);
     }
 

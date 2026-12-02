@@ -7,6 +7,7 @@ use App\Models\Automation;
 use App\Models\Pratica;
 use App\Models\WhatsappSession;
 use App\Services\AutomationPlanner;
+use App\Support\AllegatiEmail;
 use App\Services\TenantMailerResolver;
 use App\Services\WhatsappCloudApiClient;
 use App\Services\WhatsappInvio;
@@ -80,10 +81,12 @@ class ExecuteAutomationJob implements ShouldQueue
         }
 
         $documentLinks = $planner->documentLinks($pratica, $automation);
+        // Letti una volta per tutti i destinatari; servono solo alle email.
+        $allegati = $automation->channel === 'whatsapp' ? [] : AllegatiEmail::contenuti($automation);
 
         foreach ($recipientsTo as $recipient) {
             $compiledMessage = $planner->compilePratica($automation->message_template, $pratica, $recipient['name'] ?? null);
-            $this->sendViaChannel($automation->channel, $recipient, $compiledMessage, $pratica, $documentLinks, $ccEmails, $mailer);
+            $this->sendViaChannel($automation->channel, $recipient, $compiledMessage, $pratica, $documentLinks, $ccEmails, $mailer, $allegati);
         }
 
         Log::info('ExecuteAutomationJob: eseguito con successo', [
@@ -118,10 +121,11 @@ class ExecuteAutomationJob implements ShouldQueue
         Pratica $pratica,
         array $documentLinks,
         array $ccEmails,
-        TenantMailerResolver $mailer
+        TenantMailerResolver $mailer,
+        array $allegati
     ): void {
         if (in_array($channel, ['email', 'both'], true)) {
-            $this->sendEmail($recipient, $compiledMessage, $pratica, $documentLinks, $ccEmails, $mailer);
+            $this->sendEmail($recipient, $compiledMessage, $pratica, $documentLinks, $ccEmails, $mailer, $allegati);
         }
 
         if (in_array($channel, ['whatsapp', 'both'], true)) {
@@ -129,7 +133,7 @@ class ExecuteAutomationJob implements ShouldQueue
         }
     }
 
-    private function sendEmail(array $recipient, string $compiledMessage, Pratica $pratica, array $documentLinks, array $ccEmails, TenantMailerResolver $mailer): void
+    private function sendEmail(array $recipient, string $compiledMessage, Pratica $pratica, array $documentLinks, array $ccEmails, TenantMailerResolver $mailer, array $allegati): void
     {
         if (! $recipient['email']) {
             Log::warning('ExecuteAutomationJob: email vuota, invio saltato', [
@@ -151,6 +155,7 @@ class ExecuteAutomationJob implements ShouldQueue
                 tenantName:    $pratica->tenant?->name ?? '',
                 documentLinks: $documentLinks,
                 firma:         \App\Models\EmailFirma::predefinitaPer($pratica->tenant),
+                allegati:      $allegati,
             ),
             $ccEmails,
             $this->logContext($pratica)
@@ -194,6 +199,11 @@ class ExecuteAutomationJob implements ShouldQueue
 
     public function failed(\Throwable $exception): void
     {
+        // Nel Registro email, così l'agenzia sa quale file ricaricare.
+        if (str_starts_with($exception->getMessage(), 'Allegato «')) {
+            app(TenantMailerResolver::class)->registraSaltata($this->pratica->tenant_id, $exception->getMessage(), $this->logContext($this->pratica));
+        }
+
         Log::error('ExecuteAutomationJob: job fallito definitivamente', [
             'pratica_id'    => $this->pratica->id,
             'automation_id' => $this->automation->id,

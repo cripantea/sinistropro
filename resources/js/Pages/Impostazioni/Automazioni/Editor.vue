@@ -319,6 +319,26 @@
             </div>
           </div>
 
+          <div v-if="usaEmail">
+            <p class="field-label">🖼 Foto e file nell'email</p>
+            <p class="text-xs text-gray-500 mb-2">Sempre gli stessi a ogni invio (es. logo, modulo, istruzioni). Massimo 10 MB l'uno, 18 MB in tutto.</p>
+            <ul v-if="form.allegati.length" class="space-y-1.5 mb-2">
+              <li v-for="(a, i) in form.allegati" :key="a.key" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="flex-1 min-w-0 truncate" :title="a.nome">{{ eFoto(a.mime) ? '🖼' : '📄' }} {{ a.nome }}</span>
+                  <span class="text-gray-400 shrink-0">{{ dimensione(a.size) }}</span>
+                  <button type="button" class="text-gray-400 hover:text-red-600 shrink-0" title="Togli" @click="form.allegati = form.allegati.filter((_, j) => j !== i)">✕</button>
+                </div>
+                <label v-if="eFoto(a.mime)" class="mt-1 flex items-center gap-1.5 text-gray-500">
+                  <input v-model="a.nel_testo" type="checkbox" class="rounded border-gray-300 text-indigo-600" /> Mostra dentro il testo
+                </label>
+              </li>
+            </ul>
+            <input ref="fileAllegato" type="file" multiple class="hidden" @change="caricaAllegati" />
+            <button type="button" :disabled="caricamento" class="text-sm font-semibold px-3 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50" @click="fileAllegato?.click()">{{ caricamento ? 'Carico…' : '+ Aggiungi foto o file' }}</button>
+            <p v-if="erroreAllegato || erroreAllegatiSalvataggio" class="text-sm text-red-600 mt-1">{{ erroreAllegato || erroreAllegatiSalvataggio }}</p>
+          </div>
+
           <div v-if="form.trigger_type !== 'cliente_date_field'">
             <p class="field-label">📎 Allegati: documenti del sinistro</p>
             <p v-if="!usaEmail" class="text-xs text-amber-700 bg-amber-50 rounded px-2 py-1.5">Gli allegati partono solo via email: scegli "Email" o "Entrambi".</p>
@@ -363,6 +383,7 @@
             <div class="rounded-lg border border-gray-200 overflow-hidden">
               <p v-if="usaEmail" class="px-3 py-2 bg-gray-50 border-b border-gray-200 text-sm"><span class="text-gray-500">Oggetto:</span> <span class="font-medium">{{ anteprima.piano.subject }}</span></p>
               <p class="px-3 py-3 text-sm text-gray-800 whitespace-pre-line">{{ anteprima.piano.message }}</p>
+              <p v-if="usaEmail && anteprima.piano.allegati?.length" class="px-3 pb-3 text-xs text-gray-600">🖼 {{ elenco(anteprima.piano.allegati, 'nome') }}</p>
               <div v-if="anteprima.piano.documents?.length" class="px-3 pb-3 text-xs text-gray-600">
                 📎 {{ elenco(anteprima.piano.documents, 'nome_file') }}
               </div>
@@ -396,6 +417,8 @@ import { Link, router, useForm, usePage } from '@inertiajs/vue3'
 import axios from 'axios'
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue'
 import { BOZZA_VUOTA, MODELLI, type BozzaAutomazione, type DestinatarioAuto } from '@/Components/Impostazioni/modelliAutomazione'
+import { dimensione } from '@/chat'
+import { eFoto, problemaFile } from '@/allegatiEmail'
 import type { PageProps } from '@/types'
 
 interface Voce { id: number; etichetta: string }
@@ -422,9 +445,9 @@ const flash = computed(() => page.props.flash)
 
 // ── Stato del modulo ────────────────────────────────────────────────────────
 const iniziale = (): BozzaAutomazione => {
-  if (props.automazione) return { ...BOZZA_VUOTA, ...props.automazione }
+  if (props.automazione) return { ...BOZZA_VUOTA, ...props.automazione, allegati: (props.automazione.allegati ?? []).map((a) => ({ ...a })) }
   const m = MODELLI.find((x) => x.chiave === props.modello)
-  return { ...BOZZA_VUOTA, ...(m?.bozza ?? {}) }
+  return { ...BOZZA_VUOTA, allegati: [], ...(m?.bozza ?? {}) }
 }
 const form = useForm<BozzaAutomazione>(iniziale())
 const fotografia = ref(JSON.stringify(form.data()))
@@ -613,10 +636,38 @@ function inserisci(codice: string) {
   nextTick(() => { el?.focus(); el?.setSelectionRange(da + codice.length, da + codice.length) })
 }
 
+// ── Foto e file fissi ───────────────────────────────────────────────────────
+const fileAllegato = ref<HTMLInputElement | null>(null)
+const caricamento = ref(false)
+const erroreAllegato = ref('')
+const erroreAllegatiSalvataggio = computed(() => Object.entries(form.errors as Record<string, string | undefined>).find(([k]) => k.startsWith('allegati'))?.[1])
+async function caricaAllegati() {
+  erroreAllegato.value = ''
+  caricamento.value = true
+  for (const f of Array.from(fileAllegato.value?.files ?? [])) {
+    const problema = problemaFile(f, form.allegati)
+    if (problema) {
+      erroreAllegato.value = problema
+      continue
+    }
+    try {
+      const fd = new FormData()
+      fd.append('file', f)
+      const { data } = await axios.post(route('impostazioni.automazioni.allegato'), fd)
+      if (!data?.allegato) throw new Error()
+      form.allegati = [...form.allegati, data.allegato]
+    } catch (e: any) {
+      erroreAllegato.value = e.response?.data?.message || `«${f.name}» non caricato, riprova.`
+    }
+  }
+  caricamento.value = false
+  if (fileAllegato.value) fileAllegato.value.value = ''
+}
+
 // ── Errori sui nodi ─────────────────────────────────────────────────────────
 const errore = (k: string) => (form.errors as Record<string, string | undefined>)[k]
 const erroriInnesco = computed(() => ['trigger_type', 'tenant_status_id', 'watched_field', 'days_before', 'offset_days'].map(errore).find(Boolean))
-const erroriMessaggio = computed(() => Object.keys(form.errors).filter((k) => /^(channel|subject|message_template|recipients|document)/.test(k)).map(errore).find(Boolean))
+const erroriMessaggio = computed(() => Object.keys(form.errors).filter((k) => /^(channel|subject|message_template|recipients|document|allegati)/.test(k)).map(errore).find(Boolean))
 const erroriGenerali = computed(() => [errore('name')].filter(Boolean) as string[])
 
 // ── Salvataggio ─────────────────────────────────────────────────────────────
