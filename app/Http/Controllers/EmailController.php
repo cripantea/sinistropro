@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\SyncTenantMailboxJob;
 use App\Mail\OutboundEmailMessage;
+use App\Models\Contatto;
 use App\Models\EmailAttachment;
 use App\Models\EmailLog;
 use App\Models\EmailMessage;
@@ -194,11 +195,7 @@ class EmailController extends Controller
 
         $settings = $pratica->tenant?->mailSettings;
         $ispezione = $pratica->ispezioni()->latest()->with(['peritoContatto', 'carrozzeriaContatto'])->first();
-        $destinatari = collect([
-            ['label' => 'Cliente', 'email' => $pratica->cliente?->email],
-            ['label' => 'Perito', 'email' => $ispezione?->peritoContatto?->email],
-            ['label' => 'Carrozzeria', 'email' => $ispezione?->carrozzeriaContatto?->email],
-        ])->filter(fn ($d) => filled($d['email']))->values();
+        $destinatari = self::destinatari($pratica, $indirizzi, $ispezione);
 
         // Email partite dalle automazioni (benvenuto, avvisi…): prima si vedevano solo nel Registro email.
         $automatiche = EmailLog::acrossAllTenants()->where('tenant_id', $pratica->tenant_id)->where('pratica_id', $pratica->id)->with('automation:id,name')->latest('id')->limit(100)->get()
@@ -229,7 +226,8 @@ class EmailController extends Controller
 
         return response()->json([
             'messages' => $tutte,
-            'destinatari' => $destinatari,
+            'destinatari' => $destinatari['scelti'],
+            'rubrica' => $destinatari['rubrica'],
             'oggetto' => 'Sinistro '.ltrim($pratica->numero, '#').($pratica->cliente?->nome ? ' — '.$pratica->cliente->nome : ''),
             'emailConfigured' => (bool) ($settings && $settings->is_active && $settings->host),
         ]);
@@ -241,6 +239,41 @@ class EmailController extends Controller
      *
      * @return array<int, string>
      */
+    /**
+     * Chi si può scegliere come destinatario scrivendo dal sinistro: il cliente, chi è scelto nel sinistro
+     * dalla rubrica (studio peritale, amministratore…), perito e carrozzeria della perizia. In "rubrica"
+     * tutti gli altri contatti con email, da cercare nel campo.
+     *
+     * @return array{scelti: \Illuminate\Support\Collection, rubrica: \Illuminate\Support\Collection}
+     */
+    private static function destinatari(Pratica $pratica, array $indirizziCliente, $ispezione): array
+    {
+        $contatti = Contatto::acrossAllTenants()->where('tenant_id', $pratica->tenant_id)->where('is_active', true)
+            ->whereNotNull('email')->where('email', '!=', '')->orderBy('nome')->get(['id', 'nome', 'email', 'tags']);
+
+        $scelti = collect($indirizziCliente)->map(fn ($e) => ['label' => 'Cliente', 'nome' => $pratica->cliente?->nome, 'email' => $e]);
+        foreach ($pratica->contatti ?? [] as $categoria => $id) {
+            if ($c = $contatti->firstWhere('id', (int) $id)) {
+                $scelti->push(['label' => Str::ucfirst((string) $categoria), 'nome' => $c->nome, 'email' => $c->email]);
+            }
+        }
+        foreach (['Perito' => $ispezione?->peritoContatto, 'Carrozzeria' => $ispezione?->carrozzeriaContatto] as $label => $c) {
+            if (filled($c?->email)) {
+                $scelti->push(['label' => $label, 'nome' => $c->nome, 'email' => $c->email]);
+            }
+        }
+        $scelti = $scelti->map(fn ($d) => [...$d, 'email' => trim((string) $d['email'])])
+            ->filter(fn ($d) => filter_var($d['email'], FILTER_VALIDATE_EMAIL))
+            ->unique(fn ($d) => mb_strtolower($d['email']))->values();
+
+        $giaScelti = $scelti->pluck('email')->map(fn ($e) => mb_strtolower($e))->all();
+        $rubrica = $contatti->map(fn (Contatto $c) => [
+            'label' => Str::ucfirst((string) collect($c->tags ?? [])->first()) ?: 'Rubrica', 'nome' => $c->nome, 'email' => trim($c->email),
+        ])->filter(fn ($d) => filter_var($d['email'], FILTER_VALIDATE_EMAIL) && ! in_array(mb_strtolower($d['email']), $giaScelti, true))->values();
+
+        return ['scelti' => $scelti, 'rubrica' => $rubrica];
+    }
+
     private static function indirizziCliente(Pratica $pratica): array
     {
         $settings = $pratica->tenant?->mailSettings;

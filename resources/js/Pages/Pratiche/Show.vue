@@ -197,14 +197,32 @@
                 <span class="text-xs font-semibold text-gray-700">{{ nota.user?.name ?? 'Utente eliminato' }}</span>
                 <span class="text-xs text-gray-400">{{ formatDatetime(nota.created_at) }}</span>
               </div>
-              <p class="text-sm text-gray-700 whitespace-pre-line">{{ nota.nota }}</p>
-              <div class="mt-1.5 text-right">
-                <button
-                  v-if="canDeleteNota(nota)"
-                  @click="deleteNota(nota.id)"
-                  class="text-xs text-red-400 hover:text-red-600 transition"
-                >Elimina</button>
-              </div>
+              <form v-if="notaInModifica === nota.id" @submit.prevent="salvaNota(nota.id)">
+                <textarea v-model="modificaForm.nota" rows="3" maxlength="5000"
+                  class="w-full text-sm border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"></textarea>
+                <p v-if="modificaForm.errors.nota" class="text-xs text-red-600 mt-1">{{ modificaForm.errors.nota }}</p>
+                <div class="mt-1.5 flex justify-end gap-3">
+                  <button type="button" @click="notaInModifica = null" class="text-xs text-gray-500 hover:text-gray-700">Annulla</button>
+                  <button type="submit" :disabled="modificaForm.processing || !modificaForm.nota.trim()"
+                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 disabled:opacity-50">Salva</button>
+                </div>
+              </form>
+              <template v-else>
+                <p class="text-sm text-gray-700 whitespace-pre-line">{{ nota.nota }}</p>
+                <div class="mt-1.5 flex items-center justify-end gap-3">
+                  <span v-if="nota.updated_at && nota.updated_at !== nota.created_at" class="mr-auto text-xs text-gray-400 italic">modificata</span>
+                  <button
+                    v-if="canDeleteNota(nota)"
+                    @click="modificaNota(nota)"
+                    class="text-xs text-indigo-500 hover:text-indigo-700 transition"
+                  >Modifica</button>
+                  <button
+                    v-if="canDeleteNota(nota)"
+                    @click="deleteNota(nota.id)"
+                    class="text-xs text-red-400 hover:text-red-600 transition"
+                  >Elimina</button>
+                </div>
+              </template>
             </div>
           </div>
         </div>
@@ -384,7 +402,11 @@
       <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-gray-700">Allegati</h3>
-          <span class="text-xs text-gray-400">{{ allegatiList.length }} file totali</span>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">{{ allegatiList.length }} file totali</span>
+            <a v-if="allegatiList.length" :href="route('pratiche.allegati.zip', pratica.id)"
+              class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 border border-indigo-200 rounded-lg px-2.5 py-1 hover:bg-indigo-50">Scarica tutti (ZIP)</a>
+          </div>
         </div>
 
         <!-- Hidden shared file input -->
@@ -594,7 +616,7 @@ interface Ispezione {
   carrozzeria_contatto: ContattoInfo | null
 }
 interface TenantStatus { id: number; name: string; color: string; is_closed?: boolean }
-interface Nota { id: number; nota: string; user: { id: number; name: string } | null; created_at: string }
+interface Nota { id: number; nota: string; user: { id: number; name: string } | null; created_at: string; updated_at?: string | null }
 interface DocumentCategory { id: number; name: string; max_file_size_mb: number }
 interface Allegato {
   id: number
@@ -663,6 +685,22 @@ function submitNota() {
   notaForm.post(route('pratiche.note.store', props.pratica.id), {
     preserveScroll: true,
     onSuccess: () => notaForm.reset(),
+  })
+}
+
+const notaInModifica = ref<number | null>(null)
+const modificaForm = useForm({ nota: '' })
+
+function modificaNota(nota: Nota) {
+  modificaForm.clearErrors()
+  modificaForm.nota = nota.nota
+  notaInModifica.value = nota.id
+}
+
+function salvaNota(id: number) {
+  modificaForm.patch(route('pratiche.note.update', [props.pratica.id, id]), {
+    preserveScroll: true,
+    onSuccess: () => { notaInModifica.value = null },
   })
 }
 

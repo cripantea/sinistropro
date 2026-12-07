@@ -42,6 +42,36 @@ class PraticaNotaController extends Controller
     }
 
     /**
+     * PATCH /pratiche/{pratica}/note/{nota}
+     *
+     * Come per l'eliminazione: solo l'autore o un tenant-admin può modificare la nota.
+     */
+    public function update(
+        StorePraticaNotaRequest $request,
+        Pratica $pratica,
+        PraticaNota $nota,
+    ): JsonResponse|RedirectResponse {
+        $user = auth()->user();
+
+        abort_unless(
+            $nota->pratica_id === $pratica->id
+            && ($nota->user_id === $user->id || $user->isTenantAdmin()),
+            403,
+            'Non puoi modificare questa nota.'
+        );
+
+        $nota->update(['nota' => $request->validated('nota')]);
+
+        if ($request->expectsJson()) {
+            return response()->json(['data' => $nota->load('user:id,name'), 'message' => 'Nota modificata.']);
+        }
+
+        return redirect()
+            ->route('pratiche.show', $pratica)
+            ->with('success', 'Nota modificata.');
+    }
+
+    /**
      * DELETE /pratiche/{pratica}/note/{nota}
      *
      * Solo l'autore o un tenant-admin può eliminare la propria nota.

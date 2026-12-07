@@ -44,7 +44,7 @@ test('nel sinistro si vedono le email del cliente, quelle col numero in oggetto 
 
     $risposta = $this->getJson("/pratiche/{$this->pratica->id}/email")->assertOk()
         ->assertJsonPath('oggetto', 'Sinistro UNI-2026-778899 — Anna Bianchi')
-        ->assertJsonPath('destinatari.0.email', 'Anna@Example.com');
+        ->assertJsonPath('destinatari.0.email', 'anna@example.com');
     expect(collect($risposta->json('messages'))->pluck('id')->sort()->values()->all())
         ->toBe(collect([$delCliente->id, $colNumero->id, $scritta->id])->sort()->values()->all());
 

@@ -19,13 +19,14 @@
         <div>
           <label class="block text-xs font-medium text-gray-600 mb-1">A</label>
           <input v-model="bozza.to" type="email" required list="destinatari-sinistro" class="w-full text-sm border border-gray-300 rounded-lg px-3 py-2" placeholder="email@esempio.it" />
-          <datalist id="destinatari-sinistro"><option v-for="d in destinatari" :key="d.email" :value="d.email">{{ d.label }}</option></datalist>
+          <datalist id="destinatari-sinistro"><option v-for="d in [...destinatari, ...rubrica]" :key="d.email" :value="d.email">{{ d.label }}{{ d.nome ? ' · ' + d.nome : '' }}</option></datalist>
           <div v-if="destinatari.length" class="flex flex-wrap gap-1.5 mt-1.5">
-            <button v-for="d in destinatari" :key="d.email" type="button" @click="bozza.to = d.email"
+            <button v-for="d in destinatari" :key="d.email" type="button" @click="bozza.to = d.email" :title="d.email"
               class="text-xs rounded-full border px-2.5 py-0.5" :class="bozza.to === d.email ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:bg-white'">
-              {{ d.label }}: {{ d.email }}
+              <span class="font-medium">{{ d.label }}</span>{{ d.nome && d.label !== 'Cliente' ? ': ' + d.nome : ': ' + d.email }}
             </button>
           </div>
+          <p v-if="rubrica.length" class="text-xs text-gray-400 mt-1">Per altri contatti della rubrica scrivi il nome o l'email nel campo.</p>
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-600 mb-1">Oggetto</label>
@@ -103,7 +104,9 @@ const firme = reactive<StatoFirme>({ ...props.firme })
 const caricato = ref(false)
 const configurata = ref(false)
 const messaggi = ref<(EmailMessageItem & { automatica?: string })[]>([])
-const destinatari = ref<{ label: string; email: string }[]>([])
+type Destinatario = { label: string; nome?: string | null; email: string }
+const destinatari = ref<Destinatario[]>([])
+const rubrica = ref<Destinatario[]>([])
 const oggettoPredefinito = ref('')
 const aperto = ref<number | null>(null)
 
@@ -118,6 +121,7 @@ async function carica() {
   const { data } = await axios.get(route('pratiche.email', props.praticaId))
   messaggi.value = data.messages
   destinatari.value = data.destinatari
+  rubrica.value = data.rubrica ?? []
   oggettoPredefinito.value = data.oggetto
   configurata.value = data.emailConfigured
   caricato.value = true

@@ -93,6 +93,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Note della pratica
     Route::post('/pratiche/{pratica}/note', [PraticaNotaController::class, 'store'])->name('pratiche.note.store');
     Route::delete('/pratiche/{pratica}/note/{nota}', [PraticaNotaController::class, 'destroy'])->name('pratiche.note.destroy');
+    Route::patch('/pratiche/{pratica}/note/{nota}', [PraticaNotaController::class, 'update'])->name('pratiche.note.update');
 
     // Allegati: upload, download presigned URL, cancellazione
     Route::post('/pratiche/{pratica}/allegati', [\App\Http\Controllers\AllegatoController::class, 'store'])->name('allegati.store');
@@ -101,6 +102,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Esportazione PDF "Il Pacchetto"
     Route::get('/pratiche/{pratica}/export-pdf', PdfExportController::class)->name('pratiche.export-pdf');
+    // Tutti gli allegati del sinistro in uno ZIP
+    Route::get('/pratiche/{pratica}/allegati/zip', \App\Http\Controllers\AllegatiZipController::class)->name('pratiche.allegati.zip');
 
     // Ispezioni (sopralluoghi) — crea/aggiorna ispezione + aggiorna stato pratica
     Route::post('/pratiche/{pratica}/ispezioni', [IspezioneController::class, 'store'])->name('ispezioni.store');
