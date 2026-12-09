@@ -20,7 +20,14 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
+import { pageView, track, type TrackEvent } from '@/tracking'
 
-defineProps<{ tenantName: string; attivo: boolean; provaFino?: string | null }>()
+const props = defineProps<{ tenantName: string; attivo: boolean; provaFino?: string | null; traccia?: TrackEvent | null }>()
+
+onMounted(() => {
+  pageView()
+  if (props.traccia) track(props.traccia)
+})
 </script>

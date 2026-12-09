@@ -7,12 +7,14 @@ use App\Models\User;
 use App\Services\FusionCrm;
 use App\Services\MetaConversions;
 use App\Services\NuovaAgenzia;
+use App\Support\Provenienza;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -25,11 +27,8 @@ class RegistrazioneAgenziaController extends Controller
 {
     public function create(Request $request): Response
     {
-        // Da quale annuncio arriva (fbclid e utm passati dalla landing): si salva con la registrazione.
-        $arrivo = array_filter($request->only(['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content']), fn ($v) => is_string($v) && $v !== '' && strlen($v) < 300);
-        if ($arrivo) {
-            $request->session()->put('attribuzione', [...$arrivo, ...(isset($arrivo['fbclid']) ? ['fbclid_at' => (int) (microtime(true) * 1000)] : [])]);
-        }
+        // Da dove arriva (utm, fbclid, sito di provenienza e prima pagina passati dalla landing): si salva con la registrazione.
+        Provenienza::ricorda($request);
 
         return Inertia::render('Auth/Registrati', [
             'attivita' => collect(FusionCrm::ATTIVITA)->map(fn ($label, $value) => ['value' => $value, 'label' => $label])->values(),
@@ -40,9 +39,50 @@ class RegistrazioneAgenziaController extends Controller
     public function store(Request $request): RedirectResponse
     {
         // Campo nascosto: lo compilano solo i bot.
-        abort_if(filled($request->input('sito')), 422);
+        if (filled($request->input('sito'))) {
+            Provenienza::registra($request, 'BOT');
+            abort(422);
+        }
 
-        $data = $request->validate([
+        try {
+            $data = $this->valida($request);
+        } catch (ValidationException $e) {
+            // Solo i nomi dei campi sbagliati: niente email o altri dati della persona.
+            $campi = array_keys($e->errors());
+            $doppia = in_array('email', $campi, true) && is_string($request->input('email')) && User::where('email', strtolower($request->input('email')))->exists();
+            Provenienza::registra($request, $doppia ? 'DUPLICATE' : 'INVALID', ['reason' => implode(',', $campi)]);
+
+            throw $e;
+        }
+
+        $user = NuovaAgenzia::crea($data['agenzia'], $data['nome'], $data['email'], $data['password']);
+        // Solo chi si registra da solo ha la prova gratuita (Tenant::trialDays).
+        $user->tenant->forceFill(['settings' => [...$user->tenant->settings, 'registrazione_da_solo' => true, 'telefono_registrazione' => trim($data['telefono']),
+            'attivita' => $data['attivita'], 'pratiche_mese' => $data['sinistri'],
+            'attribuzione' => $request->session()->get(Provenienza::SESSIONE),
+        ]])->save();
+        $user = $user->fresh();
+        Provenienza::registra($request, 'SUCCESS', ['tenant_id' => $user->tenant_id, 'user_id' => $user->id]);
+        $request->session()->forget(Provenienza::SESSIONE);
+        FusionCrm::registrato($user);
+
+        $eventId = "sp-registrazione-{$user->tenant_id}";
+        MetaConversions::send($request, 'CompleteRegistration', $eventId, $user, ['content_name' => 'prova_sinistropro', 'attivita' => $data['attivita'], 'sinistri_mese' => $data['sinistri']]);
+        $request->session()->flash('traccia', ['event' => 'CompleteRegistration', 'eventID' => $eventId, 'params' => ['content_name' => 'prova_sinistropro'], 'canonico' => 'signup']);
+
+        Log::info('Registrazione: nuova agenzia', ['tenant' => $user->tenant_id, 'email' => $user->email]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return $user->tenant->trialDays() > 0
+            ? redirect()->route('registrati.carta')
+            : redirect()->route('abbonamento')->with('success', 'Account creato. Scegli il piano e attiva SinistroPro: dopo il pagamento si sblocca tutto.');
+    }
+
+    private function valida(Request $request): array
+    {
+        return $request->validate([
             'nome'     => ['required', 'string', 'max:255'],
             'agenzia'  => ['required', 'string', 'max:255'],
             'email'    => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
@@ -55,28 +95,6 @@ class RegistrazioneAgenziaController extends Controller
         ], [
             'nome' => 'nome e cognome', 'agenzia' => 'nome dell\'agenzia', 'telefono' => 'cellulare', 'attivita' => 'tipo di attività', 'sinistri' => 'sinistri gestiti',
         ]);
-
-        $user = NuovaAgenzia::crea($data['agenzia'], $data['nome'], $data['email'], $data['password']);
-        // Solo chi si registra da solo ha la prova gratuita (Tenant::trialDays).
-        $user->tenant->forceFill(['settings' => [...$user->tenant->settings, 'registrazione_da_solo' => true, 'telefono_registrazione' => trim($data['telefono']),
-            'attivita' => $data['attivita'], 'pratiche_mese' => $data['sinistri'],
-            'attribuzione' => $request->session()->pull('attribuzione'),
-        ]])->save();
-        $user = $user->fresh();
-        FusionCrm::registrato($user);
-
-        $eventId = "sp-registrazione-{$user->tenant_id}";
-        MetaConversions::send($request, 'CompleteRegistration', $eventId, $user, ['content_name' => 'prova_sinistropro', 'attivita' => $data['attivita'], 'sinistri_mese' => $data['sinistri']]);
-        $request->session()->flash('traccia', ['event' => 'CompleteRegistration', 'eventID' => $eventId, 'params' => ['content_name' => 'prova_sinistropro']]);
-
-        Log::info('Registrazione: nuova agenzia', ['tenant' => $user->tenant_id, 'email' => $user->email]);
-
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        return $user->tenant->trialDays() > 0
-            ? redirect()->route('registrati.carta')
-            : redirect()->route('abbonamento')->with('success', 'Account creato. Scegli il piano e attiva SinistroPro: dopo il pagamento si sblocca tutto.');
     }
 
     /** Dopo la prenotazione (o se la salta): il primo sinistro, con la guida. */

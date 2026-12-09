@@ -22,15 +22,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { Head, Link, router, usePage } from '@inertiajs/vue3'
 import SceltaPiano from '@/Components/Abbonamento/SceltaPiano.vue'
+import { pageView } from '@/tracking'
 import type { BillingSummary, PageProps } from '@/types'
 
 const props = defineProps<{ tenantName: string; billing: BillingSummary; stripeReady: boolean; checkoutUrl: string; trialDays?: number }>()
 
 const flash = computed(() => usePage<PageProps>().props.flash)
 const processing = ref(false)
+
+onMounted(pageView)
 
 function paga(interval: 'month' | 'year') {
   router.post(props.checkoutUrl, { interval }, {

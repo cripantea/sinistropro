@@ -124,7 +124,7 @@ const altezzaCalendario = ref(640)
 function messaggioCalendario(e: MessageEvent) {
   if (!props.bookingUrl || e.origin !== new URL(props.bookingUrl).origin) return
   if (e.data?.type === 'fusion-booking:height') altezzaCalendario.value = Math.max(400, Number(e.data.height) + 8)
-  if (e.data?.type === 'fusion-booking:booked') track({ event: 'Schedule', eventID: `sp-${passoDemo.value ? 'demo' : 'tecnico'}-${e.data.start ?? ''}`, params: { content_name: passoDemo.value ? 'demo_20' : 'onboarding_45' } })
+  if (e.data?.type === 'fusion-booking:booked') track({ event: 'Schedule', canonico: passoDemo.value ? 'demo_booked' : 'onboarding_booked', eventID: `sp-${passoDemo.value ? 'demo' : 'tecnico'}-${e.data.start ?? ''}`, params: { content_name: passoDemo.value ? 'demo_20' : 'onboarding_45' } })
   // Demo: si resta qui con la conferma e il link per attivare la prova quando vuole.
   if (passoDemo.value) {
     if (e.data?.type === 'fusion-booking:booked') demoPrenotata.value = true
