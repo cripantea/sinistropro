@@ -49,10 +49,11 @@
       <Link :href="route('clienti.import')" class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Importa i clienti →</Link>
     </div>
 
-    <div class="py-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+    <!-- Blocchi nell'ordine scelto dall'agenzia (Impostazioni → Pagina sinistro): flex + order -->
+    <div class="py-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4">
 
       <!-- Nominativo cliente -->
-      <div v-if="pratica.cliente" class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 flex items-center gap-4">
+      <div v-if="pratica.cliente && mostra('cliente')" :style="posto('cliente')" class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 flex items-center gap-4">
         <div class="flex-shrink-0 w-10 h-10 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-sm font-bold">
           {{ initials(pratica.cliente.nome) }}
         </div>
@@ -118,7 +119,7 @@
       </div>
 
       <!-- Metadati essenziali -->
-      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+      <div :style="posto('stato')" class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           <div>
             <span class="text-gray-400 text-xs uppercase tracking-wide">Creato da</span>
@@ -181,7 +182,7 @@
       </div>
 
       <!-- NOTE: in alto, subito sotto i dati principali (richiesta Infortunistica Milano) -->
-      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5 flex flex-col">
+      <div v-if="mostra('note')" :style="posto('note')" class="bg-white rounded-xl border border-gray-200 shadow-sm p-5 flex flex-col">
         <h3 class="text-sm font-semibold text-gray-700 mb-4">Note</h3>
 
         <div class="flex-1 overflow-y-auto max-h-96 space-y-4 mb-4 pr-1">
@@ -246,7 +247,7 @@
       </div>
 
       <!-- Dati del sinistro (solo se il tenant ha campi personalizzati configurati) -->
-      <div v-if="schema.length > 0" class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+      <div v-if="schema.length > 0 && mostra('campi')" :style="posto('campi')" class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
         <h3 class="text-sm font-semibold text-gray-700 mb-3">Dati del sinistro</h3>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           <div v-for="field in schema" :key="field.name">
@@ -265,7 +266,7 @@
       </div>
 
       <!-- Perito / Carrozzeria -->
-      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+      <div v-if="mostra('contatti')" :style="posto('contatti')" class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-gray-700">{{ categorieRubrica.length ? 'Contatti del sinistro' : 'Perito / Carrozzeria' }}</h3>
           <Link :href="route('rubrica.index')" class="text-xs text-indigo-600 hover:underline">Gestisci rubrica</Link>
@@ -338,7 +339,7 @@
       </div>
 
       <!-- MODULI — una scheda per modulo, come le categorie, più "Compila tutti" -->
-      <div v-if="moduliConPdf.length" class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+      <div v-if="moduliConPdf.length && mostra('moduli')" :style="posto('moduli')" class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
         <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
           <div>
             <h3 class="text-sm font-semibold text-gray-700">Moduli</h3>
@@ -399,7 +400,7 @@
       </div>
 
       <!-- ALLEGATI — una riga per categoria -->
-      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+      <div v-if="mostra('allegati')" :style="posto('allegati')" class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-gray-700">Allegati</h3>
           <div class="flex items-center gap-3">
@@ -537,10 +538,10 @@
       </div>
 
       <!-- EMAIL -->
-      <EmailSinistroPanel :pratica-id="props.pratica.id" :firme="firme" />
+      <EmailSinistroPanel v-if="mostra('email')" :style="posto('email')" class="!mb-0" :pratica-id="props.pratica.id" :firme="firme" />
 
       <!-- WHATSAPP -->
-      <PraticaChatPanel :pratica-id="props.pratica.id" />
+      <PraticaChatPanel v-if="mostra('whatsapp')" :style="posto('whatsapp')" class="!mb-0" :pratica-id="props.pratica.id" />
 
     </div>
 
@@ -666,7 +667,16 @@ const props   = defineProps<{
   fieldDictionary: DictEntry[]
   tagUsati: string[]
   compagnie: string[]
+  blocchi?: { chiave: string; visibile: boolean }[]
 }>()
+
+// Ordine e visibilità dei blocchi scelti dall'agenzia; senza dati: ordine della pagina, tutti visibili.
+const ordineBlocchi = computed(() => new Map((props.blocchi ?? []).map((b, i) => [b.chiave, { i, visibile: b.visibile }])))
+const mostra = (chiave: string) => ordineBlocchi.value.get(chiave)?.visibile ?? true
+const posto  = (chiave: string) => {
+  const b = ordineBlocchi.value.get(chiave)
+  return b ? { order: b.i } : undefined
+}
 
 // Indietro: alla Board, alla tabella (con i filtri) o al cliente, a seconda di dove si era.
 const ritorno = ritornoSinistro()

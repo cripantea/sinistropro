@@ -199,6 +199,8 @@ Route::middleware(['auth', 'verified'])->prefix('impostazioni')->name('impostazi
     Route::post('/campi',     [ImpCampi::class, 'update'])->name('campi.update');
     Route::get('/categorie',  [ImpCategorie::class, 'show'])->name('categorie');
     Route::post('/categorie', [ImpCategorie::class, 'update'])->name('categorie.update');
+    Route::get('/pagina-sinistro',  [\App\Http\Controllers\Impostazioni\PaginaSinistroController::class, 'show'])->name('pagina-sinistro');
+    Route::post('/pagina-sinistro', [\App\Http\Controllers\Impostazioni\PaginaSinistroController::class, 'update'])->name('pagina-sinistro.update');
 
     Route::get('/automazioni',                        [ImpAutomazioni::class, 'index'])->name('automazioni.index');
     Route::get('/automazioni/nuova',                  [ImpAutomazioni::class, 'create'])->name('automazioni.create');

@@ -345,6 +345,7 @@ class PraticaController extends Controller
             'fieldDictionary' => $fieldDictionary,
             'tagUsati'        => Pratica::tagUsati($pratica->tenant_id),
             'compagnie'       => $this->compagnie(),
+            'blocchi'         => $pratica->tenant?->blocchiSinistro() ?? \App\Support\BlocchiSinistro::normalizza(null),
         ]);
     }
 

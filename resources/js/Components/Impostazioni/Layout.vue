@@ -52,6 +52,7 @@ const voci = computed(() => {
     v('Stati e avvisi', '🔔', 'impostazioni.stati', '/impostazioni/stati'),
     v('Campi', '🧾', 'impostazioni.campi', '/impostazioni/campi'),
     v('Categorie documenti', '📁', 'impostazioni.categorie', '/impostazioni/categorie'),
+    v('Pagina sinistro', '🧱', 'impostazioni.pagina-sinistro', '/impostazioni/pagina-sinistro'),
     v('Automazioni', '⚡', 'impostazioni.automazioni.index', '/impostazioni/automazioni'),
     v('Casella email', '✉️', 'impostazioni.email', '/impostazioni/email'),
     v('WhatsApp', '💬', 'whatsapp.index', '/whatsapp'),

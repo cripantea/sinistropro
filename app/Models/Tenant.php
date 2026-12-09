@@ -28,6 +28,7 @@ class Tenant extends Model
 
     protected $casts = [
         'settings'                          => 'array',
+        'blocchi_sinistro'                  => 'array',
         'billing_details'                   => 'array',
         'free_until'                        => 'date',
         'setup_fee_paid_at'                 => 'datetime',
@@ -119,6 +120,12 @@ class Tenant extends Model
     protected static function booted(): void
     {
         static::saved(fn () => Pratica::dimenticaCampoNumero());
+    }
+
+    /** Blocchi della pagina del sinistro nell'ordine scelto dall'agenzia (Impostazioni → Pagina sinistro). */
+    public function blocchiSinistro(): array
+    {
+        return \App\Support\BlocchiSinistro::normalizza($this->blocchi_sinistro);
     }
 
     public function categorieDocumenti(): \Illuminate\Support\Collection
