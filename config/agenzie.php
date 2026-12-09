@@ -20,6 +20,9 @@ return [
         // Pacchetto PDF: riga "Data del sinistro" in Dati Principali, presa da questo campo data
         // del sinistro (Impostazioni → Campi). Se non c'è, il primo campo data con "sinistro" nel nome.
         'pdf_data_sinistro' => 'data_accadimento_sinistro',
+        // Pacchetto PDF: riga "Nome e cognome" sotto il cliente, presa dalle etichette del sinistro
+        // (quando il cliente è una carrozzeria, qui scrivono il nome della persona). Solo se piene.
+        'pdf_persona_da_etichette' => true,
         // Categorie proposte in rubrica, oltre a quelle di tutti.
         'categorie_rubrica' => ['medico legale di parte', 'medico legale assicurazione'],
     ],

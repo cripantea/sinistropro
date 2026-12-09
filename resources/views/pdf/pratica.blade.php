@@ -247,6 +247,12 @@
           @endif
         </td>
       </tr>
+      @if(!empty($persona))
+        <tr>
+          <td class="label">Nome e cognome</td>
+          <td colspan="3" style="font-weight: bold;">{{ $persona }}</td>
+        </tr>
+      @endif
       @if(isset($dataSinistro))
         <tr>
           <td class="label">Data del sinistro</td>

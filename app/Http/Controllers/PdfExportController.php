@@ -53,11 +53,27 @@ class PdfExportController extends Controller
         return [
             'pratica'           => $pratica,
             'dataSinistro'      => self::dataSinistro($pratica),
+            'persona'           => self::persona($pratica),
             'mostraLiquidatore' => $mostra,
             'liquidatore'       => $mostra && $id
                 ? Contatto::withoutGlobalScopes()->where('tenant_id', $pratica->tenant_id)->find($id)
                 : null,
         ];
+    }
+
+    /**
+     * Nome e cognome della persona a cui si riferisce il sinistro, per le agenzie che lo scrivono
+     * nelle etichette (cliente = carrozzeria). null = riga non mostrata.
+     */
+    private static function persona(Pratica $pratica): ?string
+    {
+        if (! config('agenzie.'.$pratica->tenant_id.'.pdf_persona_da_etichette')) {
+            return null;
+        }
+
+        $nomi = collect($pratica->tags ?? [])->map(fn ($t) => trim((string) $t))->filter()->unique();
+
+        return $nomi->isNotEmpty() ? $nomi->implode(', ') : null;
     }
 
     /**

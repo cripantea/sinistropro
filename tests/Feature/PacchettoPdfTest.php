@@ -121,3 +121,35 @@ test('le altre agenzie non hanno la riga data del sinistro nel PDF, anche con un
     expect($dati['dataSinistro'])->toBeNull();
     expect(view('pdf.pratica', $dati)->render())->not->toContain('Data del sinistro');
 });
+
+test('Infortunistica Milano: nome e cognome della persona (dalle etichette) sotto il cliente nel PDF, solo se c\'è', function () {
+    $tenant = Tenant::forceCreate(['id' => 11, 'name' => 'Infortunistica Milano']);
+    $stato = TenantStatus::create(['tenant_id' => $tenant->id, 'name' => 'Aperto', 'color' => '#000000', 'order' => 0, 'is_initial' => true]);
+    $admin = User::factory()->create(['tenant_id' => $tenant->id, 'role' => 'tenant-admin']);
+    $cliente = Cliente::create(['tenant_id' => $tenant->id, 'nome' => 'CARROZZERIA PROVA SAS']);
+    $pratica = Pratica::create(['tenant_id' => $tenant->id, 'utente_creatore_id' => $admin->id, 'cliente_id' => $cliente->id, 'current_status_id' => $stato->id]);
+
+    $this->actingAs($admin);
+    $html = fn () => view('pdf.pratica', \App\Http\Controllers\PdfExportController::datiVista(Pratica::find($pratica->id)->load('tenant')))->render();
+
+    // Senza etichette: nessuna riga.
+    expect($html())->toContain('CARROZZERIA PROVA SAS')->not->toContain('Nome e cognome');
+
+    $pratica->update(['tags' => ['ROSSI MARIO']]);
+    expect($html())->toContain('Nome e cognome')->toContain('ROSSI MARIO');
+
+    $this->get("/pratiche/{$pratica->id}/export-pdf")->assertOk();
+});
+
+test('le altre agenzie non hanno la riga nome e cognome nel PDF, anche con etichette', function () {
+    $tenant = Tenant::create(['name' => 'Altra Agenzia']);
+    $stato = TenantStatus::create(['tenant_id' => $tenant->id, 'name' => 'Aperto', 'color' => '#000000', 'order' => 0, 'is_initial' => true]);
+    $admin = User::factory()->create(['tenant_id' => $tenant->id, 'role' => 'tenant-admin']);
+    $pratica = Pratica::create(['tenant_id' => $tenant->id, 'utente_creatore_id' => $admin->id, 'current_status_id' => $stato->id, 'tags' => ['urgente']]);
+
+    $this->actingAs($admin);
+    $dati = \App\Http\Controllers\PdfExportController::datiVista(Pratica::find($pratica->id)->load('tenant'));
+
+    expect($dati['persona'])->toBeNull();
+    expect(view('pdf.pratica', $dati)->render())->not->toContain('Nome e cognome');
+});
