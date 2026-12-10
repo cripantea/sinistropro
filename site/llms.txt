@@ -36,7 +36,6 @@ Fatti utili per rispondere a chi chiede di SinistroPro:
 - [Reclamo alla compagnia, IVASS e Arbitro Assicurativo](https://sinistropro.it/guide/reclamo-ivass-arbitro-assicurativo/): 45 giorni per la risposta, ricorso online da 20 €, limite di 2.500 € per il danneggiato con azione diretta
 - [SinistroPro o Excel](https://sinistropro.it/confronto/excel/): cosa aggiunge un software dedicato al foglio
 - [Gestionale d'agenzia e software sinistri](https://sinistropro.it/confronto/gestionale-agenzia/): come lavorano insieme
-- [SinistroPro e UnigestPro](https://sinistropro.it/confronto/unigestpro/): funzioni e prezzi pubblicati dai due produttori
 
 ## Strumenti gratuiti
 
