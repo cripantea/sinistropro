@@ -12,7 +12,7 @@ defineProps<{ dark?: boolean }>()
     <img src="/images/fusionsoft-mark.png" alt="" class="h-5 w-5 shrink-0 object-contain" />
     <span class="flex flex-col leading-tight">
       <span class="text-xs">Un prodotto <strong class="font-semibold" :class="dark ? 'text-gray-200' : 'text-gray-700'">Fusionsoft</strong></span>
-      <span class="text-[10px] opacity-80">Fusion Media di Luca Gabriele Pantea · P.IVA 13148540969</span>
+      <span class="text-[10px] opacity-80">Fusionsoft di Luca Gabriele Pantea · P.IVA 13148540969</span>
     </span>
   </a>
 </template>

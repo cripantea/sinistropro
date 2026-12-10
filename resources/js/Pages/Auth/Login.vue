@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import FusionsoftBadge from '@/Components/FusionsoftBadge.vue'
+import SinistroProLogo from '@/Components/SinistroProLogo.vue'
+import TornaAlSito from '@/Components/TornaAlSito.vue'
 import { computed } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
 import InputError from '@/Components/InputError.vue'
@@ -19,6 +21,9 @@ const form = useForm({
 
 const currentYear = computed(() => new Date().getFullYear())
 
+// Solo funzioni che ci sono davvero nell'app.
+const funzioni = ['Board delle pratiche', 'Scadenze e avvisi', 'Documenti per categoria', 'WhatsApp ed email', 'Automazioni con conferma']
+
 const submit = () => {
   form.post(route('login'), {
     onFinish: () => form.reset('password'),
@@ -29,130 +34,76 @@ const submit = () => {
 <template>
   <Head title="Accedi — SinistroPro" />
 
-  <div class="min-h-screen flex">
+  <div class="min-h-screen flex bg-white">
 
-    <!-- ── Pannello sinistro branded (desktop only) ── -->
-    <div class="hidden lg:flex lg:w-[58%] relative overflow-hidden flex-col"
-         style="background: linear-gradient(145deg, #1e3a8a 0%, #172554 55%, #0b1430 100%);">
+    <!-- ── Pannello sinistro (desktop): stesso fondo scuro della barra laterale dell'app ── -->
+    <div class="hidden lg:flex lg:w-[56%] relative overflow-hidden flex-col bg-gray-900">
 
-      <!-- Dot-grid di sfondo -->
-      <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <!-- Griglia di punti leggera -->
+      <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <pattern id="dotgrid" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="1.2" fill="white" fill-opacity="0.06"/>
+            <circle cx="1.5" cy="1.5" r="1.2" fill="white" fill-opacity="0.05"/>
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#dotgrid)"/>
       </svg>
+      <div class="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full pointer-events-none"
+           style="background: radial-gradient(circle, rgba(59,130,246,0.16) 0%, transparent 68%)"></div>
 
-      <!-- Glow radiali -->
-      <div class="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full pointer-events-none"
-           style="background: radial-gradient(circle, rgba(96,165,250,0.15) 0%, transparent 68%)"></div>
-      <div class="absolute -bottom-32 -right-32 w-[520px] h-[520px] rounded-full pointer-events-none"
-           style="background: radial-gradient(circle, rgba(96,165,250,0.10) 0%, transparent 68%)"></div>
+      <div class="relative z-10 flex flex-col h-full justify-between p-12 xl:p-14">
 
-      <!-- Linee decorative in basso -->
-      <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 900 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <polyline points="0,250  180,130  360,200  540,80  720,160  900,100"
-                  fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.2"/>
-        <polyline points="0,290  180,170  360,240  540,120  720,200  900,140"
-                  fill="none" stroke="#60a5fa" stroke-width="0.7" opacity="0.10"/>
-        <circle cx="180" cy="130" r="3.5" fill="#60a5fa" opacity="0.4"/>
-        <circle cx="360" cy="200" r="3.5" fill="#60a5fa" opacity="0.4"/>
-        <circle cx="540" cy="80"  r="3.5" fill="#60a5fa" opacity="0.4"/>
-        <circle cx="720" cy="160" r="3.5" fill="#60a5fa" opacity="0.4"/>
-        <line x1="180" y1="130" x2="180" y2="320" stroke="#60a5fa" stroke-width="0.6" opacity="0.10"/>
-        <line x1="360" y1="200" x2="360" y2="320" stroke="#60a5fa" stroke-width="0.6" opacity="0.10"/>
-        <line x1="540" y1="80"  x2="540" y2="320" stroke="#60a5fa" stroke-width="0.6" opacity="0.10"/>
-        <line x1="720" y1="160" x2="720" y2="320" stroke="#60a5fa" stroke-width="0.6" opacity="0.10"/>
-      </svg>
-
-      <!-- Barra accent diagonale destra -->
-      <div class="absolute top-0 right-0 w-1 h-full opacity-20"
-           style="background: linear-gradient(to bottom, #60a5fa, transparent)"></div>
-
-      <!-- Contenuto pannello -->
-      <div class="relative z-10 flex flex-col h-full justify-between p-14">
-
-        <!-- Logo -->
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-               style="background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"
-                    stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M9 12l2 2 4-4" stroke="white" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-white font-bold text-base leading-none tracking-wide">SinistroPro</p>
-            <p class="text-blue-400 text-[10px] font-semibold tracking-[0.18em] mt-0.5 uppercase">Piattaforma assicurativa</p>
-          </div>
+        <div class="flex items-center justify-between">
+          <SinistroProLogo dark />
+          <TornaAlSito dark />
         </div>
 
-        <!-- Hero copy -->
         <div class="max-w-md">
-          <div class="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full text-xs font-medium text-blue-200"
-               style="background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.22);">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
-            Gestione sinistri multi-azienda
-          </div>
-          <h1 class="text-white font-bold leading-tight mb-4"
-              style="font-size: clamp(1.9rem, 3vw, 2.6rem);">
-            Ogni sinistro,<br/>sotto controllo.<br/>In tempo reale.
+          <h1 class="text-white font-bold leading-tight mb-4" style="font-size: clamp(1.9rem, 3vw, 2.6rem);">
+            Ogni sinistro,<br/>sotto controllo.
           </h1>
-          <p class="text-blue-200 text-[0.93rem] leading-relaxed">
-            Centralizza la gestione dei sinistri, monitora scadenze e avvisi,
-            condividi sinistri con il tuo team — tutto in un unico posto sicuro.
+          <p class="text-gray-300 text-[0.95rem] leading-relaxed">
+            Le pratiche sulla Board, le scadenze con i loro avvisi, i documenti divisi per categoria
+            e i messaggi WhatsApp ed email del cliente: tutto dentro la stessa pratica.
           </p>
 
-          <!-- Feature pills -->
-          <div class="flex flex-wrap gap-2 mt-7">
-            <span v-for="f in ['Sinistri in tempo reale', 'Avvisi automatici', 'Multi-azienda', 'Documenti sicuri']"
-                  :key="f"
-                  class="inline-flex items-center gap-1.5 text-xs text-blue-100 px-3 py-1 rounded-full"
-                  style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.10);">
-              <svg class="w-3 h-3 text-blue-400" fill="none" viewBox="0 0 24 24"
-                   stroke="currentColor" stroke-width="2.5">
+          <ul class="flex flex-wrap gap-2 mt-7">
+            <li v-for="f in funzioni" :key="f"
+                class="inline-flex items-center gap-1.5 text-xs text-gray-200 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+              <svg class="w-3 h-3 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
               </svg>
               {{ f }}
-            </span>
-          </div>
+            </li>
+          </ul>
         </div>
 
-        <!-- Footer -->
         <div class="space-y-4">
           <FusionsoftBadge dark />
-          <div class="flex items-center gap-4">
-            <p class="text-blue-700 text-xs">© {{ currentYear }} SinistroPro</p>
-            <span class="w-px h-3 bg-blue-900"></span>
-            <p class="text-blue-700 text-xs">Tutti i diritti riservati</p>
-          </div>
+          <p class="text-gray-500 text-xs">© {{ currentYear }} SinistroPro · Tutti i diritti riservati</p>
         </div>
 
       </div>
     </div>
 
-    <!-- ── Pannello destro form ── -->
-    <div class="w-full lg:w-[42%] flex flex-col items-center justify-center bg-white px-8 sm:px-14 py-14">
+    <!-- ── Pannello destro: modulo ── -->
+    <div class="w-full lg:w-[44%] flex flex-col bg-white">
 
-      <!-- Header mobile -->
-      <div class="mb-8 text-center lg:hidden">
-        <p class="text-gray-900 font-bold text-xl">SinistroPro</p>
-        <p class="text-xs font-semibold tracking-widest uppercase mt-0.5" style="color: #1e3a8a;">Piattaforma assicurativa</p>
+      <!-- Barra in alto (mobile): torna al sito + marchio -->
+      <div class="lg:hidden flex items-center justify-between px-5 pt-5">
+        <TornaAlSito />
+        <SinistroProLogo />
       </div>
 
-      <div class="w-full max-w-[340px]">
+      <div class="flex-1 flex flex-col items-center justify-center px-6 sm:px-14 py-12">
+      <div class="w-full max-w-[360px]">
 
-        <!-- Heading -->
         <div class="mb-8">
           <h2 class="text-2xl font-bold text-gray-900">Bentornato</h2>
-          <p class="text-gray-400 text-sm mt-1">Accedi al pannello sinistri</p>
+          <p class="text-gray-500 text-sm mt-1">Accedi a SinistroPro</p>
         </div>
 
-        <!-- Status message (es. reset password completato) -->
+        <!-- Messaggio di stato (es. reset password completato) -->
         <div v-if="status"
              class="mb-5 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
           {{ status }}
@@ -162,11 +113,8 @@ const submit = () => {
 
         <form v-if="!fusion?.enabled || fusion.legacy" @submit.prevent="submit" class="space-y-5">
 
-          <!-- Email -->
           <div>
-            <label for="email" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">
-              Indirizzo Email
-            </label>
+            <label for="email" class="field-label">Email</label>
             <input
               id="email"
               v-model="form.email"
@@ -174,26 +122,20 @@ const submit = () => {
               autocomplete="username"
               required
               autofocus
-              placeholder="mario@azienda.it"
-              class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition"
-              :class="form.errors.email
-                ? 'border-red-400 focus:ring-red-300'
-                : 'focus:ring-blue-300 focus:border-blue-500'"
+              placeholder="mario@agenzia.it"
+              class="field-input"
+              :class="form.errors.email ? 'border-red-400 focus:ring-red-300' : ''"
             />
             <InputError :message="form.errors.email" class="mt-1.5" />
           </div>
 
-          <!-- Password -->
           <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="password" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide">
-                Password
-              </label>
+            <div class="flex items-center justify-between mb-1">
+              <label for="password" class="block text-sm font-medium text-slate-700">Password</label>
               <Link
                 v-if="canResetPassword"
                 :href="route('password.request')"
-                class="text-xs font-medium transition-colors"
-                style="color: #1e3a8a;"
+                class="text-xs font-medium text-indigo-600 hover:text-indigo-700 transition-colors"
               >
                 Password dimenticata?
               </Link>
@@ -204,28 +146,25 @@ const submit = () => {
               type="password"
               autocomplete="current-password"
               required
-              class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition"
-              :class="form.errors.password
-                ? 'border-red-400 focus:ring-red-300'
-                : 'focus:ring-blue-300 focus:border-blue-500'"
+              class="field-input"
+              :class="form.errors.password ? 'border-red-400 focus:ring-red-300' : ''"
             />
             <InputError :message="form.errors.password" class="mt-1.5" />
           </div>
 
-          <!-- Remember me -->
           <div class="flex items-center gap-2">
             <input v-model="form.remember" type="checkbox" id="remember"
-                   class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-            <label for="remember" class="text-sm text-gray-500 cursor-pointer select-none">
+                   class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
+            <label for="remember" class="text-sm text-gray-600 cursor-pointer select-none">
               Ricordami
             </label>
           </div>
 
-          <!-- Submit -->
+          <!-- Stesso pulsante primario dell'app -->
           <button
             type="submit"
             :disabled="form.processing"
-            class="signin-btn w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-white text-sm font-semibold transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+            class="w-full bg-indigo-600 text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transition disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             <svg v-if="form.processing" class="animate-spin h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
@@ -238,21 +177,15 @@ const submit = () => {
 
         <p class="text-sm text-gray-500 text-center mt-6">
           Nuova agenzia?
-          <Link :href="route('registrati')" class="font-medium" style="color: #1e3a8a;">Crea il tuo account</Link>
+          <Link :href="route('registrati')" class="font-medium text-indigo-600 hover:text-indigo-700">Crea il tuo account</Link>
         </p>
       </div>
+      </div>
 
-      <FusionsoftBadge class="mt-10 lg:hidden" />
+      <div class="lg:hidden flex justify-center px-5 pb-8">
+        <FusionsoftBadge />
+      </div>
     </div>
 
   </div>
 </template>
-
-<style scoped>
-.signin-btn {
-  background-color: #1e3a8a;
-}
-.signin-btn:hover:not(:disabled) {
-  background-color: #172554;
-}
-</style>

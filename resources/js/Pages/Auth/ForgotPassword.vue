@@ -1,66 +1,62 @@
 <script setup lang="ts">
-import GuestLayout from '@/Layouts/GuestLayout.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import GuestLayout from '@/Layouts/GuestLayout.vue'
+import InputError from '@/Components/InputError.vue'
+import { Head, Link, useForm } from '@inertiajs/vue3'
 
 defineProps<{
-    status?: string;
-}>();
+  status?: string
+}>()
 
 const form = useForm({
-    email: '',
-});
+  email: '',
+})
 
 const submit = () => {
-    form.post(route('password.email'));
-};
+  form.post(route('password.email'))
+}
 </script>
 
 <template>
-    <GuestLayout>
-        <Head title="Forgot Password" />
+  <GuestLayout>
+    <Head title="Password dimenticata — SinistroPro" />
 
-        <div class="mb-4 text-sm text-gray-600">
-            Forgot your password? No problem. Just let us know your email
-            address and we will email you a password reset link that will allow
-            you to choose a new one.
-        </div>
+    <h1 class="text-xl font-bold text-gray-900">Password dimenticata?</h1>
+    <p class="text-gray-500 text-sm mt-1">
+      Scrivi l'email con cui accedi: ti mandiamo un link per sceglierne una nuova.
+    </p>
 
-        <div
-            v-if="status"
-            class="mb-4 text-sm font-medium text-green-600"
-        >
-            {{ status }}
-        </div>
+    <div v-if="status" class="mt-5 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
+      {{ status }}
+    </div>
 
-        <form @submit.prevent="submit">
-            <div>
-                <InputLabel for="email" value="Email" />
+    <form @submit.prevent="submit" class="space-y-5 mt-6">
+      <div>
+        <label for="email" class="field-label">Email</label>
+        <input
+          id="email"
+          v-model="form.email"
+          type="email"
+          required
+          autofocus
+          autocomplete="username"
+          placeholder="mario@agenzia.it"
+          class="field-input"
+        />
+        <InputError class="mt-1.5" :message="form.errors.email" />
+      </div>
 
-                <TextInput
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autofocus
-                    autocomplete="username"
-                />
+      <button
+        type="submit"
+        :disabled="form.processing"
+        class="w-full bg-indigo-600 text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transition disabled:opacity-60 flex items-center justify-center gap-2"
+      >
+        {{ form.processing ? 'Invio in corso…' : 'Mandami il link' }}
+      </button>
+    </form>
 
-                <InputError class="mt-2" :message="form.errors.email" />
-            </div>
-
-            <div class="mt-4 flex items-center justify-end">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Email Password Reset Link
-                </PrimaryButton>
-            </div>
-        </form>
-    </GuestLayout>
+    <p class="text-sm text-gray-500 text-center mt-6">
+      Te la sei ricordata?
+      <Link :href="route('login')" class="font-medium text-indigo-600 hover:text-indigo-700">Accedi</Link>
+    </p>
+  </GuestLayout>
 </template>

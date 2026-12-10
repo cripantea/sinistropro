@@ -1,59 +1,49 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import GuestLayout from '@/Layouts/GuestLayout.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { computed } from 'vue'
+import GuestLayout from '@/Layouts/GuestLayout.vue'
+import { Head, Link, useForm } from '@inertiajs/vue3'
 
 const props = defineProps<{
-    status?: string;
-}>();
+  status?: string
+}>()
 
-const form = useForm({});
+const form = useForm({})
 
 const submit = () => {
-    form.post(route('verification.send'));
-};
+  form.post(route('verification.send'))
+}
 
-const verificationLinkSent = computed(
-    () => props.status === 'verification-link-sent',
-);
+const verificationLinkSent = computed(() => props.status === 'verification-link-sent')
 </script>
 
 <template>
-    <GuestLayout>
-        <Head title="Email Verification" />
+  <GuestLayout>
+    <Head title="Conferma la tua email — SinistroPro" />
 
-        <div class="mb-4 text-sm text-gray-600">
-            Thanks for signing up! Before getting started, could you verify your
-            email address by clicking on the link we just emailed to you? If you
-            didn't receive the email, we will gladly send you another.
-        </div>
+    <h1 class="text-xl font-bold text-gray-900">Conferma la tua email</h1>
+    <p class="text-gray-500 text-sm mt-1">
+      Ti abbiamo mandato un'email con un link: aprilo per confermare l'indirizzo e iniziare.
+      Non la trovi? Guarda nello spam oppure fattene mandare un'altra.
+    </p>
 
-        <div
-            class="mb-4 text-sm font-medium text-green-600"
-            v-if="verificationLinkSent"
-        >
-            A new verification link has been sent to the email address you
-            provided during registration.
-        </div>
+    <div v-if="verificationLinkSent" class="mt-5 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
+      Ti abbiamo mandato un nuovo link all'indirizzo che hai usato per registrarti.
+    </div>
 
-        <form @submit.prevent="submit">
-            <div class="mt-4 flex items-center justify-between">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Resend Verification Email
-                </PrimaryButton>
+    <form @submit.prevent="submit" class="mt-6">
+      <button
+        type="submit"
+        :disabled="form.processing"
+        class="w-full bg-indigo-600 text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transition disabled:opacity-60 flex items-center justify-center gap-2"
+      >
+        {{ form.processing ? 'Invio in corso…' : 'Mandami di nuovo il link' }}
+      </button>
+    </form>
 
-                <Link
-                    :href="route('logout')"
-                    method="post"
-                    as="button"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                    >Log Out</Link
-                >
-            </div>
-        </form>
-    </GuestLayout>
+    <p class="text-sm text-gray-500 text-center mt-6">
+      <Link :href="route('logout')" method="post" as="button" class="font-medium text-gray-600 underline underline-offset-2 hover:text-gray-900">
+        Esci
+      </Link>
+    </p>
+  </GuestLayout>
 </template>

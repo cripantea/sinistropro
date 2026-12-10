@@ -5,6 +5,9 @@ import { loadStripe, type StripeEmbeddedCheckout } from '@stripe/stripe-js'
 import axios from 'axios'
 import InputError from '@/Components/InputError.vue'
 import CookieBanner from '@/Components/CookieBanner.vue'
+import FusionsoftBadge from '@/Components/FusionsoftBadge.vue'
+import SinistroProLogo from '@/Components/SinistroProLogo.vue'
+import TornaAlSito from '@/Components/TornaAlSito.vue'
 import { pageView, track } from '@/tracking'
 import type { PageProps } from '@/types'
 
@@ -149,18 +152,22 @@ onBeforeUnmount(() => {
 <template>
   <Head :title="passoDemo ? 'Prenota la demo — SinistroPro' : passoTecnico ? 'Prenota il tecnico — SinistroPro' : passoCarta ? 'Attiva la prova — SinistroPro' : 'Prova gratis 30 giorni — SinistroPro'" />
 
-  <div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12">
-    <div class="mb-6 text-center">
-      <p class="text-gray-900 font-bold text-2xl">SinistroPro</p>
-      <p class="text-xs font-semibold tracking-widest uppercase mt-0.5" style="color: #1e3a8a;">Piattaforma assicurativa</p>
+  <div class="min-h-screen bg-slate-50 flex flex-col">
+    <header class="w-full px-4 sm:px-8 pt-5">
+      <TornaAlSito />
+    </header>
+
+    <div class="flex-1 flex flex-col items-center justify-center px-4 py-10">
+    <div class="mb-6">
+      <SinistroProLogo />
     </div>
 
     <!-- Passi -->
     <ol v-if="!passoDemo" class="flex items-center gap-2 sm:gap-3 text-xs font-semibold mb-5">
       <template v-for="(etichetta, i) in ['Account', 'Prova', 'Tecnico']" :key="etichetta">
         <li v-if="i > 0" class="w-5 sm:w-8 h-px bg-gray-300"></li>
-        <li :class="i + 1 < numeroPasso ? 'text-emerald-700' : i + 1 === numeroPasso ? 'text-[#1e3a8a]' : 'text-gray-400'">
-          <span :class="['inline-flex w-5 h-5 items-center justify-center rounded-full mr-1.5', i + 1 < numeroPasso ? 'bg-emerald-100' : i + 1 === numeroPasso ? 'bg-[#1e3a8a] text-white' : 'bg-gray-200']">{{ i + 1 < numeroPasso ? '✓' : i + 1 }}</span>{{ etichetta }}
+        <li :class="i + 1 < numeroPasso ? 'text-emerald-700' : i + 1 === numeroPasso ? 'text-indigo-600' : 'text-gray-400'">
+          <span :class="['inline-flex w-5 h-5 items-center justify-center rounded-full mr-1.5', i + 1 < numeroPasso ? 'bg-emerald-100' : i + 1 === numeroPasso ? 'bg-indigo-600 text-white' : 'bg-gray-200']">{{ i + 1 < numeroPasso ? '✓' : i + 1 }}</span>{{ etichetta }}
         </li>
       </template>
     </ol>
@@ -172,32 +179,32 @@ onBeforeUnmount(() => {
 
       <form @submit.prevent="submit" class="space-y-4 mt-6">
         <div>
-          <label for="nome" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Nome e cognome</label>
+          <label for="nome" class="field-label">Nome e cognome</label>
           <input id="nome" v-model="form.nome" type="text" autocomplete="name" required autofocus placeholder="Mario Rossi" :class="campo(form.errors.nome)" />
           <InputError :message="form.errors.nome" class="mt-1.5" />
         </div>
 
         <div>
-          <label for="agenzia" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Nome dell'agenzia o dello studio</label>
+          <label for="agenzia" class="field-label">Nome dell'agenzia o dello studio</label>
           <input id="agenzia" v-model="form.agenzia" type="text" autocomplete="organization" required placeholder="Agenzia Rossi Assicurazioni" :class="campo(form.errors.agenzia)" />
           <InputError :message="form.errors.agenzia" class="mt-1.5" />
         </div>
 
         <div>
-          <label for="email" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Email</label>
+          <label for="email" class="field-label">Email</label>
           <input id="email" v-model="form.email" type="email" autocomplete="username" required placeholder="mario@agenzia.it" :class="campo(form.errors.email)" />
           <InputError :message="form.errors.email" class="mt-1.5" />
         </div>
 
         <div>
-          <label for="telefono" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Cellulare</label>
+          <label for="telefono" class="field-label">Cellulare</label>
           <input id="telefono" v-model="form.telefono" type="tel" autocomplete="tel" required placeholder="333 123 4567" :class="campo(form.errors.telefono)" />
           <InputError :message="form.errors.telefono" class="mt-1.5" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="attivita" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Sei un</label>
+            <label for="attivita" class="field-label">Sei un</label>
             <select id="attivita" v-model="form.attivita" required :class="[...campo(form.errors.attivita), 'bg-white']">
               <option value="" disabled>Scegli…</option>
               <option v-for="a in attivita" :key="a.value" :value="a.value">{{ a.label }}</option>
@@ -205,7 +212,7 @@ onBeforeUnmount(() => {
             <InputError :message="form.errors.attivita" class="mt-1.5" />
           </div>
           <div>
-            <label for="sinistri" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Sinistri al mese</label>
+            <label for="sinistri" class="field-label">Sinistri al mese</label>
             <select id="sinistri" v-model="form.sinistri" required :class="[...campo(form.errors.sinistri), 'bg-white']">
               <option value="" disabled>Scegli…</option>
               <option v-for="n in sinistri" :key="n" :value="n">{{ n }}</option>
@@ -215,7 +222,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div>
-          <label for="password" class="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Password</label>
+          <label for="password" class="field-label">Password</label>
           <div class="relative">
             <input id="password" v-model="form.password" :type="mostraPassword ? 'text' : 'password'" autocomplete="new-password" required minlength="8" placeholder="Almeno 8 caratteri" :class="[...campo(form.errors.password), 'pr-16']" />
             <button type="button" @click="mostraPassword = !mostraPassword" class="absolute inset-y-0 right-0 px-3 text-xs font-medium text-gray-500 hover:text-gray-700">
@@ -238,7 +245,7 @@ onBeforeUnmount(() => {
 
       <p class="text-sm text-gray-500 text-center mt-6">
         Hai già un account?
-        <Link :href="route('login')" class="font-medium" style="color: #1e3a8a;">Accedi</Link>
+        <Link :href="route('login')" class="font-medium text-indigo-600 hover:text-indigo-700">Accedi</Link>
       </p>
     </div>
 
@@ -286,7 +293,7 @@ onBeforeUnmount(() => {
       <div class="mt-6 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-4">
         <p class="font-semibold text-gray-900">Non sei ancora convinto?</p>
         <p class="text-sm text-gray-600 mt-1">Te lo mostro io in una videochiamata di 20 minuti, sulle tue pratiche. I tuoi dati sono già compilati: scegli solo l'orario.</p>
-        <Link :href="route('registrati.demo')" class="mt-3 inline-flex items-center justify-center w-full rounded-lg border-2 px-4 py-2.5 text-sm font-semibold hover:bg-white" style="border-color: #1e3a8a; color: #1e3a8a;">Prenota una demo di 20 minuti →</Link>
+        <Link :href="route('registrati.demo')" class="mt-3 inline-flex items-center justify-center w-full rounded-lg border-2 px-4 py-2.5 text-sm font-semibold border-indigo-600 text-indigo-600 hover:bg-white">Prenota una demo di 20 minuti →</Link>
       </div>
     </div>
 
@@ -327,17 +334,23 @@ onBeforeUnmount(() => {
         <p class="text-gray-500 text-sm mt-2">Ti è arrivata l'email con il link. Se nel frattempo vuoi iniziare, la prova è a un clic: 0 € oggi, disdici quando vuoi.</p>
       </div>
       <p class="text-sm text-center mt-5">
-        <Link v-if="giorniProva" :href="route('registrati.carta')" class="font-semibold underline underline-offset-2" style="color: #1e3a8a;">← Torna ad attivare la prova gratuita</Link>
-        <Link v-else :href="route('dashboard')" class="font-semibold underline underline-offset-2" style="color: #1e3a8a;">Vai a SinistroPro →</Link>
+        <Link v-if="giorniProva" :href="route('registrati.carta')" class="font-semibold underline underline-offset-2 text-indigo-600">← Torna ad attivare la prova gratuita</Link>
+        <Link v-else :href="route('dashboard')" class="font-semibold underline underline-offset-2 text-indigo-600">Vai a SinistroPro →</Link>
       </p>
     </div>
+
+    </div>
+
+    <footer class="flex justify-center px-4 pb-8">
+      <FusionsoftBadge />
+    </footer>
 
     <CookieBanner />
   </div>
 </template>
 
 <style scoped>
-.crea-btn { background-color: #1e3a8a; }
-.crea-btn:hover:not(:disabled) { background-color: #172554; }
+.crea-btn { background-color: #2563eb; } /* blu-600, come i pulsanti primari dell'app */
+.crea-btn:hover:not(:disabled) { background-color: #1d4ed8; }
 .rassicura { flex: none; display: inline-flex; width: 1.5rem; height: 1.5rem; align-items: center; justify-content: center; border-radius: 9999px; background: #dcfce7; color: #15803d; font-weight: 700; font-size: .8rem; margin-top: .1rem; }
 </style>

@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
 import InputError from '@/Components/InputError.vue'
+import SinistroProLogo from '@/Components/SinistroProLogo.vue'
 
 defineProps<{ nome: string }>()
 
@@ -14,10 +15,9 @@ const submit = () => form.put(route('password.scegli.store'), { onFinish: () => 
 <template>
   <Head title="Scegli la tua password — SinistroPro" />
 
-  <div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12">
-    <div class="mb-8 text-center">
-      <p class="text-gray-900 font-bold text-2xl">SinistroPro</p>
-      <p class="text-xs font-semibold tracking-widest uppercase mt-0.5" style="color: #1e3a8a;">Piattaforma assicurativa</p>
+  <div class="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 py-12">
+    <div class="mb-6">
+      <SinistroProLogo />
     </div>
 
     <div class="w-full max-w-[400px] bg-white rounded-xl border border-gray-200 shadow-sm p-8">
@@ -43,13 +43,13 @@ const submit = () => form.put(route('password.scegli.store'), { onFinish: () => 
       </form>
 
       <p class="text-sm text-gray-500 text-center mt-6">
-        <Link :href="route('logout')" method="post" as="button" class="font-medium" style="color: #1e3a8a;">Esci</Link>
+        <Link :href="route('logout')" method="post" as="button" class="font-medium text-indigo-600 hover:text-indigo-700">Esci</Link>
       </p>
     </div>
   </div>
 </template>
 
 <style scoped>
-.salva-btn { background-color: #1e3a8a; }
-.salva-btn:hover:not(:disabled) { background-color: #172554; }
+.salva-btn { background-color: #2563eb; }
+.salva-btn:hover:not(:disabled) { background-color: #1d4ed8; }
 </style>
