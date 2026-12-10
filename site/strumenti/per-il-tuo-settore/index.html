@@ -16,7 +16,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211">
+<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211"><link rel="stylesheet" href="/assets/quiz.css?v=20261212">
 <script src="/assets/pixel.js"></script>
 <script type="application/ld+json">
 {
@@ -63,28 +63,19 @@
       <h1 class="fs-title fs-title--l">SinistroPro fa <em>per il tuo settore?</em></h1>
       <p class="fs-lead">SinistroPro è adatto ad agenzie assicurative, broker e studi di infortunistica da 5 a 20 persone che seguono da 30 a qualche centinaio di sinistri. Aiuta anche periti, carrozzerie e amministratori di condominio a tenere in ordine pratiche e scadenze. Scegli il tuo caso per una risposta precisa.</p>
     </section>
-    <div class="calc">
-      <form class="fs-panel" onsubmit="return false">
-        <div class="fs-field"><span class="lbl" id="l-sett">1. Che attività hai?</span>
-          <div class="settori" id="settori" role="group" aria-labelledby="l-sett">
-            <button type="button" data-s="agenzia" aria-pressed="false">Agenzia assicurativa</button>
-            <button type="button" data-s="broker" aria-pressed="false">Broker</button>
-            <button type="button" data-s="infortunistica" aria-pressed="false">Infortunistica</button>
-            <button type="button" data-s="perito" aria-pressed="false">Perito</button>
-            <button type="button" data-s="carrozzeria" aria-pressed="false">Carrozzeria o officina</button>
-            <button type="button" data-s="condominio" aria-pressed="false">Amministratore di condominio</button>
-          </div></div>
-        <div class="fs-field"><label for="volume">2. Quanti sinistri aperti segui in questo momento?</label>
-          <select class="fs-input" id="volume"><option value="">Scegli…</option><option value="pochi">Meno di 30</option><option value="medi">Da 30 a 100</option><option value="tanti">Da 100 a 300</option><option value="moltissimi">Più di 300</option></select></div>
+    <div class="sq-wrap">
+      <form class="fs-panel sq" id="quiz" novalidate>
+        <fieldset data-step><legend>1. Che attività hai?</legend><div class="fs-choice sq-grid"><label><input type="radio" name="settore" value="agenzia"><span>Agenzia assicurativa</span></label><label><input type="radio" name="settore" value="broker"><span>Broker</span></label><label><input type="radio" name="settore" value="infortunistica"><span>Infortunistica</span></label><label><input type="radio" name="settore" value="perito"><span>Perito</span></label><label><input type="radio" name="settore" value="carrozzeria"><span>Carrozzeria o officina</span></label><label><input type="radio" name="settore" value="condominio"><span>Amministratore di condominio</span></label></div></fieldset>
+        <fieldset data-step><legend>2. Quanti sinistri aperti segui in questo momento?</legend><div class="fs-choice"><label><input type="radio" name="volume" value="pochi"><span>Meno di 30</span></label><label><input type="radio" name="volume" value="medi"><span>Da 30 a 100</span></label><label><input type="radio" name="volume" value="tanti"><span>Da 100 a 300</span></label><label><input type="radio" name="volume" value="moltissimi"><span>Più di 300</span></label></div></fieldset>
+        <noscript><p class="sq-noscript">Per vedere la risposta serve JavaScript attivo. Le risposte per ogni settore sono qui sotto.</p></noscript>
       </form>
-      <div class="fs-result" data-mode="notte" aria-live="polite">
-        <p class="fs-result__label sp-wait">Scegli la tua attività e quanti sinistri segui: la risposta compare qui.</p>
-        <div class="verdetto" id="verdetto">
-          <h3 id="v-titolo"></h3>
-          <p id="v-testo"></p>
-          <ul id="v-punti"></ul>
-          <p id="v-cta" class="fs-result__hint" style="margin-top:14px"></p>
-        </div>
+      <div class="fs-result sq-result" id="risultato" data-mode="notte" aria-live="polite" hidden>
+        <p class="fs-result__label">La risposta per il tuo caso</p>
+        <h3 id="v-titolo" data-focus style="margin-top:6px"></h3>
+        <p id="v-testo"></p>
+        <ul id="v-punti"></ul>
+        <p id="v-cta" class="fs-result__hint" style="margin-top:14px"></p>
+        <div class="sq-result-actions"><button type="button" class="fs-btn fs-btn--secondary" data-sq="review">← Rivedi le risposte</button><button type="button" class="fs-btn fs-btn--secondary" data-sq="restart">Ricomincia</button></div>
       </div>
     </div>
   </div>
@@ -142,6 +133,7 @@
 </footer>
 
 
+<script src="/assets/quiz.js?v=20261212"></script>
 <script>
 (function () {
   var S = {
@@ -153,9 +145,8 @@
     condominio: { esito: 'parziale', nome: 'Amministratore di condominio', testo: 'Utile se segui molti sinistri sui fabbricati.', punti: ['Una pratica per sinistro, con perito e imprese collegati', 'Scadenze e solleciti con promemoria', 'Non è un gestionale di condominio'] }
   };
   var scelto = null, segnato = '';
-  var box = document.getElementById('verdetto');
-  function mostra() {
-    var vol = document.getElementById('volume').value;
+  function mostra(r) {
+    scelto = r.settore; var vol = r.volume;
     if (!scelto || !vol) return;
     var s = S[scelto], esito = s.esito;
     var titolo = esito === 'adatto' ? 'Sì, è adatto' : 'Adatto in parte';
@@ -171,17 +162,10 @@
       : s.esito === 'adatto'
         ? '<a href="https://login.sinistropro.it/registrati">Provalo gratis 30 giorni</a> (poi 99 € al mese), oppure <a href="/demo/">prenota una demo di 20 minuti</a>.'
         : 'Il modo più rapido per capirlo è vederlo sul tuo caso: <a href="/demo/">prenota una demo di 20 minuti</a>.';
-    box.classList.add('on');
     var chiave = scelto + '|' + vol;
     if (segnato !== chiave && window.spEvent) { segnato = chiave; window.spEvent('tool_used', { tool: 'per-il-tuo-settore', esito: scelto + '-' + vol }); }
   }
-  document.getElementById('settori').addEventListener('click', function (ev) {
-    var b = ev.target.closest('button[data-s]'); if (!b) return;
-    scelto = b.dataset.s;
-    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    mostra();
-  });
-  document.getElementById('volume').addEventListener('change', mostra);
+  window.SPQuiz.mount(document.getElementById('quiz'), { result: document.getElementById('risultato'), onDone: mostra, finishText: 'Vedi la risposta' });
 })();
 </script>
 <script src="https://fusionsoft.it/firma.js" async></script>

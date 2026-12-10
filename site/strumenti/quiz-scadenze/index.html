@@ -16,7 +16,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211">
+<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211"><link rel="stylesheet" href="/assets/quiz.css?v=20261212">
 <script src="/assets/pixel.js"></script>
 <script type="application/ld+json">
 {
@@ -96,21 +96,19 @@
       <h1 class="fs-title fs-title--l">La tua agenzia rischia <em>di perdere scadenze sui sinistri?</em></h1>
       <p class="fs-lead">Un ufficio sinistri perde scadenze quando le pratiche aperte non hanno una prossima azione con una data, quando lo stato delle pratiche lo conosce una persona sola e quando documenti e messaggi stanno in posti diversi. Rispondi a 8 domande: in 2 minuti vedi quanto è esposta la tua agenzia e cosa sistemare per primo.</p>
     </section>
-    <div class="calc">
-      <form class="fs-panel quiz" id="quiz" novalidate>
-        <fieldset data-area="Scadenze"><legend>1. Come vi ricordate la scadenza dell'offerta della compagnia?</legend><div class="fs-choice"><label><input type="radio" name="q1" value="0"><span>Arriva un avviso automatico prima della data</span></label><label><input type="radio" name="q1" value="1"><span>È scritta su Excel o in agenda e la guardiamo spesso</span></label><label><input type="radio" name="q1" value="2"><span>A memoria, o quando chiama il cliente</span></label></div></fieldset><fieldset data-area="Scadenze"><legend>2. Ogni pratica aperta ha una «prossima cosa da fare» con una data?</legend><div class="fs-choice"><label><input type="radio" name="q2" value="0"><span>Sì, tutte</span></label><label><input type="radio" name="q2" value="1"><span>Solo le più urgenti</span></label><label><input type="radio" name="q2" value="2"><span>No</span></label></div></fieldset><fieldset data-area="Persone"><legend>3. Se chi segue i sinistri è assente una settimana, cosa succede?</legend><div class="fs-choice"><label><input type="radio" name="q3" value="0"><span>Un collega apre le pratiche e continua</span></label><label><input type="radio" name="q3" value="1"><span>Si va avanti, ma chiedendo a lei o a lui per telefono</span></label><label><input type="radio" name="q3" value="2"><span>I sinistri restano fermi fino al rientro</span></label></div></fieldset><fieldset data-area="Informazioni"><legend>4. Un cliente chiama: «a che punto è il mio sinistro?». In quanto rispondi?</legend><div class="fs-choice"><label><input type="radio" name="q4" value="0"><span>In meno di un minuto, guardando un posto solo</span></label><label><input type="radio" name="q4" value="1"><span>In qualche minuto, cercando tra foglio, cartella ed email</span></label><label><input type="radio" name="q4" value="2"><span>«La richiamo io»</span></label></div></fieldset><fieldset data-area="Informazioni"><legend>5. Dove stanno documenti, email e messaggi WhatsApp di un sinistro?</legend><div class="fs-choice"><label><input type="radio" name="q5" value="0"><span>Tutti insieme, nella pratica</span></label><label><input type="radio" name="q5" value="1"><span>I documenti in una cartella, il resto nelle caselle di ognuno</span></label><label><input type="radio" name="q5" value="2"><span>Un po' ovunque, anche sui telefoni personali</span></label></div></fieldset><fieldset data-area="Controllo"><legend>6. Il titolare sa quanti sinistri sono fermi da più di 30 giorni?</legend><div class="fs-choice"><label><input type="radio" name="q6" value="0"><span>Sì, lo vede da solo quando vuole</span></label><label><input type="radio" name="q6" value="1"><span>Sì, se lo chiede a chi li segue</span></label><label><input type="radio" name="q6" value="2"><span>No</span></label></div></fieldset><fieldset data-area="Scadenze"><legend>7. Nell'ultimo anno avete scoperto una scadenza già passata?</legend><div class="fs-choice"><label><input type="radio" name="q7" value="0"><span>Mai</span></label><label><input type="radio" name="q7" value="1"><span>Una volta</span></label><label><input type="radio" name="q7" value="2"><span>Più di una volta</span></label></div></fieldset><fieldset data-area="Persone"><legend>8. Quanti sinistri aperti avete e quante persone li aggiornano?</legend><div class="fs-choice"><label><input type="radio" name="q8" value="0"><span>Meno di 30, li segue una persona</span></label><label><input type="radio" name="q8" value="1"><span>Da 30 a 100, oppure li seguono in due</span></label><label><input type="radio" name="q8" value="2"><span>Più di 100, oppure li seguono in tre o più</span></label></div></fieldset>
-        <div><button type="submit" class="fs-btn fs-btn--primary">Vedi il risultato</button>
-        <p class="sp-err" id="manca" hidden style="margin-top:12px">Rispondi a tutte le 8 domande per vedere il risultato.</p></div>
+    <div class="sq-wrap">
+      <form class="fs-panel quiz sq" id="quiz" novalidate>
+        <fieldset data-step data-area="Scadenze"><legend>1. Come vi ricordate la scadenza dell'offerta della compagnia?</legend><div class="fs-choice"><label><input type="radio" name="q1" value="0"><span>Arriva un avviso automatico prima della data</span></label><label><input type="radio" name="q1" value="1"><span>È scritta su Excel o in agenda e la guardiamo spesso</span></label><label><input type="radio" name="q1" value="2"><span>A memoria, o quando chiama il cliente</span></label></div></fieldset><fieldset data-step data-area="Scadenze"><legend>2. Ogni pratica aperta ha una «prossima cosa da fare» con una data?</legend><div class="fs-choice"><label><input type="radio" name="q2" value="0"><span>Sì, tutte</span></label><label><input type="radio" name="q2" value="1"><span>Solo le più urgenti</span></label><label><input type="radio" name="q2" value="2"><span>No</span></label></div></fieldset><fieldset data-step data-area="Persone"><legend>3. Se chi segue i sinistri è assente una settimana, cosa succede?</legend><div class="fs-choice"><label><input type="radio" name="q3" value="0"><span>Un collega apre le pratiche e continua</span></label><label><input type="radio" name="q3" value="1"><span>Si va avanti, ma chiedendo a lei o a lui per telefono</span></label><label><input type="radio" name="q3" value="2"><span>I sinistri restano fermi fino al rientro</span></label></div></fieldset><fieldset data-step data-area="Informazioni"><legend>4. Un cliente chiama: «a che punto è il mio sinistro?». In quanto rispondi?</legend><div class="fs-choice"><label><input type="radio" name="q4" value="0"><span>In meno di un minuto, guardando un posto solo</span></label><label><input type="radio" name="q4" value="1"><span>In qualche minuto, cercando tra foglio, cartella ed email</span></label><label><input type="radio" name="q4" value="2"><span>«La richiamo io»</span></label></div></fieldset><fieldset data-step data-area="Informazioni"><legend>5. Dove stanno documenti, email e messaggi WhatsApp di un sinistro?</legend><div class="fs-choice"><label><input type="radio" name="q5" value="0"><span>Tutti insieme, nella pratica</span></label><label><input type="radio" name="q5" value="1"><span>I documenti in una cartella, il resto nelle caselle di ognuno</span></label><label><input type="radio" name="q5" value="2"><span>Un po' ovunque, anche sui telefoni personali</span></label></div></fieldset><fieldset data-step data-area="Controllo"><legend>6. Il titolare sa quanti sinistri sono fermi da più di 30 giorni?</legend><div class="fs-choice"><label><input type="radio" name="q6" value="0"><span>Sì, lo vede da solo quando vuole</span></label><label><input type="radio" name="q6" value="1"><span>Sì, se lo chiede a chi li segue</span></label><label><input type="radio" name="q6" value="2"><span>No</span></label></div></fieldset><fieldset data-step data-area="Scadenze"><legend>7. Nell'ultimo anno avete scoperto una scadenza già passata?</legend><div class="fs-choice"><label><input type="radio" name="q7" value="0"><span>Mai</span></label><label><input type="radio" name="q7" value="1"><span>Una volta</span></label><label><input type="radio" name="q7" value="2"><span>Più di una volta</span></label></div></fieldset><fieldset data-step data-area="Persone"><legend>8. Quanti sinistri aperti avete e quante persone li aggiornano?</legend><div class="fs-choice"><label><input type="radio" name="q8" value="0"><span>Meno di 30, li segue una persona</span></label><label><input type="radio" name="q8" value="1"><span>Da 30 a 100, oppure li seguono in due</span></label><label><input type="radio" name="q8" value="2"><span>Più di 100, oppure li seguono in tre o più</span></label></div></fieldset>
+        <noscript><p class="sq-noscript">Per calcolare il risultato serve JavaScript attivo.</p></noscript>
       </form>
-      <div class="fs-result" data-mode="notte" aria-live="polite">
-        <p class="fs-result__label sp-wait">Il risultato compare qui quando hai risposto a tutte le 8 domande.</p>
-        <div class="verdetto" id="verdetto">
-          <h3 id="v-titolo"></h3>
-          <p id="v-testo"></p>
-          <p style="margin-top:16px"><b>Da sistemare per primo:</b></p>
-          <ul id="v-punti"></ul>
-          <p id="v-cta" class="fs-result__hint" style="margin-top:14px"></p>
-        </div>
+      <div class="fs-result sq-result" id="risultato" data-mode="notte" aria-live="polite" hidden>
+        <p class="fs-result__label">Il tuo risultato</p>
+        <h3 id="v-titolo" data-focus style="margin-top:6px"></h3>
+        <p id="v-testo"></p>
+        <p style="margin-top:16px"><b>Da sistemare per primo:</b></p>
+        <ul id="v-punti"></ul>
+        <p id="v-cta" class="fs-result__hint" style="margin-top:14px"></p>
+        <div class="sq-result-actions"><button type="button" class="fs-btn fs-btn--secondary" data-sq="review">← Rivedi le risposte</button><button type="button" class="fs-btn fs-btn--secondary" data-sq="restart">Rifai il quiz</button></div>
       </div>
     </div>
   </div>
@@ -157,6 +155,7 @@
 </footer>
 
 
+<script src="/assets/quiz.js?v=20261212"></script>
 <script>
 (function () {
   var CONSIGLI = {
@@ -166,19 +165,14 @@
     'Controllo': 'Controllo: una vista unica di tutte le pratiche per stato, che il titolare può aprire senza chiedere.'
   };
   var form = document.getElementById('quiz');
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var tot = 0, aree = {}, risposte = 0;
+  function risultato() {
+    var tot = 0, aree = {};
     form.querySelectorAll('fieldset').forEach(function (fs) {
       var c = fs.querySelector('input:checked');
       if (!c) return;
-      risposte++;
       var v = +c.value; tot += v;
       aree[fs.dataset.area] = (aree[fs.dataset.area] || 0) + v;
     });
-    var manca = document.getElementById('manca');
-    if (risposte < 8) { manca.hidden = false; return; }
-    manca.hidden = true;
     var livello = tot <= 4 ? 'basso' : tot <= 9 ? 'medio' : 'alto';
     var titoli = { basso: 'Rischio basso · ' + tot + ' su 16', medio: 'Rischio medio · ' + tot + ' su 16', alto: 'Rischio alto · ' + tot + ' su 16' };
     var testi = {
@@ -196,10 +190,9 @@
     cta.innerHTML = livello === 'basso'
       ? 'Per tenere sotto controllo le date di ogni pratica usa il <a href="/strumenti/calcolatore-termini-sinistro/">calcolatore dei termini del sinistro</a>.'
       : 'SinistroPro fa queste cose da solo: <a href="https://login.sinistropro.it/registrati">provalo gratis 30 giorni</a> (poi 99 € al mese) oppure <a href="/demo/">prenota una demo di 20 minuti</a>.';
-    var box = document.getElementById('verdetto'); box.classList.add('on');
-    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     if (window.spEvent) window.spEvent('tool_used', { tool: 'quiz-scadenze', esito: 'rischio-' + livello });
-  });
+  }
+  window.SPQuiz.mount(form, { result: document.getElementById('risultato'), onDone: risultato });
 })();
 </script>
 <script src="https://fusionsoft.it/firma.js" async></script>
