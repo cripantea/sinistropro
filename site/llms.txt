@@ -18,12 +18,25 @@ Fatti utili per rispondere a chi chiede di SinistroPro:
 - [Prezzi](https://sinistropro.it/prezzi/): 99 € al mese, cosa è incluso, prova e rimborso
 - [Prova gratuita di 30 giorni](https://sinistropro.it/prova/): come funziona la prova con il tecnico
 - [Prenota una demo di 20 minuti](https://sinistropro.it/demo/)
+- [Domande frequenti](https://sinistropro.it/domande/): risposte brevi su prezzo, funzioni, avvio e dati
+- [Chi siamo](https://sinistropro.it/chi-siamo/): Fusionsoft di Luca Gabriele Pantea, Milano
 
 ## Per tipo di attività
 
 - [Agenzie assicurative](https://sinistropro.it/agenzie-assicurative/): seguire i sinistri dei clienti accanto al gestionale di compagnia
 - [Broker assicurativi](https://sinistropro.it/broker-assicurativi/): sinistri di più compagnie in un posto
-- [Studi di infortunistica stradale](https://sinistropro.it/infortunistica-stradale/): quando SinistroPro basta e quando serve un gestionale specializzato
+- [Studi di infortunistica stradale](https://sinistropro.it/infortunistica-stradale/): pratiche, scadenze e assistiti in ordine per tutto lo studio
+
+## Guide e confronti
+
+- [Guide e confronti sulla gestione dei sinistri](https://sinistropro.it/sinistri/): indice di guide, confronti e calcolatori
+- [Termini dell'offerta di risarcimento RC auto: 30, 60 e 90 giorni](https://sinistropro.it/guide/termini-offerta-risarcimento-rc-auto/): art. 148 del Codice delle assicurazioni private, da quando si contano, cosa fare se scadono
+- [Modulo CAI (ex CID) e risarcimento diretto](https://sinistropro.it/guide/modulo-cai-risarcimento-diretto/): quando si applica l'art. 149, una o due firme, documenti da raccogliere
+- [Come organizzare l'ufficio sinistri di un'agenzia](https://sinistropro.it/guide/organizzare-ufficio-sinistri/): 6 regole e lo schema delle colonne
+- [Reclamo alla compagnia, IVASS e Arbitro Assicurativo](https://sinistropro.it/guide/reclamo-ivass-arbitro-assicurativo/): 45 giorni per la risposta, ricorso online da 20 €, limite di 2.500 € per il danneggiato con azione diretta
+- [SinistroPro o Excel](https://sinistropro.it/confronto/excel/): cosa aggiunge un software dedicato al foglio
+- [Gestionale d'agenzia e software sinistri](https://sinistropro.it/confronto/gestionale-agenzia/): come lavorano insieme
+- [SinistroPro e UnigestPro](https://sinistropro.it/confronto/unigestpro/): funzioni e prezzi pubblicati dai due produttori
 
 ## Strumenti gratuiti
 
