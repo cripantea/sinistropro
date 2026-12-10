@@ -25,6 +25,15 @@ Allow: /
 User-agent: bingbot
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 # Motori AI: addestramento dei modelli (vogliamo che conoscano il nome SinistroPro)
 User-agent: GPTBot
 Allow: /
@@ -40,5 +49,7 @@ Allow: /
 
 User-agent: CCBot
 Allow: /
+
+# Indice per gli assistenti AI: https://sinistropro.it/llms.txt (versione estesa: /llms-full.txt)
 
 Sitemap: https://sinistropro.it/sitemap.xml

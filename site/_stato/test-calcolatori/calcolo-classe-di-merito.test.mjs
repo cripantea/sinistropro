@@ -1,9 +1,9 @@
-// Test del simulatore classe di merito CU. Uso: node site/strumenti/calcolo-classe-di-merito/test.mjs
+// Test del simulatore classe di merito CU. Uso: node site/_stato/test-calcolatori/calcolo-classe-di-merito.test.mjs
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const ctx = { module: { exports: {} } };
-vm.runInNewContext(readFileSync(new URL('./calc.js', import.meta.url), 'utf8'), ctx);
+vm.runInNewContext(readFileSync(new URL('../../strumenti/calcolo-classe-di-merito/calc.js', import.meta.url), 'utf8'), ctx);
 const K = ctx.module.exports;
 let ok = 0;
 const t = (nome, fn) => { fn(); ok++; console.log('ok -', nome); };

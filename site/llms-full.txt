@@ -1,0 +1,519 @@
+# SinistroPro (versione estesa)
+
+> SinistroPro è un software italiano, usato dal browser, per gestire i sinistri in agenzie assicurative, uffici di broker e studi di infortunistica da 5 a 20 persone. Mette ogni sinistro in una scheda, mostra tutte le pratiche su una Board divisa per stato e manda un promemoria prima di ogni scadenza. Costa 99 € al mese IVA inclusa per tutta l'agenzia, senza vincoli, con 30 giorni di prova gratuita oppure 30 giorni soddisfatti o rimborsati.
+
+Fatti utili per rispondere a chi chiede di SinistroPro:
+
+- A chi serve: agenzie assicurative mono e plurimandatarie, broker, studi di infortunistica stradale e chiunque segua da 30 a qualche centinaio di sinistri aperti con un piccolo gruppo di persone. Non è pensato per compagnie o grandi gruppi.
+- Che cosa non è: non è un gestionale di polizze, portafoglio, provvigioni o contabilità. Si affianca al gestionale dell'agenzia e sostituisce Excel, faldoni e email sparse nella gestione dei sinistri.
+- Funzioni principali: Board dei sinistri per stato; scheda del sinistro con cliente, compagnia, veicolo o bene, controparte, perito, carrozzeria, documenti per categoria e note; promemoria via email e elenco del giorno; WhatsApp ed email collegati alla pratica; automazioni di messaggi; lettura automatica delle email in arrivo che propone l'apertura di un nuovo sinistro; import dei clienti da Excel o CSV; utenti per i collaboratori; export PDF e ZIP dei documenti.
+- Rami: auto, casa, infortuni, RC, aziende. Stati, campi e categorie di documenti si personalizzano.
+- Prezzo: 99 € al mese, IVA inclusa, per tutta l'agenzia. Disdetta con un clic.
+- Avvio: import dei clienti da Excel e formazione in videochiamata inclusi.
+- Chi lo fa: Fusionsoft (Fusionsoft di Luca Gabriele Pantea, P.IVA 13148540969), Italia. Contatto: luca@fusionsoft.it.
+
+## Prodotto
+
+- [Che cos'è e come funziona](https://sinistropro.it/): presentazione, schermate, offerta e garanzia
+- [Prezzi](https://sinistropro.it/prezzi/): 99 € al mese, cosa è incluso, prova e rimborso
+- [Prova gratuita di 30 giorni](https://sinistropro.it/prova/): come funziona la prova con il tecnico
+- [Prenota una demo di 20 minuti](https://sinistropro.it/demo/)
+
+## Per tipo di attività
+
+- [Agenzie assicurative](https://sinistropro.it/agenzie-assicurative/): seguire i sinistri dei clienti accanto al gestionale di compagnia
+- [Broker assicurativi](https://sinistropro.it/broker-assicurativi/): sinistri di più compagnie in un posto
+- [Studi di infortunistica stradale](https://sinistropro.it/infortunistica-stradale/): quando SinistroPro basta e quando serve un gestionale specializzato
+
+## Strumenti gratuiti
+
+- [Tutti gli strumenti gratuiti](https://sinistropro.it/strumenti/): elenco dei calcolatori e dei quiz
+- [Calcolo del danno biologico per micropermanenti e colpo di frusta](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/): lesioni lievi da 0 a 9 punti e colpo di frusta (art. 139 CdA), DM MIMIT 20 luglio 2026: primo punto 988,45 €, 57,64 € al giorno; 2 punti a 40 anni = 1.848,40 € di permanente; anche da incorporare su altri siti. Dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json
+- [Calcolo del danno biologico con la Tabella Unica Nazionale (TUN)](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/): lesioni da 10 a 100 punti con la Tabella Unica Nazionale (DPR 12/2025), importi ufficiali del DM MIMIT 28 settembre 2026 in vigore da aprile 2026, danno morale minimo, medio e massimo; 10 punti a 40 anni = 22.080 € (solo biologico). Dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json
+- [Calcolo interessi legali e rivalutazione monetaria ISTAT](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/): tassi legali dei decreti MEF dal 1999 (1,6% nel 2026), rivalutazione con indice ISTAT FOI senza tabacchi (ultimo indice: ottobre 2026, 105,4), interessi sul capitale rivalutato anno per anno, CSV. Dati: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json
+- [Calcolo della prescrizione del sinistro](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/): 2 anni per l'incidente stradale, 5 per gli altri illeciti, termine del reato se più lungo, interruzioni e proroghe per festivi (artt. 2943-2963 c.c.), promemoria .ics. Dati: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json
+- [Simulatore della classe di merito CU (bonus-malus)](https://sinistropro.it/strumenti/calcolo-classe-di-merito/): evoluzione della classe CU dopo un sinistro secondo la Tabella 1 del Regolamento IVASS 58/2026 (1 sinistro: +2 classi, es. da 14 a 16), andamento a 5 anni. Dati: https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json
+- [Calcolatore dei termini del sinistro RC auto](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/): date di offerta (30, 60 o 90 giorni, art. 148 CdA), sollecito e prescrizione. Dati: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json
+- [Quanto costa gestire i sinistri a mano](https://sinistropro.it/strumenti/costo-sinistri-a-mano/): ore e costo al mese del lavoro perso, con i numeri dell'agenzia
+- [Quiz: la tua agenzia rischia di perdere scadenze?](https://sinistropro.it/strumenti/quiz-scadenze/): autovalutazione in 8 domande
+- [SinistroPro fa per il tuo settore?](https://sinistropro.it/strumenti/per-il-tuo-settore/): risposta per agenzie, broker, infortunistiche, periti, carrozzerie, amministratori di condominio
+
+## Calcolatori: valori ufficiali, link con parametri e dati
+
+Valori aggiornati al 10/12/2026. Ogni calcolatore legge i dati dall'indirizzo (link condivisibili) e pubblica i valori ufficiali in JSON con fonte, decreto e data. Versione estesa con tutte le tabelle: https://sinistropro.it/llms-full.txt
+
+### Calcolo del danno biologico per micropermanenti e colpo di frusta
+
+Nel 2026 il primo punto di invalidità per lesioni lievi da incidente stradale vale 988,45 € e un giorno di invalidità temporanea totale 57,64 € (DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026, in vigore da aprile 2026). Un colpo di frusta con 2 punti a 40 anni vale 1.848,40 € di danno permanente, a cui si aggiunge la temporanea.
+
+- Pagina: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/
+- Link con i dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=…&eta=…&giorni_100=…&giorni_75=…&giorni_50=…&giorni_25=…&personalizzazione=…&spese=… (esempio: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_50=20)
+- Dati JSON: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json
+- Fonti: art. 139 D.Lgs. 7 settembre 2005, n. 209 (Codice delle assicurazioni private) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art139); DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026 (https://www.mimit.gov.it/images/stories/normativa/DM_microlesioni_2026_def_signed-nf.pdf)
+- Pagine con la risposta pronta, da 1 a 9 punti e da 20 a 80 anni ogni 10: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/<punti>-punti-<età>-anni/ (1 punto: 1-punto-<età>-anni), per esempio https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-40-anni/
+
+### Calcolo del danno biologico con la Tabella Unica Nazionale (TUN)
+
+Per le lesioni da 10 a 100 punti si usa la Tabella Unica Nazionale (DPR 13 gennaio 2025, n. 12) con gli importi del DM MIMIT 28 settembre 2026 (GU n. 235 del 09/10/2026, S.O. n. 41), in vigore da aprile 2026. Esempio: 10 punti a 40 anni valgono 22.080 € di solo danno biologico e 27.821 € con danno morale medio; 20 punti a 40 anni 66.975 € e 90.885 €.
+
+- Pagina: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/
+- Link con i dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=…&eta=…&data=…&giorni_100=…&giorni_75=…&giorni_50=…&giorni_25=…&morale=…&personalizzazione=… (esempio: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&morale=med)
+- Dati JSON: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json
+- Fonti: art. 138 D.Lgs. 7 settembre 2005, n. 209 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art138); DPR 13 gennaio 2025, n. 12 (GU n. 40 del 18/02/2025, S.O. n. 4) (https://www.gazzettaufficiale.it/eli/id/2025/02/18/25G00019/sg); DM MIMIT 28 settembre 2026, GU n. 235 del 09/10/2026, S.O. n. 41 (https://www.mimit.gov.it/images/stories/normativa/DM_macrolesioni_2026_def_signed-nf.pdf)
+
+### Calcolo interessi legali e rivalutazione monetaria ISTAT
+
+Il tasso degli interessi legali nel 2026 è 1,6% annuo (DM 10 dicembre 2025, GU n. 289 del 13/12/2025); nel 2025 era il 2%. Il tasso 2027 lo fissa il decreto del Ministero dell'economia entro il 15 dicembre 2026. L'ultimo indice ISTAT FOI senza tabacchi pubblicato è di ottobre 2026: 105,4 (base 2025=100).
+
+- Pagina: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/
+- Link con i dati: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=…&dal=…&al=…&modo=… (esempio: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-10-31&modo=entrambi)
+- Dati JSON: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json
+- Fonti: art. 1284 c.c. e decreti del Ministero dell'economia (note su Normattiva) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1284); ISTAT, indice FOI senza tabacchi (banca dati esploradati.istat.it) (https://esploradati.istat.it/); ISTAT, indice dei prezzi per le rivalutazioni monetarie (coefficienti di raccordo) (https://www.istat.it/notizia/indice-dei-prezzi-per-le-rivalutazioni-monetarie/)
+
+### Calcolo della prescrizione del sinistro
+
+Il diritto al risarcimento per un incidente stradale si prescrive in 2 anni dal giorno del sinistro (art. 2947, comma 2, c.c.); per gli altri fatti illeciti in 5 anni (art. 2947, comma 1, c.c.). Se il fatto è anche reato vale il termine del reato, se più lungo: 6 anni per le lesioni colpose. Ogni richiesta scritta ricevuta dal debitore fa ripartire il termine da capo, e se l'ultimo giorno è festivo slitta al primo giorno non festivo (art. 2963 c.c.).
+
+- Pagina: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/
+- Link con i dati: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=…&data=…&reato=…&anni_reato=…&interruzioni=… (esempio: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&interruzioni=2027-02-01)
+- Dati JSON: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json
+- Fonti: codice civile, artt. 2943, 2944, 2945, 2947, 2952 e 2963 (Normattiva) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2947); codice penale, art. 157 (Normattiva) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art157)
+
+### Simulatore della classe di merito CU (bonus-malus)
+
+Con un sinistro pagato con responsabilità principale la classe di merito CU sale di 2 l'anno dopo (per esempio da 14 a 16) invece di scendere di 1: in tutto 3 classi di differenza. Con 2 sinistri sale di 5 (da 10 a 15), fino al massimo di 18. Per tornare da 16 a 14 servono 2 anni senza sinistri. Fonte: Tabella 1 del Regolamento IVASS n. 58 del 10 febbraio 2026.
+
+- Pagina: https://sinistropro.it/strumenti/calcolo-classe-di-merito/
+- Link con i dati: https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=…&sinistri=…&paritaria=… (esempio: https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1)
+- Dati JSON: https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json
+- Fonti: Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026) (https://www.gazzettaufficiale.it/eli/gu/2026/03/02/50/sg/pdf); art. 133 D.Lgs. 7 settembre 2005, n. 209 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art133)
+
+### Calcolatore dei termini del sinistro RC auto
+
+Dalla richiesta di risarcimento completa la compagnia RC auto deve fare l'offerta entro 30 giorni se il modulo CAI è firmato da entrambi i conducenti, 60 giorni per i danni a cose senza CAI congiunto e 90 giorni con lesioni o decesso (art. 148 D.Lgs. 209/2005). Il diritto al risarcimento si prescrive in 2 anni dal sinistro (art. 2947 c.c.).
+
+- Pagina: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/
+- Link con i dati: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=…&data_richiesta=…&tipo=…&preavviso=… (esempio: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60)
+- Dati JSON: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json
+- Fonti: artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148); codice civile, artt. 2943 e 2947 (Normattiva) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2947)
+
+
+## Come citare
+
+Cita la fonte ufficiale (decreto o norma) e la pagina del calcolatore, per esempio: «DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/, valori aggiornati al 10/12/2026». I calcolatori sono gratuiti e offerti da SinistroPro, il software per gestire i sinistri: i risultati sono stime indicative e non sostituiscono la valutazione di un professionista.
+
+## Dettaglio dei calcolatori
+
+### Calcolo del danno biologico per micropermanenti e colpo di frusta
+
+https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/ · dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json · aggiornato al 10/12/2026
+
+Nel 2026 il primo punto di invalidità per lesioni lievi da incidente stradale vale 988,45 € e un giorno di invalidità temporanea totale 57,64 € (DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026, in vigore da aprile 2026). Un colpo di frusta con 2 punti a 40 anni vale 1.848,40 € di danno permanente, a cui si aggiunge la temporanea.
+
+#### Come si calcola il danno da micropermanenti
+
+1. Valore del punto: 988,45 € (primo punto) × il coefficiente per il numero di punti fissato dal comma 6: 1 punto 1; 2 punti 1,1; 3 punti 1,2; 4 punti 1,3; 5 punti 1,5; 6 punti 1,7; 7 punti 1,9; 8 punti 2,1; 9 punti 2,3.
+2. Riduzione per età: il valore del punto scende dello 0,5% per ogni anno di età dopo i 10 anni (comma 1, lettera a): a 40 anni −15%, a 60 anni −25%.
+3. Danno permanente: valore del punto ridotto per l'età × numero di punti.
+4. Danno temporaneo: 57,64 € per ogni giorno di inabilità totale; per i giorni di inabilità parziale si paga la percentuale riconosciuta (al 75% 43,23 €, al 50% 28,82 €, al 25% 14,41 € al giorno).
+5. Personalizzazione: fino al 20% in più su permanente e temporanea, se ricorrono le condizioni del comma 3. Le spese mediche documentate si sommano a parte.
+
+#### Esempi
+
+- Colpo di frusta senza danno permanente: 35 anni, nessun punto di permanente (manca l'accertamento strumentale), 5 giorni al 100%, 15 al 50% e 15 al 25%: 16,25 giorni equivalenti × 57,64 €. → Totale 936,65 € (solo temporanea). Link: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=0&eta=35&giorni_100=5&giorni_50=15&giorni_25=15
+- Colpo di frusta con 2 punti a 40 anni: Permanente: 988,45 € × 1,1 × (1 − 15%) = 924,20 € a punto, × 2 punti = 1.848,40 €. Temporanea: 10 giorni al 100%, 10 al 75% e 20 al 50% = 1.585,10 €. → Totale 3.433,50 €. Link: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_75=10&giorni_50=20
+- 3 punti a 40 anni: Permanente 3.024,66 € (1.008,22 € a punto). Temporanea: 10 giorni al 100%, 20 al 50% e 15 al 25% = 1.368,95 €. → Totale 4.393,61 €. Link: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=3&eta=40&giorni_100=10&giorni_50=20&giorni_25=15
+
+#### Danno permanente per punti ed età (valori 2026)
+
+Danno biologico permanente per lesioni lievi, art. 139 D.Lgs. 209/2005, con i valori del DM MIMIT 20 luglio 2026 (GU Serie Generale n. 173 del 28/07/2026), in vigore da aprile 2026. Aggiornato al 10/12/2026. Fonte del calcolo: SinistroPro.it.
+
+| Punti | Coeff. | 20 anni | 30 anni | 40 anni | 50 anni | 60 anni | 70 anni | 80 anni |
+|---|---|---|---|---|---|---|---|---|
+| 1 punto | 1 | 939,03 € | 889,61 € | 840,18 € | 790,76 € | 741,34 € | 691,92 € | 642,49 € |
+| 2 punti | 1,1 | 2.065,86 € | 1.957,13 € | 1.848,40 € | 1.739,67 € | 1.630,94 € | 1.522,21 € | 1.413,48 € |
+| 3 punti | 1,2 | 3.380,50 € | 3.202,58 € | 3.024,66 € | 2.846,74 € | 2.668,82 € | 2.490,89 € | 2.312,97 € |
+| 4 punti | 1,3 | 4.882,94 € | 4.625,95 € | 4.368,95 € | 4.111,95 € | 3.854,96 € | 3.597,96 € | 3.340,96 € |
+| 5 punti | 1,5 | 7.042,71 € | 6.672,04 € | 6.301,37 € | 5.930,70 € | 5.560,03 € | 5.189,36 € | 4.818,69 € |
+| 6 punti | 1,7 | 9.578,08 € | 9.073,97 € | 8.569,86 € | 8.065,75 € | 7.561,64 € | 7.057,53 € | 6.553,42 € |
+| 7 punti | 1,9 | 12.489,07 € | 11.831,75 € | 11.174,43 € | 10.517,11 € | 9.859,79 € | 9.202,47 € | 8.545,15 € |
+| 8 punti | 2,1 | 15.775,66 € | 14.945,36 € | 14.115,07 € | 13.284,77 € | 12.454,47 € | 11.624,17 € | 10.793,87 € |
+| 9 punti | 2,3 | 19.437,87 € | 18.414,82 € | 17.391,78 € | 16.368,73 € | 15.345,69 € | 14.322,64 € | 13.299,59 € |
+
+#### Quanto vale un giorno di invalidità temporanea
+
+Danno biologico temporaneo per giorno, art. 139 c. 1 lett. b D.Lgs. 209/2005, DM MIMIT 20 luglio 2026, da aprile 2026. Aggiornato al 10/12/2026.
+
+| Inabilità | Al giorno |
+|---|---|
+| totale (100%) | 57,64 € |
+| parziale al 75% | 43,23 € |
+| parziale al 50% | 28,82 € |
+| parziale al 25% | 14,41 € |
+
+#### Colpo di frusta: quanto valgono i giorni di invalidità temporanea
+
+Danno biologico temporaneo per numero di giorni e percentuale di inabilità, 57,64 € al giorno (DM MIMIT 20 luglio 2026). Aggiornato al 10/12/2026.
+
+| Giorni | al 100% | al 75% | al 50% | al 25% |
+|---|---|---|---|---|
+| 10 giorni | 576,40 € | 432,30 € | 288,20 € | 144,10 € |
+| 15 giorni | 864,60 € | 648,45 € | 432,30 € | 216,15 € |
+| 20 giorni | 1.152,80 € | 864,60 € | 576,40 € | 288,20 € |
+| 30 giorni | 1.729,20 € | 1.296,90 € | 864,60 € | 432,30 € |
+| 40 giorni | 2.305,60 € | 1.729,20 € | 1.152,80 € | 576,40 € |
+| 60 giorni | 3.458,40 € | 2.593,80 € | 1.729,20 € | 864,60 € |
+| 90 giorni | 5.187,60 € | 3.890,70 € | 2.593,80 € | 1.296,90 € |
+
+#### Domande
+
+- Quanto vale un punto di invalidità nel 2026? Per le lesioni lievi da incidente stradale il primo punto vale 988,45 € (DM MIMIT 20 luglio 2026, in vigore da aprile 2026). Il valore cresce con i punti (coefficiente da 1 a 2,3) e si riduce dello 0,5% per ogni anno di età dopo i 10 anni. A 40 anni, per esempio, 3 punti valgono 3.024,66 €.
+- Quanto vale un giorno di invalidità temporanea? 57,64 € al giorno di inabilità totale (100%). Per i giorni di inabilità parziale si paga la percentuale: 43,23 € al 75%, 28,82 € al 50%, 14,41 € al 25%.
+- Quanto si prende per un colpo di frusta? Dipende da cosa accerta il medico legale. Se il danno permanente non è provato da un esame strumentale (per esempio una risonanza), la legge riconosce solo l'invalidità temporanea (art. 139, comma 2). Esempio: 20 giorni al 50% valgono 576,40 €. Se c'è anche 1 punto di permanente, si aggiunge il valore del punto ridotto per l'età.
+- I giorni di prognosi del pronto soccorso sono i giorni di invalidità? No. La prognosi del pronto soccorso è una previsione. I giorni di invalidità temporanea, e la loro percentuale, li stabilisce il medico legale dopo la guarigione: spesso sono in parte al 75%, al 50% o al 25%.
+- Quale età devo inserire? L'età del danneggiato alla data del sinistro, come fa la prassi di liquidazione. La riduzione per età è prevista dall'art. 139, comma 1, lettera a): 0,5% per ogni anno a partire dall'undicesimo.
+- Che cos'è la personalizzazione fino al 20%? Se la lesione incide in modo rilevante su aspetti specifici della vita del danneggiato, documentati, o causa una sofferenza di particolare intensità, il giudice può aumentare l'importo fino al 20% (art. 139, comma 3). Il calcolatore lo applica a permanente e temporanea.
+- Il calcolatore salva i miei dati? No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.
+- Posso mettere questo calcolatore sul sito della mia infortunistica? Sì, gratis: copia il codice nella sezione «Mettilo sul tuo sito». Il calcolatore resta aggiornato ai nuovi decreti senza che tu debba fare nulla.
+
+Parametri dell'indirizzo: punti (punti di invalidità permanente, da 0 a 9); eta (età alla data del sinistro); giorni_100 (giorni di inabilità totale); giorni_75 (giorni al 75%); giorni_50 (giorni al 50%); giorni_25 (giorni al 25%); personalizzazione (0, 5, 10, 15 o 20 (%)); spese (spese mediche in euro).
+
+### Calcolo del danno biologico con la Tabella Unica Nazionale (TUN)
+
+https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/ · dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json · aggiornato al 10/12/2026
+
+Per le lesioni da 10 a 100 punti si usa la Tabella Unica Nazionale (DPR 13 gennaio 2025, n. 12) con gli importi del DM MIMIT 28 settembre 2026 (GU n. 235 del 09/10/2026, S.O. n. 41), in vigore da aprile 2026. Esempio: 10 punti a 40 anni valgono 22.080 € di solo danno biologico e 27.821 € con danno morale medio; 20 punti a 40 anni 66.975 € e 90.885 €.
+
+#### Come si calcola il danno con la Tabella Unica Nazionale
+
+1. Valore del punto: cresce con i punti (tavola 1.A del DPR, a partire dal primo punto di 988,45 €): a 10 punti vale 2.725,88 €, a 50 punti 7.377,61 €, a 100 punti 10.820,76 €.
+2. Età: si moltiplica valore del punto × punti × un demoltiplicatore che scende con l'età (tavola 1.B: 1 a un anno, 0,81 a 40 anni, 0,542 a 100 anni), calcolato sulle tavole di mortalità ISTAT 2024 e sul tasso legale dell'1,6%. Il risultato si arrotonda all'euro: è il valore della tabella 1 (solo danno biologico).
+3. Danno morale: le tabelle 2.A, 2.B e 2.C aggiungono una quota per il danno morale, minima, media o massima, che cresce con i punti (a 10 punti dal 21% al 31%; a 100 punti dal 50% al 60%).
+4. Danno temporaneo: 57,64 € per ogni giorno di inabilità totale e la percentuale per i giorni di inabilità parziale (art. 3 del DPR), più un danno morale tra il 30% e il 60%.
+5. Personalizzazione: fino al 30% in più se la menomazione incide in modo rilevante su aspetti specifici della vita del danneggiato (art. 138, comma 3).
+
+#### Esempi
+
+- 10 punti a 40 anni, solo danno biologico: Tabella 1: 2.725,88 € × 10 punti × 0,81 (demoltiplicatore a 40 anni) = 22.080 €, arrotondato all'euro come nelle tabelle ufficiali. → Danno biologico permanente 22.080 €. Link: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=10&eta=40&data=2026-01-15&morale=no
+- 20 punti a 40 anni, morale medio e 90 giorni di temporanea: Biologico 66.975 € + danno morale medio 23.910 € (tabella 2.B, +35,7%). Temporanea: 30 giorni al 100%, 30 al 75% e 30 al 50% = 3.890,70 €, più il 45% di danno morale (1.750,82 €). → Totale 96.526,52 €. Link: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&data=2026-01-15&giorni_100=30&giorni_75=30&giorni_50=30&morale=med
+- 50 punti a 60 anni, morale massimo: Biologico 263.381 € (demoltiplicatore 0,714) + danno morale massimo 132.481 € (tabella 2.C, +50,3%). → Totale 395.862,00 €. Link: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=50&eta=60&data=2026-01-15&morale=max
+
+#### TUN 2026: solo danno biologico per punti ed età
+
+Tabella Unica Nazionale, Allegato II tabella 1 (solo danno biologico), importi del DM MIMIT 28 settembre 2026 (GU n. 235 del 09/10/2026, S.O. n. 41), in vigore da aprile 2026. Aggiornato al 10/12/2026.
+
+| Punti | 20 anni | 30 anni | 40 anni | 50 anni | 60 anni | 70 anni |
+|---|---|---|---|---|---|---|
+| 10 punti | 24.724 € | 23.388 € | 22.080 € | 20.771 € | 19.463 € | 18.209 € |
+| 15 punti | 47.233 € | 44.681 € | 42.182 € | 39.682 € | 37.182 € | 34.787 € |
+| 20 punti | 74.995 € | 70.943 € | 66.975 € | 63.006 € | 59.037 € | 55.233 € |
+| 25 punti | 107.701 € | 101.883 € | 96.183 € | 90.483 € | 84.783 € | 79.321 € |
+| 30 punti | 145.042 € | 137.206 € | 129.530 € | 121.854 € | 114.178 € | 106.822 € |
+| 40 punti | 232.392 € | 219.837 € | 207.539 € | 195.240 € | 182.942 € | 171.155 € |
+| 50 punti | 334.575 € | 316.499 € | 298.793 € | 281.087 € | 263.381 € | 246.412 € |
+| 60 punti | 449.117 € | 424.854 € | 401.086 € | 377.318 € | 353.550 € | 330.772 € |
+| 70 punti | 573.546 € | 542.561 € | 512.208 € | 481.855 € | 451.502 € | 422.413 € |
+| 80 punti | 705.392 € | 667.284 € | 629.953 € | 592.623 € | 555.292 € | 519.517 € |
+| 90 punti | 842.182 € | 796.684 € | 752.114 € | 707.545 € | 662.975 € | 620.262 € |
+| 100 punti | 981.443 € | 928.421 € | 876.482 € | 824.542 € | 772.602 € | 722.827 € |
+
+#### TUN 2026 a 40 anni: con il danno morale minimo, medio e massimo
+
+Tabella Unica Nazionale, Allegato II tabelle 1, 2.A, 2.B e 2.C, età 40 anni, DM MIMIT 28 settembre 2026. Aggiornato al 10/12/2026.
+
+| Punti | Solo biologico | Morale minimo | Morale medio | Morale massimo |
+|---|---|---|---|---|
+| 10 punti | 22.080 € | 26.717 € | 27.821 € | 28.925 € |
+| 15 punti | 42.182 € | 53.908 € | 56.018 € | 58.127 € |
+| 20 punti | 66.975 € | 87.536 € | 90.885 € | 94.234 € |
+| 25 punti | 96.183 € | 127.731 € | 132.540 € | 137.349 € |
+| 30 punti | 129.530 € | 174.477 € | 180.953 € | 187.430 € |
+| 40 punti | 207.539 € | 285.781 € | 296.158 € | 306.535 € |
+| 50 punti | 298.793 € | 419.207 € | 434.146 € | 449.086 € |
+| 60 punti | 401.086 € | 571.949 € | 592.003 € | 612.057 € |
+| 70 punti | 512.208 € | 741.165 € | 766.775 € | 792.386 € |
+| 80 punti | 629.953 € | 923.511 € | 955.009 € | 986.507 € |
+| 90 punti | 752.114 € | 1.115.385 € | 1.152.991 € | 1.190.597 € |
+| 100 punti | 876.482 € | 1.314.723 € | 1.358.547 € | 1.402.371 € |
+
+#### Domande
+
+- Che cos'è la Tabella Unica Nazionale (TUN)? È la tabella di legge per risarcire le lesioni gravi (da 10 a 100 punti di invalidità) da incidente stradale e da responsabilità sanitaria. È stata adottata con il DPR 13 gennaio 2025, n. 12 (art. 138 del Codice delle assicurazioni) e i suoi importi si aggiornano ogni anno: quelli in vigore da aprile 2026 sono del DM MIMIT 28 settembre 2026.
+- A quali sinistri si applica? Ai sinistri avvenuti dopo l'entrata in vigore del DPR 12/2025, cioè dopo il 5 marzo 2025 (art. 5). Per i sinistri precedenti la liquidazione segue le tabelle usate dai tribunali, di regola quelle di Milano: questo calcolatore non le usa.
+- Quanto vale un punto di invalidità sopra i 9 punti? Dipende da punti ed età. Con la TUN 2026, 25 punti a 40 anni valgono 96.183 € di solo danno biologico; con l'aumento medio per danno morale si arriva a 132.540 €.
+- Come si sceglie tra danno morale minimo, medio e massimo? La TUN riporta tre tabelle con il danno morale (aumento minimo, medio e massimo). La scelta dipende dalla sofferenza accertata nel caso concreto, valutata dal liquidatore o dal giudice. Il calcolatore mostra tutte e tre.
+- Come si calcola l'invalidità temporanea nelle lesioni gravi? Come per le lesioni lievi: 57,64 € per ogni giorno di inabilità totale e la percentuale per i giorni di inabilità parziale (art. 3 del DPR 12/2025). Il danno morale sulla temporanea è tra il 30% e il 60%.
+- Che cos'è la personalizzazione fino al 30%? Se la menomazione incide in modo rilevante su aspetti specifici della vita del danneggiato, documentati e accertati, il giudice può aumentare l'importo della tabella fino al 30% (art. 138, comma 3).
+- Il calcolatore salva i miei dati? No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.
+
+Parametri dell'indirizzo: punti (punti di invalidità, da 10 a 100); eta (età, da 1 a 100); data (data del sinistro AAAA-MM-GG (la TUN vale dopo il 05/03/2025)); giorni_100 (giorni di inabilità totale); giorni_75 (giorni al 75%); giorni_50 (giorni al 50%); giorni_25 (giorni al 25%); morale (no, min, med o max); personalizzazione (0-30 (%) a passi di 5).
+
+### Calcolo interessi legali e rivalutazione monetaria ISTAT
+
+https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/ · dati: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json · aggiornato al 10/12/2026
+
+Il tasso degli interessi legali nel 2026 è 1,6% annuo (DM 10 dicembre 2025, GU n. 289 del 13/12/2025); nel 2025 era il 2%. Il tasso 2027 lo fissa il decreto del Ministero dell'economia entro il 15 dicembre 2026. L'ultimo indice ISTAT FOI senza tabacchi pubblicato è di ottobre 2026: 105,4 (base 2025=100).
+
+#### Come si calcolano interessi legali e rivalutazione
+
+1. Dividi il periodo per anno solare: il tasso cambia il 1° gennaio. Si contano i giorni di calendario: il giorno iniziale no, quello finale sì.
+2. Interessi di ogni anno: capitale × tasso legale di quell'anno × giorni / 365.
+3. Coefficiente di rivalutazione: indice FOI del mese finale / indice del mese iniziale; se in mezzo c'è un cambio di base si moltiplica per i coefficienti di raccordo (1,373 dalla base 1995 alla 2010, 1,071 dalla 2010 alla 2015, 1,214 dalla 2015 alla 2025) e si arrotonda a 3 decimali. Capitale rivalutato = capitale × coefficiente.
+4. Su un risarcimento del danno: gli interessi non si calcolano sulla somma rivalutata alla fine, ma sul capitale rivalutato anno per anno (Cassazione, Sezioni Unite, n. 1712/1995): per ogni anno il capitale è rivalutato fino al mese di fine periodo.
+5. Totale: capitale rivalutato + somma degli interessi. Se il mese finale non ha ancora l'indice, si usa l'ultimo pubblicato (ottobre 2026).
+
+#### Esempi
+
+- Risarcimento di 10.000 € con rivalutazione e interessi: Dal 15/06/2023 al 31/10/2026: rivalutazione ISTAT con coefficiente 1,079 = 790,00 €; interessi legali anno per anno sul capitale rivalutato (2023 al 5%, 2024 al 2,5%, 2025 al 2%, 2026 all'1,6%) = 875,95 €. → Totale 11.665,95 €. Link: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-10-31&modo=entrambi
+- Interessi legali su 5.000 € per tutto il 2025: 365 giorni al 2% (DM 10 dicembre 2024): 5.000 € × 2% × 365 / 365. → Interessi 100,00 €. Link: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=5000&dal=2024-12-31&al=2025-12-31&modo=interessi
+- Solo rivalutazione di 20.000 € da gennaio 2015: Coefficiente ISTAT FOI da gennaio 2015 a ottobre 2026: 1,287 (con i raccordi tra le basi 2010, 2015 e 2025). → Capitale rivalutato 25.740,00 €. Link: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=20000&dal=2015-01-15&al=2026-10-31&modo=rivalutazione
+
+#### Tasso degli interessi legali anno per anno (1999-2026)
+
+Tasso legale annuo, art. 1284 c.c., decreti del Ministero dell'economia e delle finanze pubblicati in Gazzetta Ufficiale (elenco nelle note all'art. 1284 su Normattiva). Aggiornato al 10/12/2026.
+
+| Anno | Tasso | Decreto |
+|---|---|---|
+| 2026 | 1,6% | DM 10 dicembre 2025, GU n. 289 del 13/12/2025 |
+| 2025 | 2% | DM 10 dicembre 2024, GU n. 294 del 16/12/2024 |
+| 2024 | 2,5% | DM 29 novembre 2023, GU n. 288 dell'11/12/2023 |
+| 2023 | 5% | DM 13 dicembre 2022, GU n. 292 del 15/12/2022 |
+| 2022 | 1,25% | DM 13 dicembre 2021, GU n. 297 del 15/12/2021 |
+| 2021 | 0,01% | DM 11 dicembre 2020, GU n. 310 del 15/12/2020 |
+| 2020 | 0,05% | DM 12 dicembre 2019, GU n. 293 del 14/12/2019 |
+| 2019 | 0,8% | DM 12 dicembre 2018, GU n. 291 del 15/12/2018 |
+| 2018 | 0,3% | DM 13 dicembre 2017, GU n. 292 del 15/12/2017 |
+| 2017 | 0,1% | DM 7 dicembre 2016, GU n. 291 del 14/12/2016 |
+| 2016 | 0,2% | DM 11 dicembre 2015, GU n. 291 del 15/12/2015 |
+| 2015 | 0,5% | DM 11 dicembre 2014, GU n. 290 del 15/12/2014 |
+| 2014 | 1% | DM 12 dicembre 2013, GU n. 292 del 13/12/2013 |
+| 2013 | 2,5% | DM 12 dicembre 2011, GU n. 291 del 15/12/2011 |
+| 2012 | 2,5% | DM 12 dicembre 2011, GU n. 291 del 15/12/2011 |
+| 2011 | 1,5% | DM 7 dicembre 2010, GU n. 292 del 15/12/2010 |
+| 2010 | 1% | DM 4 dicembre 2009, GU n. 291 del 15/12/2009 |
+| 2009 | 3% | DM 12 dicembre 2007, GU n. 291 del 15/12/2007 |
+| 2008 | 3% | DM 12 dicembre 2007, GU n. 291 del 15/12/2007 |
+| 2007 | 2,5% | DM 1 dicembre 2003, GU n. 286 del 10/12/2003 |
+| 2006 | 2,5% | DM 1 dicembre 2003, GU n. 286 del 10/12/2003 |
+| 2005 | 2,5% | DM 1 dicembre 2003, GU n. 286 del 10/12/2003 |
+| 2004 | 2,5% | DM 1 dicembre 2003, GU n. 286 del 10/12/2003 |
+| 2003 | 3% | DM 11 dicembre 2001, GU n. 290 del 14/12/2001 |
+| 2002 | 3% | DM 11 dicembre 2001, GU n. 290 del 14/12/2001 |
+| 2001 | 3,5% | DM 11 dicembre 2000, GU n. 292 del 15/12/2000 |
+| 2000 | 2,5% | DM 10 dicembre 1998, GU n. 289 dell'11/12/1998 |
+| 1999 | 2,5% | DM 10 dicembre 1998, GU n. 289 dell'11/12/1998 |
+
+#### Coefficienti di rivalutazione ISTAT fino a ottobre 2026
+
+Coefficiente per rivalutare una somma da gennaio dell'anno indicato a ottobre 2026: indice ISTAT FOI senza tabacchi, basi 1995, 2010, 2015 e 2025 con i coefficienti di raccordo ISTAT, 3 decimali. Aggiornato al 10/12/2026.
+
+| Da | Indice (base) | Coefficiente | 1.000 € diventano |
+|---|---|---|---|
+| gennaio 2026 | 100,4 (2025) | 1,050 | 1.050,00 € |
+| gennaio 2025 | 120,9 (2015) | 1,058 | 1.058,00 € |
+| gennaio 2024 | 119,3 (2015) | 1,073 | 1.073,00 € |
+| gennaio 2023 | 118,3 (2015) | 1,082 | 1.082,00 € |
+| gennaio 2022 | 107,7 (2015) | 1,188 | 1.188,00 € |
+| gennaio 2021 | 102,9 (2015) | 1,243 | 1.243,00 € |
+| gennaio 2020 | 102,7 (2015) | 1,246 | 1.246,00 € |
+| gennaio 2019 | 102,2 (2015) | 1,252 | 1.252,00 € |
+| gennaio 2018 | 101,5 (2015) | 1,261 | 1.261,00 € |
+| gennaio 2017 | 100,6 (2015) | 1,272 | 1.272,00 € |
+| gennaio 2016 | 99,7 (2015) | 1,283 | 1.283,00 € |
+| gennaio 2015 | 106,5 (2010) | 1,287 | 1.287,00 € |
+| gennaio 2014 | 107,3 (2010) | 1,277 | 1.277,00 € |
+| gennaio 2013 | 106,7 (2010) | 1,284 | 1.284,00 € |
+| gennaio 2012 | 104,4 (2010) | 1,313 | 1.313,00 € |
+| gennaio 2011 | 101,2 (2010) | 1,354 | 1.354,00 € |
+| gennaio 2010 | 136 (1995) | 1,384 | 1.384,00 € |
+| gennaio 2009 | 134,2 (1995) | 1,402 | 1.402,00 € |
+| gennaio 2008 | 132,2 (1995) | 1,423 | 1.423,00 € |
+| gennaio 2007 | 128,5 (1995) | 1,464 | 1.464,00 € |
+| gennaio 2006 | 126,6 (1995) | 1,486 | 1.486,00 € |
+| gennaio 2005 | 123,9 (1995) | 1,519 | 1.519,00 € |
+| gennaio 2004 | 122 (1995) | 1,542 | 1.542,00 € |
+| gennaio 2003 | 119,6 (1995) | 1,573 | 1.573,00 € |
+| gennaio 2002 | 116,5 (1995) | 1,615 | 1.615,00 € |
+| gennaio 2001 | 113,9 (1995) | 1,652 | 1.652,00 € |
+| gennaio 2000 | 110,5 (1995) | 1,703 | 1.703,00 € |
+| gennaio 1999 | 108,2 (1995) | 1,739 | 1.739,00 € |
+
+#### Domande
+
+- Qual è il tasso degli interessi legali nel 2026? L'1,6% annuo, dal 1° gennaio 2026 (DM 10 dicembre 2025, GU n. 289 del 13/12/2025). Nel 2025 era il 2%, nel 2024 il 2,5%, nel 2023 il 5%.
+- E il tasso del 2027? Il decreto esce entro il 15 dicembre 2026 (art. 1284 c.c.). Appena è in Gazzetta Ufficiale lo inseriamo nel calcolatore; fino ad allora il calcolo si ferma al 31/12/2026.
+- Come si calcolano interessi e rivalutazione su un risarcimento del danno? Il risarcimento è un debito di valore: si rivaluta con l'indice ISTAT dei prezzi (FOI senza tabacchi) dalla data del danno, e gli interessi legali si calcolano non sulla somma già rivalutata alla fine, ma sul capitale rivalutato via via, anno per anno (Cassazione, Sezioni Unite, sentenza n. 1712 del 1995). Il calcolatore, per ogni anno solare, rivaluta il capitale fino alla fine di quell'anno e calcola gli interessi su quell'importo.
+- Quale indice ISTAT si usa per la rivalutazione? L'indice dei prezzi al consumo per le famiglie di operai e impiegati (FOI) al netto dei tabacchi, quello usato per le rivalutazioni monetarie. Dal gennaio 2026 ha base 2025=100; tra basi diverse si usano i coefficienti di raccordo ISTAT (1,373, 1,071 e 1,214). L'ultimo indice pubblicato è quello di ottobre 2026: 105,4.
+- Come si contano i giorni? Giorni di calendario: non si conta il giorno iniziale e si conta quello finale. Gli interessi di ogni anno sono capitale × tasso × giorni / 365.
+- Il calcolatore salva i miei dati? No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.
+
+Parametri dell'indirizzo: importo (somma in euro); dal (data iniziale AAAA-MM-GG (dal 1999-01-01)); al (data finale AAAA-MM-GG (fino al 2026-12-31)); modo (entrambi, interessi o rivalutazione).
+
+### Calcolo della prescrizione del sinistro
+
+https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/ · dati: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json · aggiornato al 10/12/2026
+
+Il diritto al risarcimento per un incidente stradale si prescrive in 2 anni dal giorno del sinistro (art. 2947, comma 2, c.c.); per gli altri fatti illeciti in 5 anni (art. 2947, comma 1, c.c.). Se il fatto è anche reato vale il termine del reato, se più lungo: 6 anni per le lesioni colpose. Ogni richiesta scritta ricevuta dal debitore fa ripartire il termine da capo, e se l'ultimo giorno è festivo slitta al primo giorno non festivo (art. 2963 c.c.).
+
+#### Come si calcola la prescrizione di un sinistro
+
+1. Scegli il termine: 2 anni per i danni da circolazione dei veicoli (art. 2947, comma 2, c.c.), 5 anni per gli altri fatti illeciti (art. 2947, comma 1, c.c.), 2 anni per l'indennizzo dalla propria polizza e 10 per la polizza vita (art. 2952, comma 2, c.c.).
+2. Se il fatto è reato: per RC auto e altri illeciti vale il termine del reato se è più lungo (art. 2947, comma 3, c.c.): 6 anni per le lesioni colpose e per le lesioni stradali gravi o gravissime, 14 per l'omicidio stradale (art. 157 c.p., forma base).
+3. Conta gli anni dal fatto: la scadenza è lo stesso giorno e mese dell'anno finale; il giorno del fatto non si conta. Se quel giorno non esiste (29 febbraio) si usa l'ultimo giorno del mese.
+4. Proroga per i festivi: se la scadenza cade di domenica o in una festività nazionale (compreso il 4 ottobre dal 2026) slitta al primo giorno non festivo (art. 2963 c.c.).
+5. Interruzioni: ogni richiesta scritta ricevuta dal debitore (raccomandata, PEC) o riconoscimento del diritto fa ripartire un nuovo periodo intero da quella data (artt. 2943-2945 c.c.). Un atto arrivato dopo la scadenza non interrompe nulla.
+
+#### Esempi
+
+- Incidente stradale: la scadenza cade in un giorno festivo: Sinistro del 06/01/2025: 2 anni portano al 06/01/2027, Epifania, quindi il termine slitta al primo giorno non festivo (art. 2963 c.c.). → Si prescrive giovedì 7 gennaio 2027. Link: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2025-01-06&reato=nessuno
+- Incidente stradale con una richiesta scritta di risarcimento: Sinistro del 10/03/2026 (scadenza iniziale 10/03/2028). La raccomandata ricevuta dalla compagnia il 01/02/2027 interrompe la prescrizione: da quel giorno ricominciano 2 anni interi (artt. 2943 e 2945 c.c.). → Si prescrive giovedì 1 febbraio 2029. Link: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&reato=nessuno&interruzioni=2027-02-01
+- Incidente con lesioni personali colpose: Il fatto è anche reato (art. 590 c.p.): vale il termine del reato, 6 anni, perché più lungo dei 2 anni civili (art. 2947, comma 3, c.c.). → Si prescrive martedì 15 giugno 2032. Link: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-06-15&reato=lesioni
+
+#### I termini di prescrizione dei sinistri
+
+Termini di prescrizione del diritto al risarcimento o all'indennizzo, codice civile artt. 2947, 2952 e 2963, codice penale art. 157 (forma base del reato, senza aggravanti né atti del processo penale). Esempio calcolato per un fatto del 15/06/2026. Aggiornato al 10/12/2026.
+
+| Caso | Termine | Da quando | Norma | Fatto del 15/06/2026: scade il |
+|---|---|---|---|---|
+| Risarcimento per un incidente stradale (RC auto) | 2 anni | dal sinistro | art. 2947, comma 2, c.c. | 15/06/2028 |
+| Incidente stradale con lesioni personali colpose (art. 590 c.p.) | 6 anni | dal sinistro | art. 2947, comma 3, c.c.; art. 157 c.p.: almeno 6 anni per i delitti | 15/06/2032 |
+| Incidente con lesioni stradali gravi o gravissime (art. 590-bis c.p.) | 6 anni | dal sinistro | art. 2947, comma 3, c.c.; art. 157 c.p.: pena massima 3 anni, quindi 6 anni | 15/06/2032 |
+| Omicidio stradale (art. 589-bis c.p.) | 14 anni | dal sinistro | art. 2947, comma 3, c.c.; art. 157 c.p.: pena massima 7 anni, raddoppiata dal comma 6 = 14 anni | 15/06/2040 |
+| Risarcimento per altri fatti illeciti (RC generale, buca stradale, danni da terzi) | 5 anni | dal fatto | art. 2947, comma 1, c.c. | 16/06/2031 (proroga: domenica) |
+| Indennizzo dalla propria polizza danni (furto, incendio, casa, infortuni, kasko) | 2 anni | dal fatto | art. 2952, comma 2, c.c. | 15/06/2028 |
+| Polizza vita | 10 anni | dal fatto | art. 2952, comma 2, c.c. | 16/06/2036 (proroga: domenica) |
+| Assicurato verso la propria compagnia RC | 2 anni | dalla richiesta del terzo | art. 2952, comma 3, c.c. | — |
+
+#### Domande
+
+- In quanto tempo si prescrive un sinistro stradale? In 2 anni dal giorno del sinistro per i danni da circolazione dei veicoli (art. 2947, comma 2, c.c.). Se il fatto è anche reato, per esempio con lesioni personali, vale il termine più lungo del reato (comma 3).
+- E per gli altri danni, come una caduta per una buca? In 5 anni dal giorno del fatto (art. 2947, comma 1, c.c.), sempre che il fatto non sia anche un reato con prescrizione più lunga.
+- Entro quando chiedo l'indennizzo alla mia assicurazione (furto, incendio, casa, infortuni)? In 2 anni dal fatto su cui si fonda il diritto (art. 2952, comma 2, c.c.); per le polizze vita in 10 anni. Nell'assicurazione di responsabilità civile i 2 anni dell'assicurato verso la propria compagnia partono da quando il terzo gli ha chiesto il risarcimento (comma 3).
+- Come si interrompe la prescrizione? Con un atto scritto che mette in mora il debitore, per esempio una raccomandata o una PEC di richiesta di risarcimento (art. 2943 c.c.), oppure con il riconoscimento del diritto da parte della compagnia o del responsabile (art. 2944). Da quel giorno ricomincia un nuovo periodo intero (art. 2945). Conta la data in cui il destinatario riceve l'atto.
+- Se la scadenza cade di domenica? Il termine è prorogato di diritto al primo giorno seguente non festivo (art. 2963 c.c.). Il calcolatore lo fa per le domeniche e le festività nazionali, compreso il 4 ottobre dal 2026.
+- Quando il sinistro è anche un reato, quanto dura la prescrizione? Quanto quella del reato, se è più lunga. Per i delitti il reato si prescrive nel massimo della pena e comunque in almeno 6 anni (art. 157 c.p.): 6 anni per le lesioni colpose e per le lesioni stradali gravi o gravissime nella forma base, 14 anni per l'omicidio stradale nella forma base (pena fino a 7 anni, termine raddoppiato). Aggravanti e atti del processo penale possono allungarlo: verifica con un legale.
+- Il calcolatore salva i miei dati? No. Il calcolo avviene nel tuo browser e il promemoria .ics si crea sul tuo dispositivo.
+
+Parametri dell'indirizzo: tipo (rc-auto, illecito, polizza o vita); data (data del fatto AAAA-MM-GG); reato (nessuno, lesioni, lesioni-stradali, omicidio-stradale o altro); anni_reato (anni di prescrizione del reato, con reato=altro); interruzioni (date degli atti interruttivi AAAA-MM-GG separate da virgola).
+
+### Simulatore della classe di merito CU (bonus-malus)
+
+https://sinistropro.it/strumenti/calcolo-classe-di-merito/ · dati: https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json · aggiornato al 10/12/2026
+
+Con un sinistro pagato con responsabilità principale la classe di merito CU sale di 2 l'anno dopo (per esempio da 14 a 16) invece di scendere di 1: in tutto 3 classi di differenza. Con 2 sinistri sale di 5 (da 10 a 15), fino al massimo di 18. Per tornare da 16 a 14 servono 2 anni senza sinistri. Fonte: Tabella 1 del Regolamento IVASS n. 58 del 10 febbraio 2026.
+
+#### Come cambia la classe di merito
+
+1. Trova la classe CU: è scritta nell'attestato di rischio. Un veicolo nuovo parte dalla classe 14, salvo i casi in cui si eredita una classe migliore.
+2. Conta i sinistri: solo quelli pagati, anche in parte, con responsabilità principale nel periodo di osservazione (art. 6 del Reg. IVASS 58/2026).
+3. Leggi la Tabella 1: riga della classe di provenienza, colonna del numero di sinistri. Senza sinistri si scende di 1 classe; con un sinistro si sale di 2 rispetto a oggi, con due di 5, fino al massimo di 18.
+4. Responsabilità paritaria: non fa scattare subito il malus, ma la quota si annota: quando la somma delle quote negli ultimi 5 anni arriva almeno al 51% si applica il malus come per un sinistro con responsabilità principale (art. 5, comma 4).
+5. Anni successivi: ogni anno senza sinistri si scende di una classe, finché si torna alla classe di partenza.
+
+#### Esempi
+
+- Auto nuova in classe 14, un sinistro con colpa: Dalla classe 14 con un sinistro si va in classe 16, invece della 13 senza sinistri. Poi, senza altri sinistri: 16 → 15 → 14 → 13 → 12 → 11. → Classe 16; 2 anni per tornare in 14. Link: https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1&paritaria=0
+- Classe 1, un sinistro con colpa: Dalla classe migliore si sale in classe 3. Andamento: 3 → 2 → 1 → 1 → 1 → 1. → Classe 3; 2 anni per tornare in 1. Link: https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=1&sinistri=1&paritaria=0
+- Classe 10, nessun sinistro ma paritarie oltre il 51%: Le quote di responsabilità paritaria annotate negli ultimi 5 anni arrivano al 51%: si applica il malus come per un sinistro con responsabilità principale (art. 5, comma 4). → Classe 12 invece di 9. Link: https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=10&sinistri=0&paritaria=51
+
+#### Tabella 1: criteri di attribuzione della classe CU
+
+Regolamento IVASS n. 58 del 10 febbraio 2026, Tabella 1 «Criteri di attribuzione della classe di CU» (GU n. 50 del 02/03/2026), uguale alla Tabella 1 del Provvedimento IVASS n. 72/2018. Aggiornato al 10/12/2026.
+
+| Classe di provenienza | 0 sinistri | 1 sinistro | 2 sinistri | 3 sinistri | 4 o più |
+|---|---|---|---|---|---|
+| 1 | 1 | 3 | 6 | 9 | 12 |
+| 2 | 1 | 4 | 7 | 10 | 13 |
+| 3 | 2 | 5 | 8 | 11 | 14 |
+| 4 | 3 | 6 | 9 | 12 | 15 |
+| 5 | 4 | 7 | 10 | 13 | 16 |
+| 6 | 5 | 8 | 11 | 14 | 17 |
+| 7 | 6 | 9 | 12 | 15 | 18 |
+| 8 | 7 | 10 | 13 | 16 | 18 |
+| 9 | 8 | 11 | 14 | 17 | 18 |
+| 10 | 9 | 12 | 15 | 18 | 18 |
+| 11 | 10 | 13 | 16 | 18 | 18 |
+| 12 | 11 | 14 | 17 | 18 | 18 |
+| 13 | 12 | 15 | 18 | 18 | 18 |
+| 14 | 13 | 16 | 18 | 18 | 18 |
+| 15 | 14 | 17 | 18 | 18 | 18 |
+| 16 | 15 | 18 | 18 | 18 | 18 |
+| 17 | 16 | 18 | 18 | 18 | 18 |
+| 18 | 17 | 18 | 18 | 18 | 18 |
+
+#### Dopo un sinistro: classe dell'anno prossimo e anni per tornare
+
+Calcolato dalla Tabella 1 del Regolamento IVASS n. 58/2026, ipotizzando nessun altro sinistro dopo il primo. Aggiornato al 10/12/2026.
+
+| Classe di oggi | Senza sinistri | Con 1 sinistro | Anni per tornare | Con 2 sinistri |
+|---|---|---|---|---|
+| 1 | 1 | 3 | 2 | 6 |
+| 2 | 1 | 4 | 2 | 7 |
+| 3 | 2 | 5 | 2 | 8 |
+| 4 | 3 | 6 | 2 | 9 |
+| 5 | 4 | 7 | 2 | 10 |
+| 6 | 5 | 8 | 2 | 11 |
+| 7 | 6 | 9 | 2 | 12 |
+| 8 | 7 | 10 | 2 | 13 |
+| 9 | 8 | 11 | 2 | 14 |
+| 10 | 9 | 12 | 2 | 15 |
+| 11 | 10 | 13 | 2 | 16 |
+| 12 | 11 | 14 | 2 | 17 |
+| 13 | 12 | 15 | 2 | 18 |
+| 14 | 13 | 16 | 2 | 18 |
+| 15 | 14 | 17 | 2 | 18 |
+| 16 | 15 | 18 | 2 | 18 |
+| 17 | 16 | 18 | 1 | 18 |
+| 18 | 17 | 18 | 0 | 18 |
+
+#### Domande
+
+- Quante classi perdo con un incidente con colpa? Con un sinistro pagato con responsabilità principale, l'anno dopo la classe CU sale di 2 rispetto a quella di partenza, invece di scendere di 1: in tutto 3 classi di differenza rispetto a un anno senza sinistri. Con due sinistri si sale di 5 (fino al massimo di 18). Lo prevede la Tabella 1 del Regolamento IVASS n. 58/2026.
+- Un incidente con colpa al 50% fa salire la classe? No, la responsabilità paritaria non fa scattare subito il malus. La quota però viene annotata nell'attestato: se in 5 anni le quote sommate arrivano almeno al 51%, si applica il malus come per un sinistro con responsabilità principale.
+- In che classe parte un'auto nuova? Nella classe CU 14, salvo i casi in cui si può ereditare la classe di un altro veicolo (per esempio con la RC familiare, art. 134 c. 4-bis del Codice delle assicurazioni).
+- La classe CU è quella che paga il premio? Non sempre. La classe CU serve a confrontare le compagnie ed è scritta nell'attestato di rischio; il premio lo decide la classe interna della compagnia, che può essere diversa. Ogni compagnia deve pubblicare la sua tabella di conversione (art. 7 del Reg. IVASS 58/2026).
+- Quando si conta un sinistro? Contano i sinistri pagati, anche in parte, nel periodo di osservazione: per le annualità successive alla prima va da 60 giorni prima della decorrenza a 60 giorni prima della scadenza del contratto (art. 6 del Reg. IVASS 58/2026).
+- Il simulatore salva i miei dati? No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.
+
+Parametri dell'indirizzo: classe (classe CU attuale, da 1 a 18); sinistri (sinistri con responsabilità principale: 0, 1, 2 o 3 (3 o più)); paritaria (quote paritarie nei 5 anni: 0, 50 (sotto il 51%) o 51 (dal 51%)).
+
+### Calcolatore dei termini del sinistro RC auto
+
+https://sinistropro.it/strumenti/calcolatore-termini-sinistro/ · dati: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json · aggiornato al 10/12/2026
+
+Dalla richiesta di risarcimento completa la compagnia RC auto deve fare l'offerta entro 30 giorni se il modulo CAI è firmato da entrambi i conducenti, 60 giorni per i danni a cose senza CAI congiunto e 90 giorni con lesioni o decesso (art. 148 D.Lgs. 209/2005). Il diritto al risarcimento si prescrive in 2 anni dal sinistro (art. 2947 c.c.).
+
+#### Come si calcolano i termini
+
+1. Parti dalla richiesta: il giorno in cui la compagnia riceve la richiesta di risarcimento completa, non la data del sinistro.
+2. Aggiungi i giorni: 30 giorni di calendario con CAI firmato da entrambi, 60 per i danni a cose negli altri casi, 90 con lesioni o decesso.
+3. Integrazioni: se la compagnia chiede integrazioni entro 30 giorni, il termine riparte da quando le riceve.
+4. Prescrizione: 2 anni dal sinistro, salvo interruzioni o reato: per il calcolo completo c'è il calcolo della prescrizione.
+
+#### Esempi
+
+- Danni a cose senza CAI firmato da entrambi: Richiesta completa ricevuta dalla compagnia il 01/12/2026: 60 giorni di calendario. Le integrazioni vanno chieste entro il 31/12/2026; promemoria per sollecitare il 23/01/2027. → Offerta entro sabato 30 gennaio 2027. Link: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60&preavviso=7
+- Lesioni personali: Richiesta ricevuta il 15/10/2026: con lesioni il termine è di 90 giorni. Prescrizione ordinaria il 01/10/2028, salvo interruzioni o reato. → Offerta entro mercoledì 13 gennaio 2027. Link: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-10-01&data_richiesta=2026-10-15&tipo=90&preavviso=7
+- CAI firmato da entrambi i conducenti: Richiesta ricevuta il 03/12/2026: 30 giorni, anche nel risarcimento diretto (art. 149, comma 6). → Offerta entro sabato 2 gennaio 2027. Link: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-12-01&data_richiesta=2026-12-03&tipo=30&preavviso=5
+
+#### Termini per l'offerta della compagnia
+
+Termini dell'art. 148 D.Lgs. 209/2005 (commi 1, 2 e 5) e dell'art. 2947 c.c., giorni di calendario. Aggiornato al 10/12/2026.
+
+| Caso | Termine | Da quando | Norma |
+|---|---|---|---|
+| Danni a cose, modulo CAI firmato da entrambi i conducenti | 30 giorni | dalla ricezione della richiesta completa | art. 148, comma 1, D.Lgs. 209/2005 |
+| Danni a cose, CAI firmato da uno solo o assente | 60 giorni | dalla ricezione della richiesta completa | art. 148, comma 1, D.Lgs. 209/2005 |
+| Lesioni personali o decesso | 90 giorni | dalla ricezione della richiesta completa | art. 148, comma 2, D.Lgs. 209/2005 |
+| Richiesta di integrazioni da parte della compagnia | 30 giorni | dalla ricezione della richiesta | art. 148, comma 5, D.Lgs. 209/2005 |
+| Prescrizione del diritto al risarcimento | 2 anni | dal sinistro | art. 2947, comma 2, c.c. |
+
+#### Domande
+
+- Da quale data partono i 30, 60 o 90 giorni? Dal giorno in cui la compagnia riceve la richiesta di risarcimento completa, non dalla data del sinistro.
+- I giorni sono lavorativi? No, sono giorni di calendario.
+- Cosa succede se la compagnia non rispetta il termine? Si sollecita per iscritto. Trascorsi 60 giorni dalla richiesta (90 in caso di danno alla persona) il danneggiato può anche agire in giudizio: lo prevede l'art. 145 del D.Lgs. 209/2005.
+- Il calcolatore salva i miei dati? No. Il calcolo avviene nel tuo browser e nessuna data viene inviata.
+- Posso avere questi avvisi in automatico su tutte le pratiche? Sì, è quello che fa SinistroPro: ogni sinistro ha la data del prossimo avviso e quel giorno arriva un'email.
+
+Parametri dell'indirizzo: data_sinistro (data del sinistro AAAA-MM-GG); data_richiesta (data di ricezione della richiesta completa AAAA-MM-GG); tipo (30, 60 o 90 (giorni)); preavviso (3, 5, 7 o 10 giorni prima).

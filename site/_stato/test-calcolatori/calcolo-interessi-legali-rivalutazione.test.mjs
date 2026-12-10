@@ -1,9 +1,9 @@
-// Test di interessi legali e rivalutazione. Uso: node site/strumenti/calcolo-interessi-legali-rivalutazione/test.mjs
+// Test di interessi legali e rivalutazione. Uso: node site/_stato/test-calcolatori/calcolo-interessi-legali-rivalutazione.test.mjs
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const ctx = { module: { exports: {} } };
-vm.runInNewContext(readFileSync(new URL('./calc.js', import.meta.url), 'utf8'), ctx);
+vm.runInNewContext(readFileSync(new URL('../../strumenti/calcolo-interessi-legali-rivalutazione/calc.js', import.meta.url), 'utf8'), ctx);
 const I = ctx.module.exports;
 let ok = 0;
 const t = (nome, fn) => { fn(); ok++; console.log('ok -', nome); };

@@ -16,29 +16,70 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211">
+<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211"><link rel="stylesheet" href="/assets/calcolatori.css?v=20261212">
 <script src="/assets/pixel.js"></script>
+<!-- gen:jsonld -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebApplication",
+      "@id": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/#app",
       "name": "Calcolatore dei termini del sinistro RC auto",
       "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "inLanguage": "it-IT",
       "isAccessibleForFree": true,
-      "description": "Inserisci la data del sinistro e della richiesta di risarcimento: il calcolatore mostra entro quando la compagnia deve fare l'offerta (30, 60 o 90 giorni), quando conviene sollecitare e quando si prescrive il diritto.",
+      "description": "Calcolatore gratuito: entro quando la compagnia deve fare l'offerta di risarcimento (30, 60 o 90 giorni), quando sollecitare e quando si prescrive il diritto.",
+      "dateModified": "2026-12-10",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "EUR"
       },
       "publisher": {
-        "@type": "Organization", "name": "SinistroPro", "url": "https://sinistropro.it/"
+        "@type": "Organization",
+        "name": "SinistroPro",
+        "url": "https://sinistropro.it/"
       }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Come si calcolano i termini",
+      "inLanguage": "it-IT",
+      "description": "Dalla richiesta di risarcimento completa la compagnia RC auto deve fare l'offerta entro 30 giorni se il modulo CAI è firmato da entrambi i conducenti, 60 giorni per i danni a cose senza CAI congiunto e 90 giorni con lesioni o decesso (art. 148 D.Lgs. 209/2005). Il diritto al risarcimento si prescrive in 2 anni dal sinistro (art. 2947 c.c.).",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Parti dalla richiesta",
+          "text": "Parti dalla richiesta: il giorno in cui la compagnia riceve la richiesta di risarcimento completa, non la data del sinistro.",
+          "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/#come-si-calcola"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Aggiungi i giorni",
+          "text": "Aggiungi i giorni: 30 giorni di calendario con CAI firmato da entrambi, 60 per i danni a cose negli altri casi, 90 con lesioni o decesso.",
+          "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/#come-si-calcola"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Integrazioni",
+          "text": "Integrazioni: se la compagnia chiede integrazioni entro 30 giorni, il termine riparte da quando le riceve.",
+          "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/#come-si-calcola"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Prescrizione",
+          "text": "Prescrizione: 2 anni dal sinistro, salvo interruzioni o reato: per il calcolo completo c'è il calcolo della prescrizione.",
+          "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/#come-si-calcola"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -84,10 +125,69 @@
           }
         }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Termini per l'offerta della compagnia",
+      "description": "Termini dell'art. 148 D.Lgs. 209/2005 (commi 1, 2 e 5) e dell'art. 2947 c.c., giorni di calendario. Aggiornato al 10/12/2026.",
+      "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/#tabelle",
+      "inLanguage": "it-IT",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-10",
+      "spatialCoverage": "Italia",
+      "creator": {
+        "@type": "Organization",
+        "name": "SinistroPro",
+        "url": "https://sinistropro.it/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SinistroPro",
+        "url": "https://sinistropro.it/"
+      },
+      "citation": [
+        "artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209",
+        "codice civile, artt. 2943 e 2947 (Normattiva)"
+      ],
+      "isBasedOn": [
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2947"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SinistroPro",
+          "item": "https://sinistropro.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Strumenti gratuiti",
+          "item": "https://sinistropro.it/strumenti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calcolatore termini sinistro",
+          "item": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/"
+        }
+      ]
     }
   ]
 }
 </script>
+<!-- /gen:jsonld -->
 </head>
 <body>
 <div class="fs-glow">
@@ -103,6 +203,10 @@
       <p class="crumb"><a href="/">SinistroPro</a> › Strumenti › Calcolatore termini sinistro</p>
       <h1 class="fs-title fs-title--l">Calcolatore dei termini <em>del sinistro RC auto</em></h1>
       <p class="fs-lead">Inserisci la data del sinistro e il giorno in cui la compagnia ha ricevuto la richiesta di risarcimento completa. Il calcolatore mostra entro quando deve arrivare l'offerta (30, 60 o 90 giorni), quando conviene sollecitare e quando si prescrive il diritto. È gratuito e i dati restano nel tuo browser.</p>
+      <!-- gen:risposta -->
+      <div class="sp-risposta" id="risposta-rapida"><p><b>Risposta rapida.</b> Dalla richiesta di risarcimento completa la compagnia RC auto deve fare l'offerta entro <b>30 giorni</b> se il modulo CAI è firmato da entrambi i conducenti, <b>60 giorni</b> per i danni a cose senza CAI congiunto e <b>90 giorni</b> con lesioni o decesso (art. 148 D.Lgs. 209/2005). Il diritto al risarcimento si prescrive in 2 anni dal sinistro (art. 2947 c.c.).</p></div>
+      <p class="sp-offerto"><span class="sp-dot" aria-hidden="true"></span><span>Calcolatore offerto da <b>SinistroPro</b>, il software per gestire i sinistri</span><span class="sp-agg"><span>Valori aggiornati al <time datetime="2026-12-10">10/12/2026</time> · D.Lgs. 209/2005 vigente</span></span></p>
+      <!-- /gen:risposta -->
     </section>
     <div class="calc">
       <form class="fs-panel" onsubmit="return false">
@@ -128,21 +232,33 @@
         <div class="fs-result__row"><span>Prescrizione ordinaria (2 anni dal sinistro, salvo interruzioni)</span><b data-out="prescrizione">—</b></div>
         <div class="fs-result__row"><span>Promemoria prescrizione (3 mesi prima)</span><b data-out="pre-prescrizione">—</b></div>
         <p class="fs-result__note">Giorni di calendario. Se la compagnia chiede integrazioni entro 30 giorni, il termine riparte da quando le riceve: in quel caso rifai il calcolo con la nuova data. La prescrizione si interrompe con una richiesta scritta e può essere più lunga se il fatto è reato.</p>
+        <div class="sp-actions"><button type="button" id="link">Copia link al risultato</button></div>
       </div>
     </div>
   </div>
 </div>
 <main>
 <section class="fs-section">
-  <div class="fs-container"><div class="fs-prose" style="max-width:var(--fs-prose);margin-inline:auto"><h2 id="come-si-calcolano-i-termini">Come si calcolano i termini</h2>
-      <div class="fs-table-wrap"><table>
-        <tr><th>Tipo di danno</th><th>Termine per l'offerta</th></tr>
-        <tr><td>Danni a cose, CAI firmato da entrambi i conducenti</td><td>30 giorni dalla ricezione della richiesta completa</td></tr>
-        <tr><td>Danni a cose, CAI firmato da uno solo o assente</td><td>60 giorni</td></tr>
-        <tr><td>Lesioni personali o decesso</td><td>90 giorni</td></tr>
-      </table></div>
+  <div class="fs-container"><div class="fs-prose" style="max-width:var(--fs-prose);margin-inline:auto">
+<!-- gen:corpo -->
+      <p class="sp-aggiornato">Valori aggiornati al <time datetime="2026-12-10">10 dicembre 2026</time> · art. 148 D.Lgs. 209/2005 e art. 2947 c.c., testo vigente su Normattiva · <a href="dati.json">dati in JSON</a></p>
+      <h2 id="come-si-calcola">Come si calcolano i termini</h2>
       <p>I termini dell'offerta sono fissati dall'<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148" rel="noopener">art. 148 del Codice delle assicurazioni private (D.Lgs. 209/2005)</a>, commi 1 e 2; la richiesta di integrazioni entro 30 giorni è al comma 5. Gli stessi termini valgono nel risarcimento diretto (<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art149" rel="noopener">art. 149, comma 6</a>). La prescrizione di 2 anni per i danni da circolazione dei veicoli è nell'<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2947" rel="noopener">art. 2947 del codice civile</a>, che la allunga se il fatto è reato; si interrompe con un atto che costituisce in mora la compagnia, per esempio una richiesta scritta (<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2943" rel="noopener">art. 2943 c.c.</a>).</p>
-
+      <ol class="sp-passi">
+        <li><b>Parti dalla richiesta</b>: il giorno in cui la compagnia riceve la richiesta di risarcimento completa, non la data del sinistro.</li>
+        <li><b>Aggiungi i giorni</b>: 30 giorni di calendario con CAI firmato da entrambi, 60 per i danni a cose negli altri casi, 90 con lesioni o decesso.</li>
+        <li><b>Integrazioni</b>: se la compagnia chiede integrazioni entro 30 giorni, il termine riparte da quando le riceve.</li>
+        <li><b>Prescrizione</b>: 2 anni dal sinistro, salvo interruzioni o reato: per il calcolo completo c'è il <a href="/strumenti/calcolo-prescrizione-sinistro/">calcolo della prescrizione</a>.</li>
+      </ol>
+      <h2 id="esempi">Esempi di calcolo</h2>
+      <div class="sp-esempi">
+        <div class="sp-esempio"><h3>Danni a cose senza CAI firmato da entrambi</h3><p>Richiesta completa ricevuta dalla compagnia il 01/12/2026: 60 giorni di calendario. Le integrazioni vanno chieste entro il 31/12/2026; promemoria per sollecitare il 23/01/2027.</p><p class="sp-esempio__ris">Offerta entro sabato 30 gennaio 2027</p><a href="/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&amp;data_richiesta=2026-12-01&amp;tipo=60&amp;preavviso=7">Apri questo calcolo</a></div>
+        <div class="sp-esempio"><h3>Lesioni personali</h3><p>Richiesta ricevuta il 15/10/2026: con lesioni il termine è di 90 giorni. Prescrizione ordinaria il 01/10/2028, salvo interruzioni o reato.</p><p class="sp-esempio__ris">Offerta entro mercoledì 13 gennaio 2027</p><a href="/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-10-01&amp;data_richiesta=2026-10-15&amp;tipo=90&amp;preavviso=7">Apri questo calcolo</a></div>
+        <div class="sp-esempio"><h3>CAI firmato da entrambi i conducenti</h3><p>Richiesta ricevuta il 03/12/2026: 30 giorni, anche nel risarcimento diretto (art. 149, comma 6).</p><p class="sp-esempio__ris">Offerta entro sabato 2 gennaio 2027</p><a href="/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-12-01&amp;data_richiesta=2026-12-03&amp;tipo=30&amp;preavviso=5">Apri questo calcolo</a></div>
+      </div>
+      <h2 id="tabelle">Tabelle di riferimento</h2>
+      <h3 id="termini">Termini per l'offerta della compagnia</h3>
+      <div class="fs-table-wrap"><table class="sp-num"><caption>Termini dell'art. 148 D.Lgs. 209/2005 (commi 1, 2 e 5) e dell'art. 2947 c.c., giorni di calendario. Aggiornato al 10/12/2026.</caption><thead><tr><th scope="col">Caso</th><th scope="col">Termine</th><th scope="col">Da quando</th><th scope="col">Norma</th></tr></thead><tbody><tr><td>Danni a cose, modulo CAI firmato da entrambi i conducenti</td><td>30 giorni</td><td>dalla ricezione della richiesta completa</td><td>art. 148, comma 1, D.Lgs. 209/2005</td></tr><tr><td>Danni a cose, CAI firmato da uno solo o assente</td><td>60 giorni</td><td>dalla ricezione della richiesta completa</td><td>art. 148, comma 1, D.Lgs. 209/2005</td></tr><tr><td>Lesioni personali o decesso</td><td>90 giorni</td><td>dalla ricezione della richiesta completa</td><td>art. 148, comma 2, D.Lgs. 209/2005</td></tr><tr><td>Richiesta di integrazioni da parte della compagnia</td><td>30 giorni</td><td>dalla ricezione della richiesta</td><td>art. 148, comma 5, D.Lgs. 209/2005</td></tr><tr><td>Prescrizione del diritto al risarcimento</td><td>2 anni</td><td>dal sinistro</td><td>art. 2947, comma 2, c.c.</td></tr></tbody></table></div>
       <h2 id="domande">Domande</h2>
       <div class="fs-faq">
         <details open><summary>Da quale data partono i 30, 60 o 90 giorni?</summary><p>Dal giorno in cui la compagnia riceve la richiesta di risarcimento completa, non dalla data del sinistro.</p></details>
@@ -151,7 +267,11 @@
         <details><summary>Il calcolatore salva i miei dati?</summary><p>No. Il calcolo avviene nel tuo browser e nessuna data viene inviata.</p></details>
         <details><summary>Posso avere questi avvisi in automatico su tutte le pratiche?</summary><p>Sì, è quello che fa SinistroPro: ogni sinistro ha la data del prossimo avviso e quel giorno arriva un'email.</p></details>
       </div>
-
+      <h2 id="dati-e-link">Dati aperti e link al risultato</h2>
+      <p>I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: <a href="dati.json">https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json</a>. Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio <a href="https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&amp;data_richiesta=2026-12-01&amp;tipo=60"><code>/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&amp;data_richiesta=2026-12-01&amp;tipo=60</code></a>.</p>
+      <ul class="sp-parametri"><li><code>data_sinistro</code> data del sinistro AAAA-MM-GG</li><li><code>data_richiesta</code> data di ricezione della richiesta completa AAAA-MM-GG</li><li><code>tipo</code> 30, 60 o 90 (giorni)</li><li><code>preavviso</code> 3, 5, 7 o 10 giorni prima</li></ul>
+      <p class="sp-cita">Come citare: «artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209; codice civile, artt. 2943 e 2947 (Normattiva); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolatore-termini-sinistro/, valori aggiornati al 10/12/2026».</p>
+<!-- /gen:corpo -->
       </div></div>
 </section>
 <section class="fs-section">
@@ -175,14 +295,17 @@
 </footer>
 
 
+<script src="/strumenti/calcolatore-termini-sinistro/calc.js?v=20261212"></script>
+<script src="/assets/calcolatori.js?v=20261212"></script>
 <script>
 (function () {
-  var $ = function (id) { return document.getElementById(id); };
+  var $ = SPC.$;
   var out = function (k) { return document.querySelector('[data-out="' + k + '"]'); };
-  var fmt = function (d) { return d.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }); };
+  var parse = function (v) { var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  var fmt = function (iso) { return parse(iso).toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }); };
   var add = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
   var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-  var parse = function (v) { if (!v) return null; var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  function tipo() { return document.querySelector('input[name="tipo"]:checked').value; }
 
   // Valori di esempio: sinistro 20 giorni fa, richiesta ricevuta 10 giorni fa.
   var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
@@ -190,31 +313,28 @@
   $('d-ric').value = iso(add(oggi, -10));
 
   function calc() {
-    var sin = parse($('d-sin').value), ric = parse($('d-ric').value), gg = +document.querySelector('input[name="tipo"]:checked').value, pre = +$('pre').value;
     var m = out('mancano');
-    if (!sin || !ric) return;
-    if (ric < sin) { m.className = 'left late'; m.textContent = 'La richiesta non può essere precedente al sinistro: controlla le date.'; return; }
-    var off = add(ric, gg), avv = add(off, -pre), integ = add(ric, 30);
-    var presc = new Date(sin); presc.setFullYear(presc.getFullYear() + 2);
-    var prePresc = new Date(presc); prePresc.setMonth(prePresc.getMonth() - 3);
-    out('offerta').textContent = fmt(off);
-    out('avviso').textContent = fmt(avv);
-    out('integrazioni').textContent = fmt(integ);
-    out('prescrizione').textContent = fmt(presc);
-    out('pre-prescrizione').textContent = fmt(prePresc);
-    var left = Math.round((off - oggi) / 864e5);
+    if (!$('d-sin').value || !$('d-ric').value) return;
+    var r = SPTermini.calcola({ dataSinistro: $('d-sin').value, dataRichiesta: $('d-ric').value, tipo: +tipo(), preavviso: +$('pre').value });
+    if (r.errore) { m.className = 'left late'; m.textContent = r.errore; return; }
+    out('offerta').textContent = fmt(r.offerta);
+    out('avviso').textContent = fmt(r.avviso);
+    out('integrazioni').textContent = fmt(r.integrazioni);
+    out('prescrizione').textContent = fmt(r.prescrizione);
+    out('pre-prescrizione').textContent = fmt(r.prePrescrizione);
+    var left = Math.round((parse(r.offerta) - oggi) / 864e5);
     m.className = 'left' + (left < 0 ? ' late' : '');
     m.textContent = left > 1 ? 'Mancano ' + left + ' giorni al termine dell\'offerta.'
       : left === 1 ? 'Manca 1 giorno al termine dell\'offerta.'
       : left === 0 ? 'Il termine dell\'offerta scade oggi.'
       : 'Termine dell\'offerta superato da ' + (-left) + ' giorni: è il momento di sollecitare per iscritto.';
   }
-  var segnato = false;
   ['d-sin', 'd-ric', 'tipo', 'pre'].forEach(function (id) { $(id).addEventListener(id === 'tipo' || id === 'pre' ? 'change' : 'input', function () {
     calc();
-    // Evento di tracciamento: una volta sola, quando l'utente cambia davvero un dato.
-    if (!segnato && window.spEvent) { segnato = true; window.spEvent('tool_used', { tool: 'calcolatore-termini', esito: document.querySelector('input[name="tipo"]:checked').value + ' giorni' }); }
+    SPC.track('calcolatore-termini', tipo() + ' giorni');
   }); });
+  SPC.bottoneLink('link', 'calcolatore-termini', function () { return { data_sinistro: $('d-sin').value, data_richiesta: $('d-ric').value, tipo: tipo(), preavviso: $('pre').value === '7' ? '' : $('pre').value }; });
+  SPC.daUrl({ data_sinistro: 'd-sin', data_richiesta: 'd-ric', tipo: 'tipo', preavviso: 'pre' });
   calc();
 })();
 </script>

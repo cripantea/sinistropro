@@ -1,0 +1,54 @@
+{
+  "strumento": "Calcolatore dei termini del sinistro RC auto",
+  "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/",
+  "descrizione": "Calcolatore gratuito: entro quando la compagnia deve fare l'offerta di risarcimento (30, 60 o 90 giorni), quando sollecitare e quando si prescrive il diritto.",
+  "aggiornato_al": "2026-12-10",
+  "fonti": [
+    {
+      "titolo": "artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148"
+    },
+    {
+      "titolo": "codice civile, artt. 2943 e 2947 (Normattiva)",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2947"
+    }
+  ],
+  "come_citare": "artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209; codice civile, artt. 2943 e 2947 (Normattiva); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolatore-termini-sinistro/, valori aggiornati al 10/12/2026",
+  "link_con_parametri": {
+    "esempio": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60",
+    "parametri": {
+      "data_sinistro": "data del sinistro AAAA-MM-GG",
+      "data_richiesta": "data di ricezione della richiesta completa AAAA-MM-GG",
+      "tipo": "30, 60 o 90 (giorni)",
+      "preavviso": "3, 5, 7 o 10 giorni prima"
+    }
+  },
+  "nota": "Stima indicativa: non sostituisce la valutazione di un professionista. Dati ricavati da norme e decreti ufficiali citati in «fonti».",
+  "termini_offerta": [
+    {
+      "giorni": 30,
+      "caso": "Danni a cose, modulo CAI firmato da entrambi i conducenti",
+      "norma": "art. 148, comma 1, D.Lgs. 209/2005",
+      "da": "ricezione della richiesta completa"
+    },
+    {
+      "giorni": 60,
+      "caso": "Danni a cose, CAI firmato da uno solo o assente",
+      "norma": "art. 148, comma 1, D.Lgs. 209/2005",
+      "da": "ricezione della richiesta completa"
+    },
+    {
+      "giorni": 90,
+      "caso": "Lesioni personali o decesso",
+      "norma": "art. 148, comma 2, D.Lgs. 209/2005",
+      "da": "ricezione della richiesta completa"
+    }
+  ],
+  "integrazioni_giorni": 30,
+  "prescrizione_anni": 2,
+  "regole": {
+    "giorni": "di calendario",
+    "integrazioni": "Se la compagnia chiede integrazioni entro 30 giorni, il termine dell'offerta riparte dalla loro ricezione (art. 148 c. 5)",
+    "azione_in_giudizio": "Dopo 60 giorni dalla richiesta (90 con danno alla persona), art. 145 D.Lgs. 209/2005"
+  }
+}

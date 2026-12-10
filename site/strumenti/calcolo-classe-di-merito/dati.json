@@ -1,0 +1,180 @@
+{
+  "strumento": "Simulatore della classe di merito CU (bonus-malus)",
+  "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/",
+  "descrizione": "Simulatore gratuito della classe di merito CU dopo un sinistro, con la Tabella 1 del Regolamento IVASS n. 58/2026: classe dell'anno prossimo, andamento a 5 anni e anni per tornare alla classe di oggi.",
+  "aggiornato_al": "2026-12-10",
+  "fonti": [
+    {
+      "titolo": "Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026)",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2026/03/02/50/sg/pdf"
+    },
+    {
+      "titolo": "art. 133 D.Lgs. 7 settembre 2005, n. 209",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art133"
+    }
+  ],
+  "come_citare": "Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026); art. 133 D.Lgs. 7 settembre 2005, n. 209; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-classe-di-merito/, valori aggiornati al 10/12/2026",
+  "link_con_parametri": {
+    "esempio": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1",
+    "parametri": {
+      "classe": "classe CU attuale, da 1 a 18",
+      "sinistri": "sinistri con responsabilità principale: 0, 1, 2 o 3 (3 o più)",
+      "paritaria": "quote paritarie nei 5 anni: 0, 50 (sotto il 51%) o 51 (dal 51%)"
+    }
+  },
+  "nota": "Stima indicativa: non sostituisce la valutazione di un professionista. Dati ricavati da norme e decreti ufficiali citati in «fonti».",
+  "fonte_tabella": "Regolamento IVASS n. 58 del 10 febbraio 2026, Tabella 1 (uguale al Provvedimento IVASS n. 72/2018)",
+  "tabella_1": {
+    "1": {
+      "0_sinistri": 1,
+      "1_sinistro": 3,
+      "2_sinistri": 6,
+      "3_sinistri": 9,
+      "4_o_piu_sinistri": 12
+    },
+    "2": {
+      "0_sinistri": 1,
+      "1_sinistro": 4,
+      "2_sinistri": 7,
+      "3_sinistri": 10,
+      "4_o_piu_sinistri": 13
+    },
+    "3": {
+      "0_sinistri": 2,
+      "1_sinistro": 5,
+      "2_sinistri": 8,
+      "3_sinistri": 11,
+      "4_o_piu_sinistri": 14
+    },
+    "4": {
+      "0_sinistri": 3,
+      "1_sinistro": 6,
+      "2_sinistri": 9,
+      "3_sinistri": 12,
+      "4_o_piu_sinistri": 15
+    },
+    "5": {
+      "0_sinistri": 4,
+      "1_sinistro": 7,
+      "2_sinistri": 10,
+      "3_sinistri": 13,
+      "4_o_piu_sinistri": 16
+    },
+    "6": {
+      "0_sinistri": 5,
+      "1_sinistro": 8,
+      "2_sinistri": 11,
+      "3_sinistri": 14,
+      "4_o_piu_sinistri": 17
+    },
+    "7": {
+      "0_sinistri": 6,
+      "1_sinistro": 9,
+      "2_sinistri": 12,
+      "3_sinistri": 15,
+      "4_o_piu_sinistri": 18
+    },
+    "8": {
+      "0_sinistri": 7,
+      "1_sinistro": 10,
+      "2_sinistri": 13,
+      "3_sinistri": 16,
+      "4_o_piu_sinistri": 18
+    },
+    "9": {
+      "0_sinistri": 8,
+      "1_sinistro": 11,
+      "2_sinistri": 14,
+      "3_sinistri": 17,
+      "4_o_piu_sinistri": 18
+    },
+    "10": {
+      "0_sinistri": 9,
+      "1_sinistro": 12,
+      "2_sinistri": 15,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "11": {
+      "0_sinistri": 10,
+      "1_sinistro": 13,
+      "2_sinistri": 16,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "12": {
+      "0_sinistri": 11,
+      "1_sinistro": 14,
+      "2_sinistri": 17,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "13": {
+      "0_sinistri": 12,
+      "1_sinistro": 15,
+      "2_sinistri": 18,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "14": {
+      "0_sinistri": 13,
+      "1_sinistro": 16,
+      "2_sinistri": 18,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "15": {
+      "0_sinistri": 14,
+      "1_sinistro": 17,
+      "2_sinistri": 18,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "16": {
+      "0_sinistri": 15,
+      "1_sinistro": 18,
+      "2_sinistri": 18,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "17": {
+      "0_sinistri": 16,
+      "1_sinistro": 18,
+      "2_sinistri": 18,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    },
+    "18": {
+      "0_sinistri": 17,
+      "1_sinistro": 18,
+      "2_sinistri": 18,
+      "3_sinistri": 18,
+      "4_o_piu_sinistri": 18
+    }
+  },
+  "anni_per_tornare_dopo_1_sinistro": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2,
+    "10": 2,
+    "11": 2,
+    "12": 2,
+    "13": 2,
+    "14": 2,
+    "15": 2,
+    "16": 2,
+    "17": 1,
+    "18": 0
+  },
+  "regole": {
+    "classe_veicolo_nuovo": 14,
+    "paritaria": "Nessun malus immediato; con quote cumulate nei 5 anni ≥ 51% si applica il malus come per un sinistro con responsabilità principale (art. 5 c. 4)",
+    "periodo_osservazione": "Da 60 giorni prima della decorrenza a 60 giorni prima della scadenza (art. 6)"
+  }
+}

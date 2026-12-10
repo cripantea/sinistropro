@@ -34,6 +34,39 @@
     else vecchio();
     function vecchio() { var ta = document.createElement('textarea'); ta.value = testo; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); fatto(); } catch (e) {} ta.remove(); }
   };
+  // Link al risultato: i calcolatori leggono i dati dall'indirizzo (?punti=2&eta=40…) e sanno ricomporlo.
+  SPC.parametri = function () { try { return new URLSearchParams(location.search); } catch (e) { return { has: function () { return false; }, get: function () { return null; } }; } };
+  // mappa: { parametro: id del campo | nome dei radio | function (valore) }. Ignora i valori che il campo non accetta.
+  // azzera: id dei campi da mettere a 0 quando l'indirizzo porta dei dati, così il risultato dipende solo dal link.
+  SPC.daUrl = function (mappa, azzera) {
+    var p = SPC.parametri(), usati = 0;
+    if (azzera && Object.keys(mappa).some(function (k) { return p.has(k); })) azzera.forEach(function (id) { var el = document.getElementById(id); if (el) el.value = '0'; });
+    Object.keys(mappa).forEach(function (k) {
+      if (!p.has(k)) return;
+      var v = String(p.get(k)).trim(), dest = mappa[k];
+      if (typeof dest === 'function') { if (dest(v) !== false) usati++; return; }
+      var el = document.getElementById(dest);
+      if (el) {
+        if (el.tagName === 'SELECT' && !Array.prototype.some.call(el.options, function (o) { return o.value === v; })) return;
+        if (el.type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+        if (el.type === 'number' && !isFinite(Number(v))) return;
+        el.value = v; usati++; return;
+      }
+      var radio = Array.prototype.filter.call(document.querySelectorAll('input[type="radio"][name="' + dest + '"]'), function (r) { return r.value === v; })[0];
+      if (radio) { radio.checked = true; usati++; }
+    });
+    return usati;
+  };
+  SPC.link = function (valori) {
+    var q = Object.keys(valori).filter(function (k) { var v = valori[k]; return v !== '' && v !== null && v !== undefined; })
+      .map(function (k) { return k + '=' + encodeURIComponent(valori[k]).replace(/%2C/g, ','); }).join('&');
+    return 'https://sinistropro.it' + location.pathname + (q ? '?' + q : '');
+  };
+  // Pulsante «Copia link al risultato»: valori() restituisce i parametri del calcolo in corso.
+  SPC.bottoneLink = function (id, tool, valori) {
+    var b = document.getElementById(id); if (!b) return;
+    b.addEventListener('click', function () { SPC.copia(SPC.link(valori()), b); SPC.evento(tool, 'link-copiato'); });
+  };
   // Versione incorporata: i link si aprono in una nuova scheda e la pagina comunica la sua altezza al sito che la ospita.
   if (embed) document.addEventListener('DOMContentLoaded', function () {
     Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) { a.target = '_blank'; a.rel = 'noopener'; });

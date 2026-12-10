@@ -1,4 +1,4 @@
-// Test del calcolo TUN. Uso: node site/strumenti/calcolo-danno-biologico-tun/test.mjs
+// Test del calcolo TUN. Uso: node site/_stato/test-calcolatori/calcolo-danno-biologico-tun.test.mjs
 // Le celle qui sotto sono copiate dall'Allegato II del DM MIMIT 28/09/2026 (PDF su mimit.gov.it):
 // [tabella, punti, età, importo in euro]; tabella: bio = solo danno biologico, min/med/max = con danno morale.
 // (Al momento della pubblicazione il calcolo è stato confrontato con tutte le 36.400 celle del PDF: 0 differenze.)
@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const ctx = { module: { exports: {} } };
-vm.runInNewContext(readFileSync(new URL('./calc.js', import.meta.url), 'utf8'), ctx);
+vm.runInNewContext(readFileSync(new URL('../../strumenti/calcolo-danno-biologico-tun/calc.js', import.meta.url), 'utf8'), ctx);
 const T = ctx.module.exports;
 let ok = 0;
 const t = (nome, fn) => { fn(); ok++; console.log('ok -', nome); };

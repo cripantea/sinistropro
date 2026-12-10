@@ -1,0 +1,151 @@
+{
+  "strumento": "Calcolo della prescrizione del sinistro",
+  "url": "https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/",
+  "descrizione": "Calcolo gratuito della prescrizione del diritto al risarcimento: 2 anni per l'incidente stradale, 5 per gli altri illeciti, termine del reato se più lungo, interruzioni e proroghe per i giorni festivi.",
+  "aggiornato_al": "2026-12-10",
+  "fonti": [
+    {
+      "titolo": "codice civile, artt. 2943, 2944, 2945, 2947, 2952 e 2963 (Normattiva)",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2947"
+    },
+    {
+      "titolo": "codice penale, art. 157 (Normattiva)",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art157"
+    }
+  ],
+  "come_citare": "codice civile, artt. 2943, 2944, 2945, 2947, 2952 e 2963 (Normattiva); codice penale, art. 157 (Normattiva); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/, valori aggiornati al 10/12/2026",
+  "link_con_parametri": {
+    "esempio": "https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&interruzioni=2027-02-01",
+    "parametri": {
+      "tipo": "rc-auto, illecito, polizza o vita",
+      "data": "data del fatto AAAA-MM-GG",
+      "reato": "nessuno, lesioni, lesioni-stradali, omicidio-stradale o altro",
+      "anni_reato": "anni di prescrizione del reato, con reato=altro",
+      "interruzioni": "date degli atti interruttivi AAAA-MM-GG separate da virgola"
+    }
+  },
+  "nota": "Stima indicativa: non sostituisce la valutazione di un professionista. Dati ricavati da norme e decreti ufficiali citati in «fonti».",
+  "termini_civili": {
+    "rc-auto": {
+      "anni": 2,
+      "caso": "Danni da circolazione di veicoli (RC auto)",
+      "norma": "art. 2947, comma 2, c.c."
+    },
+    "illecito": {
+      "anni": 5,
+      "caso": "Altro fatto illecito (RC generale, buca stradale, danni da terzi)",
+      "norma": "art. 2947, comma 1, c.c."
+    },
+    "polizza": {
+      "anni": 2,
+      "caso": "Indennizzo dalla propria polizza (furto, incendio, casa, infortuni, kasko)",
+      "norma": "art. 2952, comma 2, c.c."
+    },
+    "vita": {
+      "anni": 10,
+      "caso": "Polizza vita",
+      "norma": "art. 2952, comma 2, c.c."
+    }
+  },
+  "termini_reato_forma_base": {
+    "lesioni": {
+      "anni": 6,
+      "reato": "Lesioni personali colpose (art. 590 c.p.)",
+      "norma": "art. 157 c.p.: almeno 6 anni per i delitti"
+    },
+    "lesioni-stradali": {
+      "anni": 6,
+      "reato": "Lesioni stradali gravi o gravissime (art. 590-bis c.p., comma 1)",
+      "norma": "art. 157 c.p.: pena massima 3 anni, quindi 6 anni"
+    },
+    "omicidio-stradale": {
+      "anni": 14,
+      "reato": "Omicidio stradale (art. 589-bis c.p., comma 1)",
+      "norma": "art. 157 c.p.: pena massima 7 anni, raddoppiata dal comma 6 = 14 anni"
+    }
+  },
+  "altri_termini": [
+    {
+      "caso": "Assicurato verso la propria compagnia RC",
+      "anni": 2,
+      "da": "dalla richiesta del terzo",
+      "norma": "art. 2952, comma 3, c.c."
+    }
+  ],
+  "regole": {
+    "computo": "Calendario comune, giorno iniziale escluso; scadenza lo stesso giorno e mese dell'anno finale, ultimo giorno del mese se quel giorno manca (art. 2963 c.c.)",
+    "proroga": "Se l'ultimo giorno è domenica o festività nazionale, il termine slitta al primo giorno seguente non festivo (art. 2963 c.c.)",
+    "festivita_nazionali": [
+      "01-01 Capodanno",
+      "01-06 Epifania",
+      "Lunedì dell'Angelo",
+      "04-25 Festa della Liberazione",
+      "05-01 Festa del lavoro",
+      "06-02 Festa della Repubblica",
+      "08-15 Ferragosto",
+      "10-04 San Francesco d'Assisi (dal 2026, L. 151/2025)",
+      "11-01 Ognissanti",
+      "12-08 Immacolata",
+      "12-25 Natale",
+      "12-26 Santo Stefano",
+      "tutte le domeniche"
+    ],
+    "interruzione": "Ogni atto che costituisce in mora il debitore o riconoscimento del diritto fa iniziare un nuovo periodo intero dalla data dell'atto (artt. 2943-2945 c.c.)",
+    "reato": "Per RC auto e altri illeciti, se il fatto è reato vale il termine del reato se più lungo (art. 2947 c. 3 c.c.; art. 157 c.p.)"
+  },
+  "esempi": [
+    {
+      "caso": "Risarcimento per un incidente stradale (RC auto)",
+      "data_fatto": "2026-06-15",
+      "anni": 2,
+      "scadenza": "2028-06-15",
+      "proroghe": []
+    },
+    {
+      "caso": "Incidente stradale con lesioni personali colpose (art. 590 c.p.)",
+      "data_fatto": "2026-06-15",
+      "anni": 6,
+      "scadenza": "2032-06-15",
+      "proroghe": []
+    },
+    {
+      "caso": "Incidente con lesioni stradali gravi o gravissime (art. 590-bis c.p.)",
+      "data_fatto": "2026-06-15",
+      "anni": 6,
+      "scadenza": "2032-06-15",
+      "proroghe": []
+    },
+    {
+      "caso": "Omicidio stradale (art. 589-bis c.p.)",
+      "data_fatto": "2026-06-15",
+      "anni": 14,
+      "scadenza": "2040-06-15",
+      "proroghe": []
+    },
+    {
+      "caso": "Risarcimento per altri fatti illeciti (RC generale, buca stradale, danni da terzi)",
+      "data_fatto": "2026-06-15",
+      "anni": 5,
+      "scadenza": "2031-06-16",
+      "proroghe": [
+        "2031-06-15 domenica"
+      ]
+    },
+    {
+      "caso": "Indennizzo dalla propria polizza danni (furto, incendio, casa, infortuni, kasko)",
+      "data_fatto": "2026-06-15",
+      "anni": 2,
+      "scadenza": "2028-06-15",
+      "proroghe": []
+    },
+    {
+      "caso": "Polizza vita",
+      "data_fatto": "2026-06-15",
+      "anni": 10,
+      "scadenza": "2036-06-16",
+      "proroghe": [
+        "2036-06-15 domenica"
+      ]
+    }
+  ]
+}

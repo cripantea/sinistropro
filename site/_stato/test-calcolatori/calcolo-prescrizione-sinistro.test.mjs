@@ -1,10 +1,10 @@
-// Test della prescrizione. Uso: node site/strumenti/calcolo-prescrizione-sinistro/test.mjs
+// Test della prescrizione. Uso: node site/_stato/test-calcolatori/calcolo-prescrizione-sinistro.test.mjs
 // Gli esempi applicano il testo degli artt. 2943, 2945, 2947, 2952 e 2963 c.c. e 157 c.p. (Normattiva).
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const ctx = { module: { exports: {} } };
-vm.runInNewContext(readFileSync(new URL('./calc.js', import.meta.url), 'utf8'), ctx);
+vm.runInNewContext(readFileSync(new URL('../../strumenti/calcolo-prescrizione-sinistro/calc.js', import.meta.url), 'utf8'), ctx);
 const P = ctx.module.exports;
 let ok = 0;
 const t = (nome, fn) => { fn(); ok++; console.log('ok -', nome); };

@@ -1,0 +1,203 @@
+{
+  "strumento": "Calcolo del danno biologico per micropermanenti e colpo di frusta",
+  "url": "https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/",
+  "descrizione": "Calcolo gratuito del danno biologico per micropermanenti (1-9 punti) e colpo di frusta con i valori del DM MIMIT 20 luglio 2026: 988,45 € il primo punto, 57,64 € al giorno. Permanente, temporanea e totale.",
+  "aggiornato_al": "2026-12-10",
+  "fonti": [
+    {
+      "titolo": "art. 139 D.Lgs. 7 settembre 2005, n. 209 (Codice delle assicurazioni private)",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art139"
+    },
+    {
+      "titolo": "DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026",
+      "url": "https://www.mimit.gov.it/images/stories/normativa/DM_microlesioni_2026_def_signed-nf.pdf"
+    }
+  ],
+  "come_citare": "art. 139 D.Lgs. 7 settembre 2005, n. 209 (Codice delle assicurazioni private); DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/, valori aggiornati al 10/12/2026",
+  "link_con_parametri": {
+    "esempio": "https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_50=20",
+    "parametri": {
+      "punti": "punti di invalidità permanente, da 0 a 9",
+      "eta": "età alla data del sinistro",
+      "giorni_100": "giorni di inabilità totale",
+      "giorni_75": "giorni al 75%",
+      "giorni_50": "giorni al 50%",
+      "giorni_25": "giorni al 25%",
+      "personalizzazione": "0, 5, 10, 15 o 20 (%)",
+      "spese": "spese mediche in euro"
+    }
+  },
+  "nota": "Stima indicativa: non sostituisce la valutazione di un professionista. Dati ricavati da norme e decreti ufficiali citati in «fonti».",
+  "valori": {
+    "primo_punto_eur": 988.45,
+    "giorno_inabilita_totale_eur": 57.64,
+    "decreto": "DM MIMIT 20 luglio 2026",
+    "gazzetta_ufficiale": "GU Serie Generale n. 173 del 28/07/2026",
+    "in_vigore_da": "aprile 2026"
+  },
+  "coefficienti_per_punti": {
+    "1": 1,
+    "2": 1.1,
+    "3": 1.2,
+    "4": 1.3,
+    "5": 1.5,
+    "6": 1.7,
+    "7": 1.9,
+    "8": 2.1,
+    "9": 2.3
+  },
+  "riduzione_per_eta": "0,5% per ogni anno di età oltre i 10 (art. 139 c. 1 lett. a)",
+  "formula": "permanente = primo_punto × coefficiente(punti) × (1 − 0,005 × max(0, età − 10)) × punti, arrotondato al centesimo; temporanea = giorno × (giorni_100 + 0,75 × giorni_75 + 0,5 × giorni_50 + 0,25 × giorni_25); personalizzazione fino al 20% (art. 139 c. 3)",
+  "temporanea_al_giorno_eur": {
+    "25": 14.41,
+    "50": 28.82,
+    "75": 43.23,
+    "100": 57.64
+  },
+  "danno_permanente_eur": {
+    "1": {
+      "18": 948.91,
+      "20": 939.03,
+      "25": 914.32,
+      "30": 889.61,
+      "35": 864.89,
+      "40": 840.18,
+      "45": 815.47,
+      "50": 790.76,
+      "55": 766.05,
+      "60": 741.34,
+      "65": 716.63,
+      "70": 691.92,
+      "75": 667.2,
+      "80": 642.49
+    },
+    "2": {
+      "18": 2087.61,
+      "20": 2065.86,
+      "25": 2011.5,
+      "30": 1957.13,
+      "35": 1902.77,
+      "40": 1848.4,
+      "45": 1794.04,
+      "50": 1739.67,
+      "55": 1685.31,
+      "60": 1630.94,
+      "65": 1576.58,
+      "70": 1522.21,
+      "75": 1467.85,
+      "80": 1413.48
+    },
+    "3": {
+      "18": 3416.08,
+      "20": 3380.5,
+      "25": 3291.54,
+      "30": 3202.58,
+      "35": 3113.62,
+      "40": 3024.66,
+      "45": 2935.7,
+      "50": 2846.74,
+      "55": 2757.78,
+      "60": 2668.82,
+      "65": 2579.85,
+      "70": 2490.89,
+      "75": 2401.93,
+      "80": 2312.97
+    },
+    "4": {
+      "18": 4934.34,
+      "20": 4882.94,
+      "25": 4754.44,
+      "30": 4625.95,
+      "35": 4497.45,
+      "40": 4368.95,
+      "45": 4240.45,
+      "50": 4111.95,
+      "55": 3983.45,
+      "60": 3854.96,
+      "65": 3726.46,
+      "70": 3597.96,
+      "75": 3469.46,
+      "80": 3340.96
+    },
+    "5": {
+      "18": 7116.84,
+      "20": 7042.71,
+      "25": 6857.37,
+      "30": 6672.04,
+      "35": 6486.7,
+      "40": 6301.37,
+      "45": 6116.03,
+      "50": 5930.7,
+      "55": 5745.37,
+      "60": 5560.03,
+      "65": 5374.7,
+      "70": 5189.36,
+      "75": 5004.03,
+      "80": 4818.69
+    },
+    "6": {
+      "18": 9678.9,
+      "20": 9578.08,
+      "25": 9326.03,
+      "30": 9073.97,
+      "35": 8821.92,
+      "40": 8569.86,
+      "45": 8317.81,
+      "50": 8065.75,
+      "55": 7813.7,
+      "60": 7561.64,
+      "65": 7309.59,
+      "70": 7057.53,
+      "75": 6805.48,
+      "80": 6553.42
+    },
+    "7": {
+      "18": 12620.53,
+      "20": 12489.07,
+      "25": 12160.41,
+      "30": 11831.75,
+      "35": 11503.09,
+      "40": 11174.43,
+      "45": 10845.77,
+      "50": 10517.11,
+      "55": 10188.45,
+      "60": 9859.79,
+      "65": 9531.13,
+      "70": 9202.47,
+      "75": 8873.81,
+      "80": 8545.15
+    },
+    "8": {
+      "18": 15941.72,
+      "20": 15775.66,
+      "25": 15360.51,
+      "30": 14945.36,
+      "35": 14530.22,
+      "40": 14115.07,
+      "45": 13699.92,
+      "50": 13284.77,
+      "55": 12869.62,
+      "60": 12454.47,
+      "65": 12039.32,
+      "70": 11624.17,
+      "75": 11209.02,
+      "80": 10793.87
+    },
+    "9": {
+      "18": 19642.48,
+      "20": 19437.87,
+      "25": 18926.35,
+      "30": 18414.82,
+      "35": 17903.3,
+      "40": 17391.78,
+      "45": 16880.25,
+      "50": 16368.73,
+      "55": 15857.21,
+      "60": 15345.69,
+      "65": 14834.16,
+      "70": 14322.64,
+      "75": 13811.12,
+      "80": 13299.59
+    }
+  }
+}

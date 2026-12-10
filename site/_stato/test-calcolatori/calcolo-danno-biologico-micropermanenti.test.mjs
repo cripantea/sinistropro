@@ -1,9 +1,9 @@
-// Test del calcolo micropermanenti. Uso: node site/strumenti/calcolo-danno-biologico-micropermanenti/test.mjs
+// Test del calcolo micropermanenti. Uso: node site/_stato/test-calcolatori/calcolo-danno-biologico-micropermanenti.test.mjs
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const ctx = { module: { exports: {} } };
-vm.runInNewContext(readFileSync(new URL('./calc.js', import.meta.url), 'utf8'), ctx);
+vm.runInNewContext(readFileSync(new URL('../../strumenti/calcolo-danno-biologico-micropermanenti/calc.js', import.meta.url), 'utf8'), ctx);
 const M = ctx.module.exports;
 let ok = 0;
 const t = (nome, fn) => { fn(); ok++; console.log('ok -', nome); };

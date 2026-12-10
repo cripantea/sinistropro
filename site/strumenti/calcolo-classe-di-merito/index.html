@@ -17,21 +17,24 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211"><link rel="stylesheet" href="/assets/calcolatori.css?v=20261210">
+<link rel="stylesheet" href="/assets/brand/tokens.css?v=20261211"><link rel="stylesheet" href="/assets/brand/components.css?v=20261211"><link rel="stylesheet" href="/assets/style.css?v=20261211"><link rel="stylesheet" href="/assets/calcolatori.css?v=20261212">
 <script src="/assets/pixel.js"></script>
+<!-- gen:jsonld -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebApplication",
+      "@id": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/#app",
       "name": "Simulatore della classe di merito CU (bonus-malus)",
       "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "inLanguage": "it-IT",
       "isAccessibleForFree": true,
-      "description": "Simulatore gratuito della classe di merito CU: come cambia dopo un incidente con colpa o con colpa al 50%, andamento nei 5 anni e quanti anni servono per tornare indietro. Regole IVASS 2026.",
+      "description": "Simulatore gratuito della classe di merito CU dopo un sinistro, con la Tabella 1 del Regolamento IVASS n. 58/2026: classe dell'anno prossimo, andamento a 5 anni e anni per tornare alla classe di oggi.",
+      "dateModified": "2026-12-10",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -44,25 +47,45 @@
       }
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
+      "@type": "HowTo",
+      "name": "Come cambia la classe di merito",
+      "inLanguage": "it-IT",
+      "description": "Con un sinistro pagato con responsabilità principale la classe di merito CU sale di 2 l'anno dopo (per esempio da 14 a 16) invece di scendere di 1: in tutto 3 classi di differenza. Con 2 sinistri sale di 5 (da 10 a 15), fino al massimo di 18. Per tornare da 16 a 14 servono 2 anni senza sinistri. Fonte: Tabella 1 del Regolamento IVASS n. 58 del 10 febbraio 2026.",
+      "step": [
         {
-          "@type": "ListItem",
+          "@type": "HowToStep",
           "position": 1,
-          "name": "SinistroPro",
-          "item": "https://sinistropro.it/"
+          "name": "Trova la classe CU",
+          "text": "Trova la classe CU: è scritta nell'attestato di rischio. Un veicolo nuovo parte dalla classe 14, salvo i casi in cui si eredita una classe migliore.",
+          "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/#come-si-calcola"
         },
         {
-          "@type": "ListItem",
+          "@type": "HowToStep",
           "position": 2,
-          "name": "Strumenti gratuiti",
-          "item": "https://sinistropro.it/strumenti/"
+          "name": "Conta i sinistri",
+          "text": "Conta i sinistri: solo quelli pagati, anche in parte, con responsabilità principale nel periodo di osservazione (art. 6 del Reg. IVASS 58/2026).",
+          "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/#come-si-calcola"
         },
         {
-          "@type": "ListItem",
+          "@type": "HowToStep",
           "position": 3,
-          "name": "Classe di merito",
-          "item": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/"
+          "name": "Leggi la Tabella 1",
+          "text": "Leggi la Tabella 1: riga della classe di provenienza, colonna del numero di sinistri. Senza sinistri si scende di 1 classe; con un sinistro si sale di 2 rispetto a oggi, con due di 5, fino al massimo di 18.",
+          "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/#come-si-calcola"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Responsabilità paritaria",
+          "text": "Responsabilità paritaria: non fa scattare subito il malus, ma la quota si annota: quando la somma delle quote negli ultimi 5 anni arriva almeno al 51% si applica il malus come per un sinistro con responsabilità principale (art. 5, comma 4).",
+          "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/#come-si-calcola"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Anni successivi",
+          "text": "Anni successivi: ogni anno senza sinistri si scende di una classe, finché si torna alla classe di partenza.",
+          "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/#come-si-calcola"
         }
       ]
     },
@@ -118,10 +141,69 @@
           }
         }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Tabella 1: criteri di attribuzione della classe CU · Dopo un sinistro: classe dell'anno prossimo e anni per tornare",
+      "description": "Regolamento IVASS n. 58 del 10 febbraio 2026, Tabella 1 «Criteri di attribuzione della classe di CU» (GU n. 50 del 02/03/2026), uguale alla Tabella 1 del Provvedimento IVASS n. 72/2018. Aggiornato al 10/12/2026. Calcolato dalla Tabella 1 del Regolamento IVASS n. 58/2026, ipotizzando nessun altro sinistro dopo il primo. Aggiornato al 10/12/2026.",
+      "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/#tabelle",
+      "inLanguage": "it-IT",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-10",
+      "spatialCoverage": "Italia",
+      "creator": {
+        "@type": "Organization",
+        "name": "SinistroPro",
+        "url": "https://sinistropro.it/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SinistroPro",
+        "url": "https://sinistropro.it/"
+      },
+      "citation": [
+        "Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026)",
+        "art. 133 D.Lgs. 7 settembre 2005, n. 209"
+      ],
+      "isBasedOn": [
+        "https://www.gazzettaufficiale.it/eli/gu/2026/03/02/50/sg/pdf",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art133"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SinistroPro",
+          "item": "https://sinistropro.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Strumenti gratuiti",
+          "item": "https://sinistropro.it/strumenti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Classe di merito",
+          "item": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/"
+        }
+      ]
     }
   ]
 }
 </script>
+<!-- /gen:jsonld -->
 </head>
 <body>
 <div class="fs-glow">
@@ -137,7 +219,10 @@
       <p class="crumb"><a href="/">SinistroPro</a> › <a href="/strumenti/">Strumenti</a> › Classe di merito</p>
       <h1 class="fs-title fs-title--l">Classe di merito dopo un sinistro: <em>simulatore bonus-malus</em></h1>
       <p class="fs-lead">Inserisci la tua classe CU e i sinistri dell'anno: vedi in che classe vai l'anno prossimo, come scende nei 5 anni dopo e quanti anni servono per tornare dove eri. Con le regole IVASS in vigore. Gratuito, i dati restano nel tuo browser.</p>
-      <p class="sp-offerto"><span class="sp-dot" aria-hidden="true"></span><span>Calcolatore offerto da <b>SinistroPro</b>, il software per gestire i sinistri</span><span class="sp-agg">Regole del Reg. IVASS 58/2026</span></p>
+      <!-- gen:risposta -->
+      <div class="sp-risposta" id="risposta-rapida"><p><b>Risposta rapida.</b> Con un sinistro pagato con responsabilità principale la classe di merito CU sale di 2 l'anno dopo (per esempio da 14 a 16) invece di scendere di 1: in tutto 3 classi di differenza. Con 2 sinistri sale di 5 (da 10 a 15), fino al massimo di 18. Per tornare da 16 a 14 servono 2 anni senza sinistri. Fonte: Tabella 1 del Regolamento IVASS n. 58 del 10 febbraio 2026.</p></div>
+      <p class="sp-offerto"><span class="sp-dot" aria-hidden="true"></span><span>Calcolatore offerto da <b>SinistroPro</b>, il software per gestire i sinistri</span><span class="sp-agg"><span>Valori aggiornati al <time datetime="2026-12-10">10/12/2026</time> · Regole del Reg. IVASS 58/2026</span></span></p>
+      <!-- /gen:risposta -->
     </section>
     <div class="sp-embed-bar"><b>Simulatore classe di merito</b><span>Calcolatore offerto da <a href="https://sinistropro.it/strumenti/calcolo-classe-di-merito/?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=calcolo-classe-di-merito">SinistroPro</a></span></div>
     <div class="calc">
@@ -164,7 +249,7 @@
         <div class="sp-chips" id="chips"></div>
         <p class="fs-result__note">Tabella 1 del Regolamento IVASS n. 58 del 10/02/2026 (GU n. 50 del 02/03/2026), uguale a quella del Provvedimento IVASS 72/2018. Conta la classe CU: il premio dipende dalla classe interna della compagnia, che può essere diversa. Per il dato vero fa fede l'attestato di rischio.</p>
         <p class="sp-disclaimer">Stima indicativa: non sostituisce la verifica dell'attestato di rischio con la tua agenzia o un professionista.</p>
-        <div class="sp-actions sp-no-embed"><button type="button" id="copia">Copia il risultato</button></div>
+        <div class="sp-actions sp-no-embed"><button type="button" id="link">Copia link al risultato</button><button type="button" id="copia">Copia il risultato</button></div>
         <p class="sp-firma">Calcolato con <a href="https://sinistropro.it/strumenti/calcolo-classe-di-merito/">SinistroPro.it</a></p>
       </div>
     </div>
@@ -173,23 +258,43 @@
 <main>
 <section class="fs-section">
   <div class="fs-container"><div class="fs-prose" style="max-width:var(--fs-prose);margin-inline:auto">
-      <h2 id="come-funziona">Come cambia la classe di merito</h2>
-      <p>La classe di merito di conversione universale (CU) va da 1, la migliore, a 18. Ogni anno senza sinistri pagati con responsabilità principale si scende di una classe; ogni sinistro di questo tipo fa salire la classe secondo la tabella ufficiale qui sotto. Dal 3 marzo 2026 le regole sono nel <a href="https://www.gazzettaufficiale.it/eli/gu/2026/03/02/50/sg/pdf" rel="noopener">Regolamento IVASS n. 58 del 10 febbraio 2026</a> (GU n. 50 del 02/03/2026), che sostituisce il Regolamento n. 9/2015 e conferma le stesse regole evolutive del Provvedimento IVASS n. 72/2018. Il quadro di legge è l'<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art133" rel="noopener">art. 133 del Codice delle assicurazioni private</a>.</p>
+<!-- gen:corpo -->
+      <p class="sp-aggiornato">Valori aggiornati al <time datetime="2026-12-10">10 dicembre 2026</time> · Regolamento IVASS n. 58 del 10/02/2026, Tabella 1 (GU n. 50 del 02/03/2026) · <a href="dati.json">dati in JSON</a></p>
+      <h2 id="come-si-calcola">Come cambia la classe di merito</h2>
+      <p>La classe di merito di conversione universale (CU) va da 1, la migliore, a 18. Dal 3 marzo 2026 le regole sono nel <a href="https://www.gazzettaufficiale.it/eli/gu/2026/03/02/50/sg/pdf" rel="noopener">Regolamento IVASS n. 58 del 10 febbraio 2026</a> (GU n. 50 del 02/03/2026), che sostituisce il Regolamento n. 9/2015 e conferma le stesse regole evolutive del Provvedimento IVASS n. 72/2018. Il quadro di legge è l'<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art133" rel="noopener">art. 133 del Codice delle assicurazioni private</a>.</p>
+      <ol class="sp-passi">
+        <li><b>Trova la classe CU</b>: è scritta nell'attestato di rischio. Un veicolo nuovo parte dalla classe 14, salvo i casi in cui si eredita una classe migliore.</li>
+        <li><b>Conta i sinistri</b>: solo quelli pagati, anche in parte, con responsabilità principale nel periodo di osservazione (art. 6 del Reg. IVASS 58/2026).</li>
+        <li><b>Leggi la Tabella 1</b>: riga della classe di provenienza, colonna del numero di sinistri. Senza sinistri si scende di 1 classe; con un sinistro si sale di 2 rispetto a oggi, con due di 5, fino al massimo di 18.</li>
+        <li><b>Responsabilità paritaria</b>: non fa scattare subito il malus, ma la quota si annota: quando la somma delle quote negli ultimi 5 anni arriva almeno al 51% si applica il malus come per un sinistro con responsabilità principale (art. 5, comma 4).</li>
+        <li><b>Anni successivi</b>: ogni anno senza sinistri si scende di una classe, finché si torna alla classe di partenza.</li>
+      </ol>
+      <h2 id="esempi">Esempi di calcolo</h2>
+      <div class="sp-esempi">
+        <div class="sp-esempio"><h3>Auto nuova in classe 14, un sinistro con colpa</h3><p>Dalla classe 14 con un sinistro si va in classe 16, invece della 13 senza sinistri. Poi, senza altri sinistri: 16 → 15 → 14 → 13 → 12 → 11.</p><p class="sp-esempio__ris">Classe 16; 2 anni per tornare in 14</p><a href="/strumenti/calcolo-classe-di-merito/?classe=14&amp;sinistri=1&amp;paritaria=0">Apri questo calcolo</a></div>
+        <div class="sp-esempio"><h3>Classe 1, un sinistro con colpa</h3><p>Dalla classe migliore si sale in classe 3. Andamento: 3 → 2 → 1 → 1 → 1 → 1.</p><p class="sp-esempio__ris">Classe 3; 2 anni per tornare in 1</p><a href="/strumenti/calcolo-classe-di-merito/?classe=1&amp;sinistri=1&amp;paritaria=0">Apri questo calcolo</a></div>
+        <div class="sp-esempio"><h3>Classe 10, nessun sinistro ma paritarie oltre il 51%</h3><p>Le quote di responsabilità paritaria annotate negli ultimi 5 anni arrivano al 51%: si applica il malus come per un sinistro con responsabilità principale (art. 5, comma 4).</p><p class="sp-esempio__ris">Classe 12 invece di 9</p><a href="/strumenti/calcolo-classe-di-merito/?classe=10&amp;sinistri=0&amp;paritaria=51">Apri questo calcolo</a></div>
+      </div>
+      <h2 id="tabelle">Tabelle di riferimento</h2>
       <h3 id="tabella">Tabella 1: criteri di attribuzione della classe CU</h3>
-      <div class="fs-table-wrap"><table class="sp-num">
-        <tr><th>Classe di provenienza</th><th>0 sinistri</th><th>1 sinistro</th><th>2 sinistri</th><th>3 sinistri</th><th>4 o più</th></tr>
-        <tr><td>1</td><td>1</td><td>3</td><td>6</td><td>9</td><td>12</td></tr><tr><td>2</td><td>1</td><td>4</td><td>7</td><td>10</td><td>13</td></tr><tr><td>3</td><td>2</td><td>5</td><td>8</td><td>11</td><td>14</td></tr><tr><td>4</td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td></tr><tr><td>5</td><td>4</td><td>7</td><td>10</td><td>13</td><td>16</td></tr><tr><td>6</td><td>5</td><td>8</td><td>11</td><td>14</td><td>17</td></tr><tr><td>7</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td></tr><tr><td>8</td><td>7</td><td>10</td><td>13</td><td>16</td><td>18</td></tr><tr><td>9</td><td>8</td><td>11</td><td>14</td><td>17</td><td>18</td></tr><tr><td>10</td><td>9</td><td>12</td><td>15</td><td>18</td><td>18</td></tr><tr><td>11</td><td>10</td><td>13</td><td>16</td><td>18</td><td>18</td></tr><tr><td>12</td><td>11</td><td>14</td><td>17</td><td>18</td><td>18</td></tr><tr><td>13</td><td>12</td><td>15</td><td>18</td><td>18</td><td>18</td></tr><tr><td>14</td><td>13</td><td>16</td><td>18</td><td>18</td><td>18</td></tr><tr><td>15</td><td>14</td><td>17</td><td>18</td><td>18</td><td>18</td></tr><tr><td>16</td><td>15</td><td>18</td><td>18</td><td>18</td><td>18</td></tr><tr><td>17</td><td>16</td><td>18</td><td>18</td><td>18</td><td>18</td></tr><tr><td>18</td><td>17</td><td>18</td><td>18</td><td>18</td><td>18</td></tr>
-      </table></div>
+      <div class="fs-table-wrap"><table class="sp-num"><caption>Regolamento IVASS n. 58 del 10 febbraio 2026, Tabella 1 «Criteri di attribuzione della classe di CU» (GU n. 50 del 02/03/2026), uguale alla Tabella 1 del Provvedimento IVASS n. 72/2018. Aggiornato al 10/12/2026.</caption><thead><tr><th scope="col">Classe di provenienza</th><th scope="col">0 sinistri</th><th scope="col">1 sinistro</th><th scope="col">2 sinistri</th><th scope="col">3 sinistri</th><th scope="col">4 o più</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>3</td><td>6</td><td>9</td><td>12</td></tr><tr><td>2</td><td>1</td><td>4</td><td>7</td><td>10</td><td>13</td></tr><tr><td>3</td><td>2</td><td>5</td><td>8</td><td>11</td><td>14</td></tr><tr><td>4</td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td></tr><tr><td>5</td><td>4</td><td>7</td><td>10</td><td>13</td><td>16</td></tr><tr><td>6</td><td>5</td><td>8</td><td>11</td><td>14</td><td>17</td></tr><tr><td>7</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td></tr><tr><td>8</td><td>7</td><td>10</td><td>13</td><td>16</td><td>18</td></tr><tr><td>9</td><td>8</td><td>11</td><td>14</td><td>17</td><td>18</td></tr><tr><td>10</td><td>9</td><td>12</td><td>15</td><td>18</td><td>18</td></tr><tr><td>11</td><td>10</td><td>13</td><td>16</td><td>18</td><td>18</td></tr><tr><td>12</td><td>11</td><td>14</td><td>17</td><td>18</td><td>18</td></tr><tr><td>13</td><td>12</td><td>15</td><td>18</td><td>18</td><td>18</td></tr><tr><td>14</td><td>13</td><td>16</td><td>18</td><td>18</td><td>18</td></tr><tr><td>15</td><td>14</td><td>17</td><td>18</td><td>18</td><td>18</td></tr><tr><td>16</td><td>15</td><td>18</td><td>18</td><td>18</td><td>18</td></tr><tr><td>17</td><td>16</td><td>18</td><td>18</td><td>18</td><td>18</td></tr><tr><td>18</td><td>17</td><td>18</td><td>18</td><td>18</td><td>18</td></tr></tbody></table></div>
+      <h3 id="recupero">Dopo un sinistro: classe dell'anno prossimo e anni per tornare</h3>
+      <div class="fs-table-wrap"><table class="sp-num"><caption>Calcolato dalla Tabella 1 del Regolamento IVASS n. 58/2026, ipotizzando nessun altro sinistro dopo il primo. Aggiornato al 10/12/2026.</caption><thead><tr><th scope="col">Classe di oggi</th><th scope="col">Senza sinistri</th><th scope="col">Con 1 sinistro</th><th scope="col">Anni per tornare</th><th scope="col">Con 2 sinistri</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>3</td><td>2</td><td>6</td></tr><tr><td>2</td><td>1</td><td>4</td><td>2</td><td>7</td></tr><tr><td>3</td><td>2</td><td>5</td><td>2</td><td>8</td></tr><tr><td>4</td><td>3</td><td>6</td><td>2</td><td>9</td></tr><tr><td>5</td><td>4</td><td>7</td><td>2</td><td>10</td></tr><tr><td>6</td><td>5</td><td>8</td><td>2</td><td>11</td></tr><tr><td>7</td><td>6</td><td>9</td><td>2</td><td>12</td></tr><tr><td>8</td><td>7</td><td>10</td><td>2</td><td>13</td></tr><tr><td>9</td><td>8</td><td>11</td><td>2</td><td>14</td></tr><tr><td>10</td><td>9</td><td>12</td><td>2</td><td>15</td></tr><tr><td>11</td><td>10</td><td>13</td><td>2</td><td>16</td></tr><tr><td>12</td><td>11</td><td>14</td><td>2</td><td>17</td></tr><tr><td>13</td><td>12</td><td>15</td><td>2</td><td>18</td></tr><tr><td>14</td><td>13</td><td>16</td><td>2</td><td>18</td></tr><tr><td>15</td><td>14</td><td>17</td><td>2</td><td>18</td></tr><tr><td>16</td><td>15</td><td>18</td><td>2</td><td>18</td></tr><tr><td>17</td><td>16</td><td>18</td><td>1</td><td>18</td></tr><tr><td>18</td><td>17</td><td>18</td><td>0</td><td>18</td></tr></tbody></table></div>
       <h2 id="domande">Domande</h2>
       <div class="fs-faq">
         <details open><summary>Quante classi perdo con un incidente con colpa?</summary><p>Con un sinistro pagato con responsabilità principale, l'anno dopo la classe CU sale di 2 rispetto a quella di partenza, invece di scendere di 1: in tutto 3 classi di differenza rispetto a un anno senza sinistri. Con due sinistri si sale di 5 (fino al massimo di 18). Lo prevede la Tabella 1 del Regolamento IVASS n. 58/2026.</p></details>
         <details><summary>Un incidente con colpa al 50% fa salire la classe?</summary><p>No, la responsabilità paritaria non fa scattare subito il malus. La quota però viene annotata nell'attestato: se in 5 anni le quote sommate arrivano almeno al 51%, si applica il malus come per un sinistro con responsabilità principale.</p></details>
-        <details><summary>In che classe parte un&#x27;auto nuova?</summary><p>Nella classe CU 14, salvo i casi in cui si può ereditare la classe di un altro veicolo (per esempio con la RC familiare, art. 134 c. 4-bis del Codice delle assicurazioni).</p></details>
+        <details><summary>In che classe parte un'auto nuova?</summary><p>Nella classe CU 14, salvo i casi in cui si può ereditare la classe di un altro veicolo (per esempio con la RC familiare, art. 134 c. 4-bis del Codice delle assicurazioni).</p></details>
         <details><summary>La classe CU è quella che paga il premio?</summary><p>Non sempre. La classe CU serve a confrontare le compagnie ed è scritta nell'attestato di rischio; il premio lo decide la classe interna della compagnia, che può essere diversa. Ogni compagnia deve pubblicare la sua tabella di conversione (art. 7 del Reg. IVASS 58/2026).</p></details>
         <details><summary>Quando si conta un sinistro?</summary><p>Contano i sinistri pagati, anche in parte, nel periodo di osservazione: per le annualità successive alla prima va da 60 giorni prima della decorrenza a 60 giorni prima della scadenza del contratto (art. 6 del Reg. IVASS 58/2026).</p></details>
         <details><summary>Il simulatore salva i miei dati?</summary><p>No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.</p></details>
       </div>
-  </div></div>
+      <h2 id="dati-e-link">Dati aperti e link al risultato</h2>
+      <p>I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: <a href="dati.json">https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json</a>. Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio <a href="https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=14&amp;sinistri=1"><code>/strumenti/calcolo-classe-di-merito/?classe=14&amp;sinistri=1</code></a>.</p>
+      <ul class="sp-parametri"><li><code>classe</code> classe CU attuale, da 1 a 18</li><li><code>sinistri</code> sinistri con responsabilità principale: 0, 1, 2 o 3 (3 o più)</li><li><code>paritaria</code> quote paritarie nei 5 anni: 0, 50 (sotto il 51%) o 51 (dal 51%)</li></ul>
+      <p class="sp-cita">Come citare: «Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026); art. 133 D.Lgs. 7 settembre 2005, n. 209; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-classe-di-merito/, valori aggiornati al 10/12/2026».</p>
+<!-- /gen:corpo -->
+      </div></div>
 </section>
 <section class="fs-section fs-section--tight sp-no-embed">
   <div class="fs-container">
@@ -212,8 +317,8 @@
   </div>
   <div class="fs-footer__sign"><span class="fs-by">SinistroPro è un prodotto Fusionsoft</span><span>Fusionsoft di Luca Gabriele Pantea · P.IVA 13148540969 · <a href="/privacy/">Privacy</a></span></div>
 </footer>
-<script src="/strumenti/calcolo-classe-di-merito/calc.js?v=20261210"></script>
-<script src="/assets/calcolatori.js?v=20261210"></script>
+<script src="/strumenti/calcolo-classe-di-merito/calc.js?v=20261212"></script>
+<script src="/assets/calcolatori.js?v=20261212"></script>
 <script>
 (function () {
   var $ = SPC.$, ultimo = null;
@@ -232,10 +337,13 @@
   $('classe').addEventListener('change', function () { calc(); SPC.track('classe-di-merito', sin() + ' sinistri'); });
   $('par').addEventListener('change', function () { calc(); SPC.track('classe-di-merito', 'paritaria'); });
   $('sinistri').addEventListener('change', function () { calc(); SPC.track('classe-di-merito', sin() + ' sinistri'); });
+  function valori() { return { classe: $('classe').value, sinistri: String(sin()), paritaria: $('par').value === '0' ? '' : $('par').value }; }
+  SPC.bottoneLink('link', 'classe-di-merito', valori);
   $('copia').addEventListener('click', function () {
     var r = ultimo;
-    SPC.copia('Classe CU ' + r.classe + ' con ' + r.sinistriConteggiati + ' sinistri con responsabilità principale: l\'anno prossimo classe ' + r.classeDopo + ' (senza sinistri sarebbe ' + r.classeSenzaSinistri + '). Poi, senza altri sinistri: ' + r.andamento.join(' → ') + '. Simulato con SinistroPro.it: ' + location.origin + location.pathname, this);
+    SPC.copia('Classe CU ' + r.classe + ' con ' + r.sinistriConteggiati + ' sinistri con responsabilità principale: l\'anno prossimo classe ' + r.classeDopo + ' (senza sinistri sarebbe ' + r.classeSenzaSinistri + '). Poi, senza altri sinistri: ' + r.andamento.join(' → ') + '. Simulato con SinistroPro.it: ' + SPC.link(valori()), this);
   });
+  SPC.daUrl({ classe: 'classe', sinistri: function (v) { var k = Math.min(3, Math.max(0, Math.round(Number(v)))); if (!isFinite(k)) return false; document.querySelector('input[name="sin"][value="' + k + '"]').checked = true; }, paritaria: function (v) { var x = Number(v); if (!isFinite(x)) return false; $('par').value = x >= 51 ? '51' : x > 0 ? '50' : '0'; } });
   calc();
 })();
 </script>

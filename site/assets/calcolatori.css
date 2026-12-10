@@ -64,3 +64,23 @@ html.embed .calc .fs-result { position: relative; top: 0; }
 .fs-prose table.sp-num td, .fs-prose table.sp-num th { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fs-prose table.sp-num td:not(:first-child), .fs-prose table.sp-num th:not(:first-child) { text-align: right; }
 @media (max-width: 900px) { .calc .fs-result { position: relative; top: 0; } }
+
+/* Contenuti statici per motori di ricerca e assistenti AI (generati da site/_stato/genera-calcolatori.mjs). */
+.sp-risposta { max-width: 780px; margin-top: 20px; padding: 14px 18px; border-radius: var(--fs-radius-md); background: var(--fs-surface); box-shadow: inset 3px 0 0 var(--fs-c-sp-yellow), inset 0 0 0 1px var(--fs-border); font-size: 15.5px; line-height: 1.55; color: var(--fs-text-body, var(--fs-text)); }
+.sp-risposta b { color: var(--fs-text); font-variant-numeric: tabular-nums; }
+.sp-aggiornato { font-size: 14px; color: var(--fs-text-muted); margin-bottom: 8px; }
+.fs-prose .sp-passi li { margin-bottom: 6px; }
+.sp-esempi { display: grid; grid-template-columns: 1fr; gap: 12px; margin-block: 1.2em 1.6em; }
+.sp-esempio { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--fs-radius-lg); background: var(--fs-surface); box-shadow: inset 0 0 0 1px var(--fs-border); }
+.fs-prose .sp-esempio h3 { font-size: 16.5px; line-height: 1.3; margin: 0; letter-spacing: -.01em; }
+.fs-prose .sp-esempio p { font-size: 14.5px; line-height: 1.5; margin: 0; }
+.fs-prose .sp-esempio .sp-esempio__ris { margin-top: auto; padding-top: 6px; font-size: 17px; font-weight: 700; color: var(--fs-text); font-variant-numeric: tabular-nums; }
+.fs-prose .sp-esempio a { font-size: 14px; font-weight: 700; }
+.fs-prose table caption { caption-side: top; text-align: left; padding: 12px 16px; font-size: 13px; line-height: 1.45; color: var(--fs-text-muted); }
+.fs-prose table.sp-num td a { color: inherit; text-decoration-color: color-mix(in srgb, var(--fs-accent) 45%, transparent); }
+.fs-prose table.sp-num td a:hover { color: var(--fs-accent); }
+.sp-nota-tab, .sp-cita { font-size: 14px; color: var(--fs-text-muted); }
+.fs-prose .sp-parametri { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; padding: 0; margin: .6em 0 1em; font-size: 14px; color: var(--fs-text-muted); }
+.fs-prose .sp-parametri li { margin: 0; }
+.fs-prose .sp-parametri code, .fs-prose p code { font-family: var(--fs-font-mono); font-size: 13px; background: var(--fs-field); padding: 1px 6px; border-radius: 6px; color: var(--fs-text); word-break: break-all; }
+.fs-prose table.sp-larga { font-size: 14px; } .fs-prose table.sp-larga th, .fs-prose table.sp-larga td { padding: 10px 8px; }
