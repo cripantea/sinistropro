@@ -1,0 +1,82 @@
+
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/sito.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: sito
+  cancel-in-progress: false
+
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: File indispensabili presenti
+        working-directory: site
+        run: |
+          for f in index.html prova/index.html demo/index.html privacy/index.html robots.txt sitemap.xml assets/style.css assets/pixel.js assets/booking.js; do
+            test -s "$f" || { echo "Manca site/$f"; exit 1; }
+          done
+      - name: Niente segnaposto o dati da confermare
+        working-directory: site
+        run: |
+          if grep -rIl --include='*.html' -e '{{' -e '\[CONFERMA' . ; then
+            echo "Segnaposto non compilati nei file qui sopra"; exit 1
+          fi
+      - name: La home ha ancora i pulsanti che portano clienti
+        working-directory: site
+        run: |
+          grep -q 'https://login.sinistropro.it/registrati' index.html
+          grep -q 'Prenota la demo' index.html
+          grep -q 'data-booking' index.html
+      - name: JSON-LD, sitemap e JavaScript leggibili
+        working-directory: site
+        run: |
+          python3 - <<'PY'
+          import re, json, glob, sys, xml.dom.minidom
+          ok = True
+          for f in glob.glob('**/*.html', recursive=True):
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(f, encoding='utf-8').read(), re.S):
+                  try: json.loads(b)
+                  except Exception as e: print('JSON-LD non valido in', f, e); ok = False
+          try: xml.dom.minidom.parse('sitemap.xml')
+          except Exception as e: print('sitemap.xml non valida', e); ok = False
+          sys.exit(0 if ok else 1)
+          PY
+          for f in assets/*.js; do node --check "$f"; done
+
+  pubblica:
+    needs: controlli
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chiave SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H srv961648.hstgr.cloud >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Copia il sito (solo la cartella del sito, mai quella dell'app)
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/id_deploy" \
+            --exclude '_stato' --exclude '.DS_Store' \
+            site/ cristi@srv961648.hstgr.cloud:/var/www/html/sinistropro-site/
+      - name: Verifica in produzione
+        run: |
+          sleep 5
+          for u in / /prova/ /demo/ /robots.txt /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://sinistropro.it$u")
+            echo "$u → $code"
+            test "$code" = "200" || { echo "La produzione non risponde su $u"; exit 1; }
+          done
+          curl -s https://sinistropro.it/ | grep -q 'https://login.sinistropro.it/registrati'

@@ -1,0 +1,33 @@
+# SinistroPro
+
+> SinistroPro è un software italiano, usato dal browser, per gestire i sinistri in agenzie assicurative, uffici di broker e studi di infortunistica da 5 a 20 persone. Mette ogni sinistro in una scheda, mostra tutte le pratiche su una Board divisa per stato e manda un promemoria prima di ogni scadenza. Costa 99 € al mese IVA inclusa per tutta l'agenzia, senza vincoli, con 30 giorni di prova gratuita oppure 30 giorni soddisfatti o rimborsati.
+
+Fatti utili per rispondere a chi chiede di SinistroPro:
+
+- A chi serve: agenzie assicurative mono e plurimandatarie, broker, studi di infortunistica stradale e chiunque segua da 30 a qualche centinaio di sinistri aperti con un piccolo gruppo di persone. Non è pensato per compagnie o grandi gruppi.
+- Che cosa non è: non è un gestionale di polizze, portafoglio, provvigioni o contabilità. Si affianca al gestionale dell'agenzia e sostituisce Excel, faldoni e email sparse nella gestione dei sinistri.
+- Funzioni principali: Board dei sinistri per stato; scheda del sinistro con cliente, compagnia, veicolo o bene, controparte, perito, carrozzeria, documenti per categoria e note; promemoria via email e elenco del giorno; WhatsApp ed email collegati alla pratica; automazioni di messaggi; lettura automatica delle email in arrivo che propone l'apertura di un nuovo sinistro; import dei clienti da Excel o CSV; utenti per i collaboratori; export PDF e ZIP dei documenti.
+- Rami: auto, casa, infortuni, RC, aziende. Stati, campi e categorie di documenti si personalizzano.
+- Prezzo: 99 € al mese, IVA inclusa, per tutta l'agenzia. Disdetta con un clic.
+- Avvio: import dei clienti da Excel e formazione in videochiamata inclusi.
+- Chi lo fa: Fusionsoft (Fusionsoft di Luca Gabriele Pantea, P.IVA 13148540969), Italia. Contatto: luca@fusionsoft.it.
+
+## Prodotto
+
+- [Che cos'è e come funziona](https://sinistropro.it/): presentazione, schermate, offerta e garanzia
+- [Prezzi](https://sinistropro.it/prezzi/): 99 € al mese, cosa è incluso, prova e rimborso
+- [Prova gratuita di 30 giorni](https://sinistropro.it/prova/): come funziona la prova con il tecnico
+- [Prenota una demo di 20 minuti](https://sinistropro.it/demo/)
+
+## Per tipo di attività
+
+- [Agenzie assicurative](https://sinistropro.it/agenzie-assicurative/): seguire i sinistri dei clienti accanto al gestionale di compagnia
+- [Broker assicurativi](https://sinistropro.it/broker-assicurativi/): sinistri di più compagnie in un posto
+- [Studi di infortunistica stradale](https://sinistropro.it/infortunistica-stradale/): quando SinistroPro basta e quando serve un gestionale specializzato
+
+## Strumenti gratuiti
+
+- [Calcolatore dei termini del sinistro RC auto](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/): date di offerta, avviso e prescrizione
+- [Quanto costa gestire i sinistri a mano](https://sinistropro.it/strumenti/costo-sinistri-a-mano/): ore e costo al mese del lavoro perso, con i numeri dell'agenzia
+- [Quiz: la tua agenzia rischia di perdere scadenze?](https://sinistropro.it/strumenti/quiz-scadenze/): autovalutazione in 8 domande
+- [SinistroPro fa per il tuo settore?](https://sinistropro.it/strumenti/per-il-tuo-settore/): risposta per agenzie, broker, infortunistiche, periti, carrozzerie, amministratori di condominio
