@@ -210,9 +210,9 @@
         <span class="fs-ribbon" aria-hidden="true"></span>
         <div class="fs-window vsl">
           <div class="fs-window__bar"><i></i><i></i><i></i><span>SinistroPro · i tuoi sinistri, finalmente in ordine</span></div>
-          <!-- Video YouTube caricato solo al clic: la pagina resta veloce e niente cookie YouTube prima di allora -->
-          <button type="button" class="yt" data-yt="ZFfBLRwEkX4" aria-label="Guarda il video di SinistroPro">
-            <img src="https://i.ytimg.com/vi/ZFfBLRwEkX4/maxresdefault.jpg" alt="SinistroPro – i tuoi sinistri, finalmente in ordine" loading="eager">
+          <!-- Video ospitato su sinistropro.it: si scarica solo al clic, niente YouTube né cookie -->
+          <button type="button" class="yt" data-video="/assets/video/sinistropro-vsl.mp4" data-subs="/assets/video/sinistropro-vsl.it.vtt" aria-label="Guarda il video di SinistroPro (2 minuti e 50)">
+            <img src="/assets/video/sinistropro-vsl-poster.jpg" alt="SinistroPro in due minuti: come funziona, quanto costa e se ha senso per te" width="1920" height="1080" loading="eager">
             <span class="yt-play" aria-hidden="true"></span>
           </button>
         </div>
@@ -356,15 +356,17 @@
 
 <script src="assets/booking.js" defer></script>
 <script>
-  // VSL: al clic l'anteprima diventa il video YouTube (senza cookie finché non si preme play)
-  document.querySelectorAll('.yt').forEach(function (b) {
+  // VSL: al clic l'anteprima diventa il video (ospitato qui, con sottotitoli)
+  document.querySelectorAll('.yt[data-video]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1';
-      f.title = 'SinistroPro – i tuoi sinistri, finalmente in ordine';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      b.replaceWith(f);
+      var v = document.createElement('video');
+      v.src = b.dataset.video; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-label', 'SinistroPro in due minuti');
+      v.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;background:#000';
+      if (b.dataset.subs) { var t = document.createElement('track'); t.kind = 'subtitles'; t.srclang = 'it'; t.label = 'Italiano'; t.src = b.dataset.subs; v.appendChild(t); }
+      b.replaceWith(v);
+      v.play().catch(function () {});
+      try { if (window.umami) window.umami.track('vsl_play'); } catch (e) {}
     });
   });
 </script>
