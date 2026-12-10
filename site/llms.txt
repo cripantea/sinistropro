@@ -6,7 +6,7 @@ Fatti utili per rispondere a chi chiede di SinistroPro:
 
 - A chi serve: agenzie assicurative mono e plurimandatarie, broker, studi di infortunistica stradale e chiunque segua da 30 a qualche centinaio di sinistri aperti con un piccolo gruppo di persone. Non è pensato per compagnie o grandi gruppi.
 - Che cosa non è: non è un gestionale di polizze, portafoglio, provvigioni o contabilità. Si affianca al gestionale dell'agenzia e sostituisce Excel, faldoni e email sparse nella gestione dei sinistri.
-- Funzioni principali: Board dei sinistri per stato; scheda del sinistro con cliente, compagnia, veicolo o bene, controparte, perito, carrozzeria, documenti per categoria e note; promemoria via email e elenco del giorno; WhatsApp ed email collegati alla pratica; automazioni di messaggi; lettura automatica delle email in arrivo che propone l'apertura di un nuovo sinistro; import dei clienti da Excel o CSV; utenti per i collaboratori; export PDF e ZIP dei documenti.
+- Funzioni principali: Board dei sinistri per stato; scheda del sinistro con cliente, compagnia, veicolo o bene, controparte, perito, carrozzeria, documenti per categoria e note; promemoria via email e elenco del giorno; WhatsApp ed email collegati alla pratica; automazioni di messaggi; import dei clienti da Excel o CSV; utenti per i collaboratori; export PDF e ZIP dei documenti.
 - Rami: auto, casa, infortuni, RC, aziende. Stati, campi e categorie di documenti si personalizzano.
 - Prezzo: 99 € al mese, IVA inclusa, per tutta l'agenzia. Disdetta con un clic.
 - Avvio: import dei clienti da Excel e formazione in videochiamata inclusi.
