@@ -1,0 +1,66 @@
+/* SinistroPro · calcolatori dei sinistri (strumenti/calcolo-*). Si appoggia a brand/components.css e style.css. */
+.sp-offerto { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 22px; font-size: 14.5px; color: var(--fs-text-muted); }
+.sp-offerto b { color: var(--fs-text); }
+.sp-offerto .sp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fs-c-sp-yellow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fs-c-sp-yellow) 30%, transparent); }
+.sp-agg { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--fs-field); color: var(--fs-text); font-weight: 600; font-size: 13.5px; }
+.calc .fs-panel h2 { font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--fs-text-muted); text-transform: uppercase; }
+.three, .four { display: grid; gap: 12px; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.four { grid-template-columns: repeat(4, 1fr); }
+.four .fs-field label, .three .fs-field label { font-size: 14px; }
+.fs-field .hint, .calc .hint { color: var(--fs-text-muted); font-size: 13.5px; line-height: 1.45; font-weight: 500; }
+.fs-input[type="number"] { font-variant-numeric: tabular-nums; }
+.sp-hidden { display: none !important; }
+.fs-result .fs-result__big { font-variant-numeric: tabular-nums; }
+.fs-result__row span small { display: block; opacity: .7; font-size: 13px; margin-top: 2px; }
+.sp-warn { margin-top: 14px; padding: 12px 14px; border-radius: var(--fs-radius-md); background: rgba(255, 199, 44, .14); color: var(--fs-c-sp-yellow); font-size: 14.5px; line-height: 1.45; font-weight: 600; }
+.sp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sp-chips span { display: inline-flex; flex-direction: column; align-items: center; min-width: 56px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 12.5px; opacity: .9; }
+.sp-chips span b { font-size: 20px; color: var(--fs-c-sp-yellow); letter-spacing: -.02em; }
+.sp-res-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sp-res-table th { text-align: right; font-weight: 600; opacity: .7; padding: 8px 6px; font-size: 12.5px; }
+.sp-res-table td { text-align: right; padding: 8px 6px; border-top: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
+.sp-res-table th:first-child, .sp-res-table td:first-child { text-align: left; }
+.sp-res-wrap { max-height: 300px; overflow: auto; margin-top: 6px; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.sp-actions button, .sp-btn-ghost { appearance: none; border: 1.5px solid rgba(255,255,255,.28); background: transparent; color: inherit; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+.sp-actions button:hover { border-color: var(--fs-c-sp-yellow); color: var(--fs-c-sp-yellow); }
+.sp-firma { margin-top: 16px; font-size: 13px; opacity: .75; }
+.sp-firma a { color: inherit !important; }
+.sp-disclaimer { margin-top: 14px; font-size: 13px; line-height: 1.5; opacity: .8; }
+.sp-list-add { appearance: none; border: 1.5px dashed var(--fs-border); background: transparent; border-radius: var(--fs-radius-md); padding: 12px; font-weight: 700; color: var(--fs-accent); cursor: pointer; font-family: inherit; font-size: 15px; }
+.sp-row-del { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.sp-row-del button { appearance: none; border: 0; background: var(--fs-field); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; font-size: 20px; color: var(--fs-text-muted); }
+.sp-steps { list-style: none; margin: 12px 0 0 !important; }
+.sp-steps li { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 14.5px; margin: 0 !important; }
+.sp-pro { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: clamp(24px, 4vw, 40px); border-radius: var(--fs-radius-xl); background: var(--fs-surface); box-shadow: inset 0 0 0 1.5px var(--fs-border); }
+.sp-pro .fs-badge { margin-bottom: 10px; }
+.sp-pro h2 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.03em; line-height: 1.15; }
+.sp-pro p { color: var(--fs-text-body); margin-top: 10px; max-width: 640px; }
+.sp-embed { margin-top: 18px; }
+.sp-embed textarea { width: 100%; min-height: 128px; font-family: var(--fs-font-mono); font-size: 13px; line-height: 1.6; padding: 14px; border-radius: var(--fs-radius-md); border: 1.5px solid var(--fs-border); background: var(--fs-surface-2, #F7F3EE); color: var(--fs-text); resize: vertical; }
+.sp-embed .fs-btn { margin-top: 12px; }
+.tools--3 { grid-template-columns: repeat(3, 1fr); }
+.tools .tool small { font-size: 13px; color: var(--fs-text-muted); font-weight: 600; }
+.sp-tools-h { margin: 44px 0 18px; font-size: clamp(20px, 2vw, 26px); letter-spacing: -.025em; }
+.sp-embed-bar { display: none; }
+@media (max-width: 1100px) { .tools--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .four { grid-template-columns: repeat(2, 1fr); } .three { grid-template-columns: 1fr 1fr; } .sp-pro { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .tools--3 { grid-template-columns: 1fr; } }
+@media print { .fs-header, .fs-footer, .sp-pro, .fs-cta-band, .sp-actions, .cookie-bar { display: none !important; } .calc { grid-template-columns: 1fr; } }
+
+/* Versione da incorporare (?embed=1): solo il calcolatore, con la firma SinistroPro. */
+html.embed body { background: var(--fs-bg); }
+html.embed .fs-header, html.embed main, html.embed footer, html.embed .sp-tool-hero, html.embed .cookie-bar, html.embed .sp-no-embed { display: none !important; }
+html.embed .fs-glow { padding: 0; background: none; }
+html.embed .fs-glow::before, html.embed .fs-glow::after { display: none; }
+html.embed .fs-container { padding: 12px; max-width: none; }
+html.embed .sp-embed-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 4px 4px 12px; font-size: 14px; color: var(--fs-text-muted); }
+html.embed .sp-embed-bar b { color: var(--fs-text); font-size: 17px; letter-spacing: -.015em; }
+html.embed .sp-embed-bar a { color: var(--fs-accent); font-weight: 700; }
+html.embed .calc { gap: 12px; }
+html.embed .fs-panel, html.embed .fs-result { padding: 20px; }
+html.embed .calc .fs-result { position: relative; top: 0; }
+.fs-prose table.sp-num td, .fs-prose table.sp-num th { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fs-prose table.sp-num td:not(:first-child), .fs-prose table.sp-num th:not(:first-child) { text-align: right; }
+@media (max-width: 900px) { .calc .fs-result { position: relative; top: 0; } }

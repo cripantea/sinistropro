@@ -1,0 +1,4 @@
+# I test dei calcolatori (test.mjs) servono solo in sviluppo: non si pubblicano.
+<FilesMatch "^test\.mjs$">
+  Require all denied
+</FilesMatch>

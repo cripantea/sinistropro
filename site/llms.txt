@@ -27,6 +27,12 @@ Fatti utili per rispondere a chi chiede di SinistroPro:
 
 ## Strumenti gratuiti
 
+- [Tutti gli strumenti gratuiti](https://sinistropro.it/strumenti/): elenco dei calcolatori e dei quiz
+- [Danno biologico micropermanenti e colpo di frusta](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/): lesioni lievi da 0 a 9 punti e colpo di frusta (art. 139 CdA), valori del DM MIMIT 20/07/2026: primo punto 988,45 €, 57,64 € al giorno; anche da incorporare su altri siti
+- [Danno biologico grave con la Tabella Unica Nazionale](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/): lesioni da 10 a 100 punti con la Tabella Unica Nazionale (DPR 12/2025), importi ufficiali del DM MIMIT 28/09/2026 in vigore da aprile 2026, danno morale minimo, medio e massimo
+- [Interessi legali e rivalutazione monetaria](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/): tassi legali dei decreti MEF dal 1999 (1,6% nel 2026), rivalutazione con indice ISTAT FOI senza tabacchi, interessi sul capitale rivalutato anno per anno, CSV
+- [Prescrizione del sinistro](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/): 2 anni per l'incidente stradale, 5 per gli altri illeciti, termine del reato se più lungo, interruzioni e proroghe per festivi (artt. 2943-2963 c.c.), promemoria .ics
+- [Classe di merito e bonus-malus](https://sinistropro.it/strumenti/calcolo-classe-di-merito/): evoluzione della classe CU dopo un sinistro secondo la Tabella 1 del Regolamento IVASS 58/2026, andamento a 5 anni
 - [Calcolatore dei termini del sinistro RC auto](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/): date di offerta, avviso e prescrizione
 - [Quanto costa gestire i sinistri a mano](https://sinistropro.it/strumenti/costo-sinistri-a-mano/): ore e costo al mese del lavoro perso, con i numeri dell'agenzia
 - [Quiz: la tua agenzia rischia di perdere scadenze?](https://sinistropro.it/strumenti/quiz-scadenze/): autovalutazione in 8 domande
