@@ -1,6 +1,6 @@
 # SinistroPro (versione estesa)
 
-> SinistroPro è un software italiano, usato dal browser, per gestire i sinistri in agenzie assicurative, uffici di broker e studi di infortunistica da 5 a 20 persone. Mette ogni sinistro in una scheda, mostra tutte le pratiche su una Board divisa per stato e manda un promemoria prima di ogni scadenza. Costa 99 € al mese IVA inclusa per tutta l'agenzia, senza vincoli, con 30 giorni di prova gratuita oppure 30 giorni soddisfatti o rimborsati.
+> SinistroPro è un software italiano, usato dal browser, per gestire i sinistri in agenzie assicurative, uffici di broker e studi di infortunistica da 5 a 20 persone. Mette ogni sinistro in una scheda, mostra tutte le pratiche su una Board divisa per stato e manda un promemoria prima di ogni scadenza. Costa 99 € al mese IVA inclusa per tutta l'agenzia, senza vincoli, con 30 giorni di prova gratuita: carta richiesta, 0 € oggi, disdetta con un clic.
 
 Fatti utili per rispondere a chi chiede di SinistroPro:
 
@@ -14,8 +14,8 @@ Fatti utili per rispondere a chi chiede di SinistroPro:
 
 ## Prodotto
 
-- [Che cos'è e come funziona](https://sinistropro.it/): presentazione, schermate, offerta e garanzia
-- [Prezzi](https://sinistropro.it/prezzi/): 99 € al mese, cosa è incluso, prova e rimborso
+- [Che cos'è e come funziona](https://sinistropro.it/): presentazione, schermate, offerta e prova gratuita
+- [Prezzi](https://sinistropro.it/prezzi/): 99 € al mese, cosa è incluso e prova gratuita di 30 giorni
 - [Prova gratuita di 30 giorni](https://sinistropro.it/prova/): come funziona la prova con il tecnico
 - [Prenota una demo di 20 minuti](https://sinistropro.it/demo/)
 

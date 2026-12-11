@@ -215,7 +215,7 @@
     var v = out('verdetto');
     if (eRec >= 99 * 2) { v.className = 'left'; v.textContent = 'Con questi numeri il tempo recuperato vale ' + (Math.round(eRec / 99 * 10) / 10).toLocaleString('it-IT') + ' volte il costo del software.'; }
     else if (eRec >= 99) { v.className = 'left'; v.textContent = 'Con questi numeri il tempo recuperato copre il costo del software, con poco margine.'; }
-    else { v.className = 'left'; v.textContent = 'Il tempo è solo una parte: il valore vero è non perdere più una scadenza. Una sola offerta o prescrizione mancata costa più di un anno di SinistroPro. Provalo 30 giorni: se non ti fa risparmiare tempo, ti rimborsiamo.'; }
+    else { v.className = 'left'; v.textContent = 'Il tempo è solo una parte: il valore vero è non perdere più una scadenza. Una sola offerta o prescrizione mancata costa più di un anno di SinistroPro. Provalo gratis per 30 giorni: se non ti fa risparmiare tempo, disdici con un clic e non paghi nulla.'; }
     if (daUtente && !segnato && window.spEvent) { segnato = true; window.spEvent('tool_used', { tool: 'costo-sinistri-a-mano', esito: eRec >= 99 ? 'si-ripaga' : 'non-si-ripaga' }); }
   }
   ['n-sin', 'n-min', 'n-eur', 'n-rid'].forEach(function (id) { $(id).addEventListener('input', function () { calc(true); }); });
