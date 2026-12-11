@@ -75,15 +75,22 @@
 
       <FormSection title="Link di pagamento">
         <p class="text-xs text-slate-500 -mt-2 mb-3">
-          Da mandare al cliente dopo la demo: sceglie mensile o annuale e paga, senza dover accedere.
-          Salva prima di copiarlo se hai cambiato i prezzi.
+          Da mandare al cliente dopo la demo: sceglie mensile o annuale e inserisce la carta, senza dover accedere.
+          Oggi paga 0 €, il primo addebito parte alla fine della prova. Salva prima di copiarlo se hai cambiato i prezzi.
         </p>
-        <div class="flex gap-2">
-          <input :value="billing.payment_link" readonly class="field-input font-mono text-xs" @focus="($event.target as HTMLInputElement).select()" />
+        <div class="flex flex-wrap sm:flex-nowrap gap-2">
+          <label class="sr-only" for="giorni-prova">Giorni di prova</label>
+          <select id="giorni-prova" v-model.number="giorniProva" class="field-input w-auto shrink-0 text-sm">
+            <option v-for="g in giorniDisponibili" :key="g" :value="g">Prova {{ g }} giorni</option>
+          </select>
+          <input :value="linkPagamento" readonly class="field-input font-mono text-xs min-w-0 flex-1" @focus="($event.target as HTMLInputElement).select()" />
           <button type="button" @click="copia" class="shrink-0 bg-white border border-slate-300 text-slate-700 text-sm font-semibold px-4 rounded-lg hover:bg-slate-50">
             {{ copiato ? 'Copiato' : 'Copia' }}
           </button>
         </div>
+        <p v-if="!billing.trial_days" class="text-xs text-amber-700 mt-2">
+          Questa agenzia non ha diritto alla prova (costo di attivazione da pagare o abbonamento già avuto): con il link paga subito.
+        </p>
       </FormSection>
     </template>
 
@@ -159,7 +166,9 @@ export interface TenantBilling extends BillingSummary {
   subscription_status: string | null
   billing_details: Record<string, string | null> | null
   stripe_customer_url: string | null
-  payment_link: string
+  payment_links: Record<string, string>
+  trial_choice_default: number
+  trial_days: number
   stripe_ready: boolean
 }
 
@@ -194,9 +203,14 @@ function salva() {
   form.post(route('superadmin.tenants.billing.update', props.tenantId), { preserveScroll: true })
 }
 
+// Durata della prova scelta per il link (?prova=N, dentro la firma): 7, 14 o 30 giorni.
+const giorniDisponibili = computed(() => Object.keys(props.billing.payment_links).map(Number))
+const giorniProva = ref<number>(props.billing.trial_choice_default)
+const linkPagamento = computed(() => props.billing.payment_links[giorniProva.value])
+
 const copiato = ref(false)
 async function copia() {
-  await navigator.clipboard.writeText(props.billing.payment_link)
+  await navigator.clipboard.writeText(linkPagamento.value)
   copiato.value = true
   setTimeout(() => (copiato.value = false), 2000)
 }

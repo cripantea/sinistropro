@@ -9,7 +9,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\URL;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
@@ -137,38 +136,45 @@ class AbbonamentoController extends Controller
 
     // ── Link di pagamento senza login ──────────────────────────────────────
 
+    // ?prova=7|14|30 lo sceglie il superadmin creando il link ed è coperto dalla firma (middleware
+    // signed). I link senza ?prova, mandati prima della scelta, restano com'erano: prova standard
+    // (config billing.trial_days, 30 giorni). Un valore non ammesso non passa mai: vale la standard.
+
     public function paga(Request $request, Tenant $tenant): Response
     {
+        $prova = Tenant::provaScelta($request->query('prova'));
+
         return Inertia::render('Abbonamento/Paga', [
             'tenantName'  => $tenant->name,
             'billing'     => $tenant->billingSummary(),
             'stripeReady' => StripeBilling::configured(),
-            'checkoutUrl' => URL::signedRoute('paga.checkout', $tenant),
-            'trialDays'   => $tenant->trialDays(),
+            'checkoutUrl' => $tenant->paymentLink($prova, 'paga.checkout'),
+            'trialDays'   => $tenant->trialDays($prova),
         ]);
     }
 
     public function pagaCheckout(Request $request, Tenant $tenant, StripeBilling $billing): HttpResponse
     {
         $interval = $request->validate(['interval' => ['required', 'in:month,year']])['interval'];
+        $prova = Tenant::provaScelta($request->query('prova'));
 
         if ($tenant->isBilledExternally() || $tenant->hasSubscription()) {
-            return redirect(URL::signedRoute('paga', $tenant));
+            return redirect($tenant->paymentLink($prova));
         }
 
         return $this->toStripe(fn () => $billing->checkoutUrl(
             $tenant,
             $interval,
-            URL::signedRoute('paga.grazie', $tenant),
-            URL::signedRoute('paga', $tenant),
+            $tenant->paymentLink($prova, 'paga.grazie'),
+            $tenant->paymentLink($prova),
             $tenant->users()->where('role', 'tenant-admin')->orderBy('id')->value('email'),
-            $tenant->trialDays(),
+            $tenant->trialDays($prova),
         ));
     }
 
     public function pagaGrazie(Request $request, Tenant $tenant, StripeBilling $billing): Response
     {
-        // session_id lo aggiunge Stripe dopo la firma: va escluso dalla verifica.
+        // session_id lo aggiunge Stripe dopo la firma: va escluso dalla verifica (prova invece è firmato).
         abort_unless($request->hasValidSignatureWhileIgnoring(['session_id']), 403);
 
         if ($request->filled('session_id') && StripeBilling::configured()) {
@@ -180,11 +186,16 @@ class AbbonamentoController extends Controller
         }
 
         $tenant->refresh();
+        $inProva = $tenant->billingState() === 'prova';
+        $interval = $tenant->subscription_interval === 'year' ? 'year' : 'month';
 
         return Inertia::render('Abbonamento/Grazie', [
-            'tenantName' => $tenant->name,
-            'attivo'     => $tenant->hasAccess(),
-            'provaFino'  => $tenant->billingState() === 'prova' ? $tenant->subscription_ends_at?->format('d/m/Y') : null,
+            'tenantName'  => $tenant->name,
+            'attivo'      => $tenant->hasAccess(),
+            'provaFino'   => $inProva ? $tenant->subscription_ends_at?->format('d/m/Y') : null,
+            'giorniProva' => $inProva ? (Tenant::provaScelta($request->query('prova')) ?? (int) config('billing.trial_days')) : null,
+            'prezzoCents' => $tenant->priceCents($interval),
+            'interval'    => $interval,
         ]);
     }
 

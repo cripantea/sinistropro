@@ -7,9 +7,12 @@ return [
     'price_yearly_cents'  => (int) env('BILLING_PRICE_YEARLY_CENTS', 99000),
     'currency'            => 'eur',
 
-    // Prova gratuita per chi si registra da solo (/registrati): carta subito, primo addebito
-    // alla fine della prova. Dopo la demo (link /paga) si paga subito. 0 = niente prova.
+    // Prova gratuita con carta: primo addebito alla fine della prova. Vale per /registrati e per
+    // i link /paga senza ?prova (quelli mandati prima della scelta). 0 = niente prova.
     'trial_days'          => (int) env('BILLING_TRIAL_DAYS', 30),
+    // Durate che il superadmin può scegliere per il link /paga dopo la demo (?prova=N, firmato).
+    'trial_choices'       => [7, 14, 30],
+    'trial_choice_default' => 30,
 
     // Dopo la carta: prenotazione della call di onboarding col tecnico (pagina di prenotazione
     // del CRM Fusion, incorporata). Vuoto = si salta e si va diretti a Importa clienti.

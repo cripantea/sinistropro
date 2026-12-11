@@ -209,13 +209,31 @@ class Tenant extends Model
      * (stessa offerta ovunque: 0 € oggi, 99 € dal 30° giorno). Mai a chi è già stato abbonato
      * o ha un costo di attivazione (clienti su misura).
      */
-    public function trialDays(): int
+    /**
+     * Giorni di prova da dare al Checkout: $giorni è la durata scelta dal superadmin nel link /paga
+     * (già validata), null = durata standard. Mai una seconda prova, né con un costo di attivazione.
+     */
+    public function trialDays(?int $giorni = null): int
     {
         if ($this->isBilledExternally() || $this->stripe_subscription_id !== null || $this->pendingSetupFeeCents() > 0) {
             return 0;
         }
 
-        return max(0, (int) config('billing.trial_days'));
+        return max(0, $giorni ?? (int) config('billing.trial_days'));
+    }
+
+    /** ?prova del link /paga: solo una delle durate ammesse (7, 14, 30), altrimenti null (durata standard). */
+    public static function provaScelta(mixed $valore): ?int
+    {
+        $ammesse = array_map('strval', config('billing.trial_choices', []));
+
+        return is_string($valore) && in_array($valore, $ammesse, true) ? (int) $valore : null;
+    }
+
+    /** Link di pagamento firmato (non scade) da mandare dopo la demo, con la durata della prova. */
+    public function paymentLink(?int $giorniProva = null, string $route = 'paga'): string
+    {
+        return \Illuminate\Support\Facades\URL::signedRoute($route, array_filter(['tenant' => $this->id, 'prova' => $giorniProva]));
     }
 
     public function hasSubscription(): bool

@@ -17,7 +17,6 @@ use App\Services\NuovaAgenzia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\URL;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -66,7 +65,7 @@ class TenantController extends Controller
             "Ciao {$nome}, ecco il tuo accesso a SinistroPro.",
             '',
             'Per attivare l\'abbonamento paga da qui:',
-            URL::signedRoute('paga', $user->tenant),
+            $user->tenant->paymentLink((int) config('billing.trial_choice_default')),
             '',
             'Per entrare:',
             route('login'),
@@ -187,7 +186,10 @@ class TenantController extends Controller
                 'subscription_status' => $tenant->subscription_status,
                 'billing_details'     => $tenant->billing_details,
                 'stripe_customer_url' => $tenant->stripe_customer_id ? "https://dashboard.stripe.com/customers/{$tenant->stripe_customer_id}" : null,
-                'payment_link'        => URL::signedRoute('paga', $tenant),
+                // Un link per ogni durata di prova: il superadmin sceglie dal menu accanto a «Copia».
+                'payment_links'       => collect(config('billing.trial_choices'))->mapWithKeys(fn ($g) => [$g => $tenant->paymentLink($g)])->all(),
+                'trial_choice_default' => (int) config('billing.trial_choice_default'),
+                'trial_days'          => $tenant->trialDays(),
                 'stripe_ready'        => StripeBilling::configured(),
             ],
             'mailSettings' => $mailSettings ? [

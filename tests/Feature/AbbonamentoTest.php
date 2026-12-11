@@ -193,7 +193,9 @@ test('il superadmin vede stato e link di pagamento nella scheda e nell\'elenco a
             ->where('billing.state', 'non_attivo')
             ->where('billing.billing_mode', 'stripe')
             ->where('billing.price_monthly_cents', 9900)
-            ->where('billing.payment_link', fn ($url) => str_contains($url, '/paga/' . $this->tenant->id) && str_contains($url, 'signature=')));
+            ->where('billing.trial_choice_default', 30)
+            ->where('billing.payment_links', fn ($links) => collect($links)->keys()->map(fn ($k) => (int) $k)->all() === [7, 14, 30]
+                && collect($links)->every(fn ($url, $g) => str_contains($url, '/paga/' . $this->tenant->id) && str_contains($url, "prova={$g}") && str_contains($url, 'signature='))));
 
     $this->actingAs($this->superadmin)->get('/superadmin/tenants')
         ->assertOk()
@@ -412,4 +414,106 @@ test('chi non è convinto prenota la demo dentro SinistroPro con i dati già com
 
     $this->get('/registrati/demo')->assertOk()->assertInertia(fn ($page) => $page->where('passo', 'demo')->where('giorniProva', 30)
         ->where('bookingUrl', fn ($u) => str_starts_with($u, 'https://crm.example.it/prenota/demo?embed=1') && str_contains($u, 'email=demo%40agenzia.it') && str_contains($u, 'name=Mario+Rossi')));
+});
+
+
+// ── Link /paga con la durata della prova scelta dal superadmin (?prova=7|14|30, firmato) ──
+
+/** StripeClient finto che registra i parametri della sessione Checkout: nessuna chiamata vera a Stripe. */
+function stripeCheckoutFinto(array &$sessioni): \Stripe\StripeClient
+{
+    \Illuminate\Support\Facades\Cache::forever('stripe_test_price_sinistropro_month_9900', 'price_finto');
+    $sessions = new class($sessioni) {
+        public function __construct(private array &$sessioni) {}
+        public function create(array $p) { $this->sessioni[] = $p; return (object) ['url' => 'https://checkout.stripe.com/c/finto', 'client_secret' => 'cs_x']; }
+    };
+
+    return new class($sessions) extends \Stripe\StripeClient {
+        public function __construct(private object $sessions) { parent::__construct(['api_key' => 'sk_test_x']); }
+        public function __get($nome) { return $nome === 'checkout' ? (object) ['sessions' => $this->sessions] : throw new \RuntimeException("Stripe finto: {$nome} non previsto"); }
+    };
+}
+
+test('il superadmin genera il link con 7, 14 o 30 giorni e la pagina mostra quella prova', function (int $giorni) {
+    $link = $this->actingAs($this->superadmin)->get("/superadmin/tenants/{$this->tenant->id}/edit")
+        ->assertOk()->viewData('page')['props']['billing']['payment_links'][$giorni];
+    $this->post('/logout');
+
+    expect($link)->toContain("prova={$giorni}");
+
+    $this->get($link)->assertOk()->assertInertia(fn ($page) => $page->component('Abbonamento/Paga')
+        ->where('trialDays', $giorni)
+        ->where('checkoutUrl', fn ($url) => str_contains($url, "/paga/{$this->tenant->id}/checkout") && str_contains($url, "prova={$giorni}") && str_contains($url, 'signature=')));
+})->with([7, 14, 30]);
+
+test('il checkout del link manda a Stripe trial_period_days con la durata scelta, carta sempre', function (int $giorni) {
+    config(['services.stripe.secret' => 'sk_test_x']);
+    $sessioni = [];
+    app()->instance(\Stripe\StripeClient::class, stripeCheckoutFinto($sessioni));
+
+    $this->post($this->tenant->paymentLink($giorni, 'paga.checkout'), ['interval' => 'month'])
+        ->assertRedirect('https://checkout.stripe.com/c/finto');
+
+    expect($sessioni)->toHaveCount(1);
+    $p = $sessioni[0];
+    expect($p['mode'])->toBe('subscription')
+        ->and($p['subscription_data']['trial_period_days'])->toBe($giorni)
+        ->and($p['subscription_data']['trial_settings'])->toBe(['end_behavior' => ['missing_payment_method' => 'cancel']])
+        ->and($p['payment_method_collection'])->toBe('always')
+        ->and($p['success_url'])->toContain("/paga/{$this->tenant->id}/grazie")->toContain("prova={$giorni}")->toContain('session_id={CHECKOUT_SESSION_ID}')
+        ->and($p['cancel_url'])->toContain("prova={$giorni}");
+})->with([7, 14, 30]);
+
+test('i link vecchi senza ?prova restano com\'erano: prova standard di 30 giorni', function () {
+    config(['services.stripe.secret' => 'sk_test_x']);
+    $sessioni = [];
+    app()->instance(\Stripe\StripeClient::class, stripeCheckoutFinto($sessioni));
+
+    $vecchio = URL::signedRoute('paga', $this->tenant);
+    $this->get($vecchio)->assertOk()->assertInertia(fn ($page) => $page->where('trialDays', 30)
+        ->where('checkoutUrl', fn ($url) => ! str_contains($url, 'prova=')));
+
+    $this->post(URL::signedRoute('paga.checkout', $this->tenant), ['interval' => 'month'])->assertRedirect('https://checkout.stripe.com/c/finto');
+    expect($sessioni[0]['subscription_data']['trial_period_days'])->toBe(30)
+        ->and($sessioni[0]['success_url'])->not->toContain('prova=');
+});
+
+test('la durata nel link è coperta dalla firma: cambiarla dà 403', function () {
+    $link = $this->tenant->paymentLink(7);
+
+    $this->get($link)->assertOk();
+    $this->get(str_replace('prova=7', 'prova=30', $link))->assertForbidden();
+    $this->get(str_replace('prova=7', 'prova=365', $link))->assertForbidden();
+    $this->get(str_replace('prova=7&', '', $link))->assertForbidden();
+    $this->get("/paga/{$this->tenant->id}?prova=14")->assertForbidden();
+
+    $checkout = $this->tenant->paymentLink(7, 'paga.checkout');
+    $this->post(str_replace('prova=7', 'prova=90', $checkout), ['interval' => 'month'])->assertForbidden();
+    $this->get(str_replace('prova=7', 'prova=30', $this->tenant->paymentLink(7, 'paga.grazie')))->assertForbidden();
+});
+
+test('solo 7, 14 o 30: un valore diverso, anche firmato, non passa e vale la prova standard', function () {
+    foreach (['365', '0', '-5', '14.5', 'abc', ''] as $valore) {
+        expect(Tenant::provaScelta($valore))->toBeNull();
+    }
+    expect(Tenant::provaScelta(['14']))->toBeNull()
+        ->and(Tenant::provaScelta('14'))->toBe(14);
+
+    $firmato = URL::signedRoute('paga', ['tenant' => $this->tenant->id, 'prova' => 365]);
+    $this->get($firmato)->assertOk()->assertInertia(fn ($page) => $page->where('trialDays', 30));
+});
+
+test('con un costo di attivazione il link non dà prova, qualunque durata scelta', function () {
+    $this->tenant->forceFill(['setup_fee_cents' => 50000])->save();
+
+    $this->get($this->tenant->paymentLink(14))->assertOk()->assertInertia(fn ($page) => $page->where('trialDays', 0));
+});
+
+test('la pagina grazie mostra la prova con la durata del link e il prezzo', function () {
+    $this->tenant->forceFill(['stripe_subscription_id' => 'sub_p', 'subscription_status' => 'trialing', 'subscription_interval' => 'month', 'subscription_ends_at' => now()->addDays(14)])->save();
+
+    $this->get($this->tenant->paymentLink(14, 'paga.grazie') . '&session_id=cs_test')->assertOk()
+        ->assertInertia(fn ($page) => $page->component('Abbonamento/Grazie')
+            ->where('giorniProva', 14)->where('prezzoCents', 9900)->where('interval', 'month')
+            ->where('provaFino', now()->addDays(14)->format('d/m/Y')));
 });
