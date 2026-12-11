@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3'
 import { loadStripe, type StripeEmbeddedCheckout } from '@stripe/stripe-js'
 import axios from 'axios'
@@ -45,11 +45,53 @@ const form = useForm({
 
 const mostraPassword = ref(false)
 
-const submit = () => {
-  form.post(route('registrati'), {
-    onFinish: () => form.reset('password'),
-  })
+// Controlli nel browser, uguali a quelli del server, mostrati quando si esce dal campo:
+// l'errore arriva subito e non dopo l'invio. Il server resta l'unico che decide.
+type Campo = 'nome' | 'agenzia' | 'email' | 'telefono' | 'attivita' | 'sinistri' | 'password'
+const ordineCampi: Campo[] = ['nome', 'agenzia', 'email', 'telefono', 'attivita', 'sinistri', 'password']
+const regole: Record<Campo, (v: string) => string> = {
+  nome: (v) => (v.trim().length >= 2 ? '' : 'Scrivi nome e cognome.'),
+  agenzia: (v) => (v.trim() ? '' : "Scrivi il nome dell'agenzia o dello studio."),
+  email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : "Controlla l'email: manca qualcosa."),
+  telefono: (v) => (/^\+?[0-9 .\/-]{6,20}$/.test(v.trim()) ? '' : 'Scrivi un cellulare valido, ad esempio 333 123 4567.'),
+  attivita: (v) => (v ? '' : 'Scegli una delle opzioni.'),
+  sinistri: (v) => (v ? '' : 'Scegli una delle opzioni.'),
+  password: (v) => (v.length >= 8 ? '' : 'La password deve avere almeno 8 caratteri.'),
 }
+const toccati = reactive<Partial<Record<Campo, boolean>>>({})
+const erroreDi = (c: Campo) => form.errors[c] || (toccati[c] ? regole[c](form[c]) : '')
+const esci = (c: Campo) => { toccati[c] = true }
+const scrivi = (c: Campo) => { if (form.errors[c]) form.clearErrors(c) }
+const scegli = (c: 'attivita' | 'sinistri', v: string) => { form[c] = v; toccati[c] = true; scrivi(c) }
+
+const submit = () => {
+  ordineCampi.forEach((c) => { toccati[c] = true })
+  const primo = ordineCampi.find((c) => regole[c](form[c]))
+  if (primo) {
+    document.getElementById(primo)?.focus()
+    return
+  }
+  form
+    // Il server vuole l'email in minuscolo: il telefono spesso mette la maiuscola iniziale.
+    .transform((d) => ({ ...d, email: d.email.trim().toLowerCase() }))
+    .post(route('registrati'), {
+      onFinish: () => form.reset('password'),
+    })
+}
+
+// Pannello accanto al modulo: solo funzioni vere dell'app.
+const benefici = [
+  { titolo: 'Board per fasi, scadenze in vista', testo: 'Ogni sinistro nella sua fase, con il prossimo avviso sempre davanti.' },
+  { titolo: 'Clienti e periti aggiornati da soli', testo: 'Email e WhatsApp partono dalla pratica, anche con le automazioni.' },
+  { titolo: 'Documenti al sicuro', testo: 'Divisi per categoria dentro ogni pratica.' },
+  { titolo: 'Configurabile come lavorate voi', testo: 'Fasi, campi, categorie e automazioni li decide la tua agenzia.' },
+]
+const prossimiPassi = [
+  { titolo: "Crei l'account", testo: 'Adesso, in un minuto.' },
+  { titolo: 'Inserisci la carta', testo: 'Oggi paghi 0 €, il primo addebito tra 30 giorni.' },
+  { titolo: 'Un tecnico ti aiuta a impostarlo', testo: 'In videochiamata, sul tuo modo di lavorare.' },
+]
+const rassicurazioni = ['Nessun addebito per 30 giorni', 'Disdici con un clic', 'Assistenza in italiano', 'Prodotto Fusionsoft, Italia']
 
 const campo = (errore?: string) => [
   'w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition',
@@ -157,96 +199,180 @@ onBeforeUnmount(() => {
       <TornaAlSito />
     </header>
 
-    <div class="flex-1 flex flex-col items-center justify-center px-4 py-10">
+    <div class="flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-10">
     <div class="mb-6">
       <SinistroProLogo />
     </div>
 
     <!-- Passi -->
-    <ol v-if="!passoDemo" class="flex items-center gap-2 sm:gap-3 text-xs font-semibold mb-5">
-      <template v-for="(etichetta, i) in ['Account', 'Prova', 'Tecnico']" :key="etichetta">
-        <li v-if="i > 0" class="w-5 sm:w-8 h-px bg-gray-300"></li>
-        <li :class="i + 1 < numeroPasso ? 'text-emerald-700' : i + 1 === numeroPasso ? 'text-indigo-600' : 'text-gray-400'">
-          <span :class="['inline-flex w-5 h-5 items-center justify-center rounded-full mr-1.5', i + 1 < numeroPasso ? 'bg-emerald-100' : i + 1 === numeroPasso ? 'bg-indigo-600 text-white' : 'bg-gray-200']">{{ i + 1 < numeroPasso ? '✓' : i + 1 }}</span>{{ etichetta }}
+    <ol v-if="!passoDemo" class="flex items-center gap-2 sm:gap-3 text-xs font-semibold mb-6" aria-label="Passi della registrazione">
+      <template v-for="(etichetta, i) in ['I tuoi dati', 'Attiva la prova', 'Configurazione']" :key="etichetta">
+        <li v-if="i > 0" class="w-5 sm:w-8 h-px bg-gray-300" aria-hidden="true"></li>
+        <li :class="i + 1 < numeroPasso ? 'text-emerald-700' : i + 1 === numeroPasso ? 'text-indigo-600' : 'text-gray-400'" :aria-current="i + 1 === numeroPasso ? 'step' : undefined">
+          <span :class="['inline-flex w-5 h-5 items-center justify-center rounded-full', i + 1 < numeroPasso ? 'bg-emerald-100' : i + 1 === numeroPasso ? 'bg-indigo-600 text-white' : 'bg-gray-200']">{{ i + 1 < numeroPasso ? '✓' : i + 1 }}</span><span :class="['ml-1.5', i + 1 === numeroPasso ? '' : 'hidden sm:inline']">{{ etichetta }}</span>
         </li>
       </template>
     </ol>
 
-    <!-- Passo 1: account -->
-    <div v-if="!passoCarta && !passoTecnico && !passoDemo" class="w-full max-w-[400px] bg-white rounded-xl border border-gray-200 shadow-sm p-8">
-      <h1 class="text-xl font-bold text-gray-900">Prova SinistroPro gratis per 30 giorni</h1>
-      <p class="text-gray-500 text-sm mt-1">Poi 99 € al mese. Disdici quando vuoi, con un clic.</p>
+    <!-- Passo 1: i tuoi dati. Modulo a sinistra, perché provarlo a destra (sopra, compatto, da telefono) -->
+    <div v-if="!passoCarta && !passoTecnico && !passoDemo" class="w-full max-w-[1060px] grid gap-6 lg:gap-12 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] items-start">
 
-      <form @submit.prevent="submit" class="space-y-4 mt-6">
-        <div>
-          <label for="nome" class="field-label">Nome e cognome</label>
-          <input id="nome" v-model="form.nome" type="text" autocomplete="name" required autofocus placeholder="Mario Rossi" :class="campo(form.errors.nome)" />
-          <InputError :message="form.errors.nome" class="mt-1.5" />
-        </div>
+      <div class="order-2 lg:order-1 w-full max-w-[460px] mx-auto bg-white rounded-xl border border-gray-200 shadow-sm p-6 sm:p-8">
+        <h1 class="text-xl font-bold text-gray-900">Prova SinistroPro gratis per 30 giorni</h1>
+        <p class="text-gray-500 text-sm mt-1">Poi 99 € al mese IVA inclusa, per tutta l'agenzia. Disdici quando vuoi, con un clic.</p>
 
-        <div>
-          <label for="agenzia" class="field-label">Nome dell'agenzia o dello studio</label>
-          <input id="agenzia" v-model="form.agenzia" type="text" autocomplete="organization" required placeholder="Agenzia Rossi Assicurazioni" :class="campo(form.errors.agenzia)" />
-          <InputError :message="form.errors.agenzia" class="mt-1.5" />
-        </div>
-
-        <div>
-          <label for="email" class="field-label">Email</label>
-          <input id="email" v-model="form.email" type="email" autocomplete="username" required placeholder="mario@agenzia.it" :class="campo(form.errors.email)" />
-          <InputError :message="form.errors.email" class="mt-1.5" />
-        </div>
-
-        <div>
-          <label for="telefono" class="field-label">Cellulare</label>
-          <input id="telefono" v-model="form.telefono" type="tel" autocomplete="tel" required placeholder="333 123 4567" :class="campo(form.errors.telefono)" />
-          <InputError :message="form.errors.telefono" class="mt-1.5" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form @submit.prevent="submit" novalidate class="space-y-4 mt-6">
           <div>
-            <label for="attivita" class="field-label">Sei un</label>
-            <select id="attivita" v-model="form.attivita" required :class="[...campo(form.errors.attivita), 'bg-white']">
-              <option value="" disabled>Scegli…</option>
-              <option v-for="a in attivita" :key="a.value" :value="a.value">{{ a.label }}</option>
-            </select>
-            <InputError :message="form.errors.attivita" class="mt-1.5" />
+            <label for="nome" class="field-label">Nome e cognome</label>
+            <input id="nome" v-model="form.nome" type="text" name="name" autocomplete="name" autocapitalize="words" required autofocus placeholder="Mario Rossi"
+                   :class="campo(erroreDi('nome'))" :aria-invalid="!!erroreDi('nome')" @blur="esci('nome')" @input="scrivi('nome')" />
+            <InputError :message="erroreDi('nome')" class="mt-1.5" />
           </div>
-          <div>
-            <label for="sinistri" class="field-label">Sinistri al mese</label>
-            <select id="sinistri" v-model="form.sinistri" required :class="[...campo(form.errors.sinistri), 'bg-white']">
-              <option value="" disabled>Scegli…</option>
-              <option v-for="n in sinistri" :key="n" :value="n">{{ n }}</option>
-            </select>
-            <InputError :message="form.errors.sinistri" class="mt-1.5" />
-          </div>
-        </div>
 
-        <div>
-          <label for="password" class="field-label">Password</label>
-          <div class="relative">
-            <input id="password" v-model="form.password" :type="mostraPassword ? 'text' : 'password'" autocomplete="new-password" required minlength="8" placeholder="Almeno 8 caratteri" :class="[...campo(form.errors.password), 'pr-16']" />
-            <button type="button" @click="mostraPassword = !mostraPassword" class="absolute inset-y-0 right-0 px-3 text-xs font-medium text-gray-500 hover:text-gray-700">
-              {{ mostraPassword ? 'Nascondi' : 'Mostra' }}
+          <div>
+            <label for="agenzia" class="field-label">Nome dell'agenzia o dello studio</label>
+            <input id="agenzia" v-model="form.agenzia" type="text" name="organization" autocomplete="organization" required placeholder="Agenzia Rossi Assicurazioni"
+                   :class="campo(erroreDi('agenzia'))" :aria-invalid="!!erroreDi('agenzia')" @blur="esci('agenzia')" @input="scrivi('agenzia')" />
+            <InputError :message="erroreDi('agenzia')" class="mt-1.5" />
+          </div>
+
+          <div>
+            <label for="email" class="field-label">Email di lavoro</label>
+            <input id="email" v-model="form.email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="mario@agenzia.it"
+                   :class="campo(erroreDi('email'))" :aria-invalid="!!erroreDi('email')" @blur="esci('email')" @input="scrivi('email')" />
+            <InputError :message="erroreDi('email')" class="mt-1.5" />
+            <p v-if="form.errors.email && form.errors.email.includes('accedi')" class="text-sm mt-1">
+              <Link :href="route('login')" class="font-medium text-indigo-600 hover:text-indigo-700">Accedi</Link>
+              <span class="text-gray-400"> · </span>
+              <Link :href="route('password.request')" class="font-medium text-indigo-600 hover:text-indigo-700">Recupera la password</Link>
+            </p>
+          </div>
+
+          <div>
+            <label for="telefono" class="field-label">Cellulare</label>
+            <input id="telefono" v-model="form.telefono" type="tel" name="tel" inputmode="tel" autocomplete="tel" required placeholder="333 123 4567"
+                   aria-describedby="telefono-aiuto" :class="campo(erroreDi('telefono'))" :aria-invalid="!!erroreDi('telefono')" @blur="esci('telefono')" @input="scrivi('telefono')" />
+            <InputError :message="erroreDi('telefono')" class="mt-1.5" />
+            <p v-if="!erroreDi('telefono')" id="telefono-aiuto" class="text-xs text-gray-500 mt-1.5">Per aiutarti su WhatsApp se ti blocchi. Niente spam.</p>
+          </div>
+
+          <!-- Due domande da un clic: servono al tecnico per prepararti la configurazione -->
+          <fieldset>
+            <legend id="attivita" tabindex="-1" class="field-label">Sei un…</legend>
+            <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="attivita">
+              <button v-for="a in attivita" :key="a.value" type="button" role="radio" :aria-checked="form.attivita === a.value" @click="scegli('attivita', a.value)"
+                      :class="['scelta', form.attivita === a.value ? 'scelta-on' : '']">{{ a.label }}</button>
+            </div>
+            <InputError :message="erroreDi('attivita')" class="mt-1.5" />
+          </fieldset>
+
+          <fieldset>
+            <legend id="sinistri" tabindex="-1" class="field-label">Sinistri al mese, più o meno</legend>
+            <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="sinistri">
+              <button v-for="n in sinistri" :key="n" type="button" role="radio" :aria-checked="form.sinistri === n" @click="scegli('sinistri', n)"
+                      :class="['scelta', form.sinistri === n ? 'scelta-on' : '']">{{ n }}</button>
+            </div>
+            <InputError :message="erroreDi('sinistri')" class="mt-1.5" />
+          </fieldset>
+
+          <div>
+            <label for="password" class="field-label">Scegli una password</label>
+            <div class="relative">
+              <input id="password" v-model="form.password" :type="mostraPassword ? 'text' : 'password'" name="new-password" autocomplete="new-password" required minlength="8" placeholder="Almeno 8 caratteri"
+                     :class="[...campo(erroreDi('password')), 'pr-20']" :aria-invalid="!!erroreDi('password')" @blur="esci('password')" @input="scrivi('password')" />
+              <button type="button" @click="mostraPassword = !mostraPassword" :aria-pressed="mostraPassword" class="absolute inset-y-0 right-0 px-3 text-xs font-medium text-gray-500 hover:text-gray-700">
+                {{ mostraPassword ? 'Nascondi' : 'Mostra' }}
+              </button>
+            </div>
+            <InputError :message="erroreDi('password')" class="mt-1.5" />
+            <p v-if="!erroreDi('password')" :class="['text-xs mt-1.5', form.password.length >= 8 ? 'text-emerald-700' : 'text-gray-500']">
+              {{ form.password.length >= 8 ? '✓ Almeno 8 caratteri' : 'Almeno 8 caratteri' }}
+            </p>
+          </div>
+
+          <input v-model="form.sito" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+          <div class="pt-1">
+            <button type="submit" :disabled="form.processing" class="crea-btn w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-white text-[0.95rem] font-semibold transition-opacity disabled:opacity-60 disabled:cursor-not-allowed">
+              <svg v-if="form.processing" class="animate-spin h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+              </svg>
+              {{ form.processing ? 'Creazione in corso…' : 'Inizia la prova gratuita →' }}
             </button>
+            <p class="text-xs text-gray-500 text-center mt-2.5 leading-relaxed">
+              Nel prossimo passo inserisci la carta: oggi paghi 0 €, il primo addebito tra 30 giorni. Disdici quando vuoi.
+            </p>
           </div>
-          <InputError :message="form.errors.password" class="mt-1.5" />
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-gray-100 space-y-2 text-sm text-center">
+          <p class="text-gray-500">
+            Hai già un account?
+            <Link :href="route('login')" class="font-medium text-indigo-600 hover:text-indigo-700">Accedi</Link>
+          </p>
+          <p class="text-gray-500">
+            Preferisci vederlo prima?
+            <a href="https://sinistropro.it/demo/" class="font-medium text-indigo-600 hover:text-indigo-700">Prenota una demo di 20 minuti</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Perché provarlo: solo funzioni vere, niente numeri o loghi inventati -->
+      <aside class="order-1 lg:order-2 w-full max-w-[460px] lg:max-w-none mx-auto lg:pt-2">
+        <h2 class="text-[1.35rem] sm:text-2xl lg:text-[1.9rem] font-bold text-gray-900 leading-tight tracking-tight">
+          Smetti di rincorrere i sinistri.<br /> Inizia a gestirli.
+        </h2>
+
+        <ul class="mt-4 lg:mt-6 grid gap-2 lg:gap-4">
+          <li v-for="b in benefici" :key="b.titolo" class="flex gap-2.5 lg:gap-3">
+            <span class="spunta" aria-hidden="true">✓</span>
+            <div>
+              <p class="text-sm lg:text-[0.95rem] font-semibold text-gray-900">{{ b.titolo }}</p>
+              <p class="hidden lg:block text-sm text-gray-500 mt-0.5">{{ b.testo }}</p>
+            </div>
+          </li>
+        </ul>
+
+        <figure class="hidden lg:block mt-7 rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+          <img src="/images/app/board.webp" width="1450" height="860" alt="La Board di SinistroPro: le pratiche divise per fase, ognuna con il prossimo avviso" class="w-full h-auto" loading="lazy" decoding="async" />
+        </figure>
+
+        <div class="hidden lg:block mt-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Cosa succede adesso</p>
+          <ol class="mt-3 grid grid-cols-3 gap-4">
+            <li v-for="(p, i) in prossimiPassi" :key="p.titolo">
+              <span class="inline-flex w-6 h-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">{{ i + 1 }}</span>
+              <p class="text-sm font-semibold text-gray-900 mt-2">{{ p.titolo }}</p>
+              <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">{{ p.testo }}</p>
+            </li>
+          </ol>
         </div>
 
-        <input v-model="form.sito" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+        <ul class="hidden lg:flex flex-wrap gap-x-5 gap-y-2 mt-7 pt-5 border-t border-gray-200 text-xs text-gray-600">
+          <li v-for="r in rassicurazioni" :key="r" class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            {{ r }}
+          </li>
+        </ul>
+      </aside>
 
-        <button type="submit" :disabled="form.processing" class="crea-btn w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-white text-sm font-semibold transition-opacity disabled:opacity-60 disabled:cursor-not-allowed">
-          <svg v-if="form.processing" class="animate-spin h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
-          </svg>
-          {{ form.processing ? 'Creazione in corso…' : 'Continua' }}
-        </button>
-      </form>
-
-      <p class="text-sm text-gray-500 text-center mt-6">
-        Hai già un account?
-        <Link :href="route('login')" class="font-medium text-indigo-600 hover:text-indigo-700">Accedi</Link>
-      </p>
+      <!-- Da telefono: cosa succede e rassicurazioni sotto il modulo -->
+      <div class="order-3 lg:hidden w-full max-w-[460px] mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Cosa succede adesso</p>
+        <ol class="mt-3 space-y-3">
+          <li v-for="(p, i) in prossimiPassi" :key="p.titolo" class="flex gap-3">
+            <span class="flex-none inline-flex w-6 h-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">{{ i + 1 }}</span>
+            <p class="text-sm text-gray-700"><span class="font-semibold text-gray-900">{{ p.titolo }}.</span> {{ p.testo }}</p>
+          </li>
+        </ol>
+        <ul class="flex flex-wrap gap-x-4 gap-y-2 mt-5 pt-4 border-t border-gray-200 text-xs text-gray-600">
+          <li v-for="r in rassicurazioni" :key="r" class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            {{ r }}
+          </li>
+        </ul>
+      </div>
     </div>
 
     <!-- Passo 2: carta -->
@@ -352,5 +478,10 @@ onBeforeUnmount(() => {
 <style scoped>
 .crea-btn { background-color: #2563eb; } /* blu-600, come i pulsanti primari dell'app */
 .crea-btn:hover:not(:disabled) { background-color: #1d4ed8; }
+.scelta { padding: .45rem .8rem; border-radius: 9999px; border: 1px solid #d1d5db; background: #fff; color: #374151; font-size: .8125rem; font-weight: 500; line-height: 1.2; transition: background-color .15s, border-color .15s, color .15s; }
+.scelta:hover { border-color: #93c5fd; }
+.scelta:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.scelta-on, .scelta-on:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; font-weight: 600; }
+.spunta { flex: none; display: inline-flex; width: 1.25rem; height: 1.25rem; align-items: center; justify-content: center; border-radius: 9999px; background: #dbeafe; color: #1d4ed8; font-weight: 700; font-size: .7rem; margin-top: .1rem; }
 .rassicura { flex: none; display: inline-flex; width: 1.5rem; height: 1.5rem; align-items: center; justify-content: center; border-radius: 9999px; background: #dcfce7; color: #15803d; font-weight: 700; font-size: .8rem; margin-top: .1rem; }
 </style>
