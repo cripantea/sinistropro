@@ -2,7 +2,7 @@
    Valore vuoto = lo strumento non si carica. Dopo una modifica: ./deploy.sh */
 window.SP_TRACKING = {
   // Google Analytics 4: ID di misurazione dello stream web (es. 'G-XXXXXXXXXX'). Stesso stream di login.sinistropro.it.
-  GA4_ID: '',
+  GA4_ID: 'G-4N6321XTSS',
   // false = gtag.js si carica solo dopo il consenso (consigliato). true = Consent Mode v2 avanzato:
   // gtag.js parte subito con consenso negato e manda ping senza cookie.
   GA4_ADVANCED_CONSENT_MODE: false,
