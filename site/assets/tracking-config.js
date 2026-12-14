@@ -8,8 +8,8 @@ window.SP_TRACKING = {
   GA4_ADVANCED_CONSENT_MODE: false,
   // Umami (statistiche senza cookie): indirizzo dello script (es. '/stats.js' se Apache lo inoltra a Umami,
   // oppure 'https://fusionwa.com/stats.js') e ID del sito creato in Umami.
-  UMAMI_SRC: '',
-  UMAMI_WEBSITE_ID: '',
+  UMAMI_SRC: 'https://fusionwa.com/stats.js',
+  UMAMI_WEBSITE_ID: 'da9693a6-89fc-43e1-9df3-5174dbc17936',
   // Host su cui tracciare, separati da virgola (così le prove in locale non contano). Vuoto = tutti.
   UMAMI_DOMAINS: 'sinistropro.it,www.sinistropro.it',
   // Pixel Meta (Gestione eventi). Si carica solo dopo il consenso.
