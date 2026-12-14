@@ -89,7 +89,10 @@ class AbbonamentoController extends Controller
             // Prova attivata: evento per Meta (browser + server, stesso event_id).
             $eventId = "sp-prova-{$tenant->id}";
             MetaConversions::send($request, 'StartTrial', $eventId, $request->user(), ['value' => 0, 'currency' => 'EUR', 'predicted_ltv' => 297]);
-            $request->session()->flash('traccia', ['event' => 'StartTrial', 'eventID' => $eventId, 'params' => ['value' => 0, 'currency' => 'EUR', 'predicted_ltv' => 297]]);
+            $request->session()->flash('traccia', ['event' => 'StartTrial', 'eventID' => $eventId, 'params' => ['value' => 0, 'currency' => 'EUR', 'predicted_ltv' => 297], 'canonico' => 'trial_started',
+                // La prova parte inserendo la carta: i due eventi nascono insieme.
+                'anche' => [['event' => 'AddPaymentInfo', 'eventID' => "sp-carta-{$tenant->id}", 'params' => [], 'canonico' => 'card_added']],
+            ]);
 
             // Prima la call col tecnico (se c'è il calendario), poi il primo sinistro e i clienti: chi mette dentro i suoi dati resta.
             if (config('billing.onboarding_url') && $tenant->getSetting('registrazione_da_solo')) {
@@ -189,6 +192,8 @@ class AbbonamentoController extends Controller
         $inProva = $tenant->billingState() === 'prova';
         $interval = $tenant->subscription_interval === 'year' ? 'year' : 'month';
 
+        $stato = $tenant->billingState();
+
         return Inertia::render('Abbonamento/Grazie', [
             'tenantName'  => $tenant->name,
             'attivo'      => $tenant->hasAccess(),
@@ -196,6 +201,15 @@ class AbbonamentoController extends Controller
             'giorniProva' => $inProva ? (Tenant::provaScelta($request->query('prova')) ?? (int) config('billing.trial_days')) : null,
             'prezzoCents' => $tenant->priceCents($interval),
             'interval'    => $interval,
+            // Eventi di conversione per Umami, GA4 e pixel (solo nel browser, una volta per agenzia).
+            'traccia'     => match (true) {
+                ! $request->filled('session_id') => null,
+                $stato === 'prova'  => ['event' => 'StartTrial', 'eventID' => "sp-prova-{$tenant->id}", 'params' => ['value' => 0, 'currency' => 'EUR'], 'canonico' => 'trial_started',
+                    'anche' => [['event' => 'AddPaymentInfo', 'eventID' => "sp-carta-{$tenant->id}", 'params' => [], 'canonico' => 'card_added']]],
+                $stato === 'attivo' => ['event' => 'Purchase', 'eventID' => "sp-pagamento-{$tenant->id}", 'canonico' => 'payment_completed',
+                    'params' => ['value' => $tenant->priceCents($tenant->subscription_interval ?? 'month') / 100, 'currency' => 'EUR', 'transaction_id' => "sp-pagamento-{$tenant->id}"]],
+                default => null,
+            },
         ]);
     }
 

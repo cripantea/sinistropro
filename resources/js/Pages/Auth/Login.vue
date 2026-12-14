@@ -2,16 +2,20 @@
 import FusionsoftBadge from '@/Components/FusionsoftBadge.vue'
 import SinistroProLogo from '@/Components/SinistroProLogo.vue'
 import TornaAlSito from '@/Components/TornaAlSito.vue'
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
 import InputError from '@/Components/InputError.vue'
 import FusionLoginButtons from '@/Components/Fusion/FusionLoginButtons.vue'
+import { pageView } from '@/tracking'
 
 defineProps<{
   canResetPassword?: boolean
   status?: string
   fusion?: { enabled: boolean; google: boolean; legacy: boolean; error?: string | null }
 }>()
+
+// Solo la visita alla pagina di accesso (Umami senza cookie; GA4 e pixel solo se il consenso c'è già).
+onMounted(pageView)
 
 const form = useForm({
   email: '',

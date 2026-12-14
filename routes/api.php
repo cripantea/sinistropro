@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AllegatoController;
+use App\Http\Controllers\GrowthStatsController;
 use App\Http\Controllers\PraticaNotaController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\WhatsappWebhookController;
@@ -18,6 +19,9 @@ Route::match(['get', 'post'], '/whatsapp/webhook', [WhatsappWebhookController::c
 
 // Webhook Stripe (abbonamenti SinistroPro), autenticato dalla firma Stripe-Signature.
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('api.stripe.webhook');
+
+// Numeri aggregati della crescita per gli agenti (sola lettura, token in GROWTH_STATS_TOKEN).
+Route::get('/growth/stats', GrowthStatsController::class)->middleware('throttle:30,1')->name('api.growth.stats');
 
 Route::middleware('auth:sanctum')->group(function () {
     // Allegati: upload (legato alla pratica)

@@ -24,9 +24,16 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import PaginaPagamento from '@/Components/Abbonamento/PaginaPagamento.vue'
 import RiquadroProva from '@/Components/Abbonamento/RiquadroProva.vue'
+import { pageView, track, type TrackEvent } from '@/tracking'
 
-defineProps<{ tenantName: string; attivo: boolean; provaFino?: string | null; giorniProva?: number | null; prezzoCents: number; interval: 'month' | 'year' }>()
+const props = defineProps<{ tenantName: string; attivo: boolean; provaFino?: string | null; giorniProva?: number | null; prezzoCents: number; interval: 'month' | 'year'; traccia?: TrackEvent | null }>()
+
+onMounted(() => {
+  pageView()
+  if (props.traccia) track(props.traccia)
+})
 </script>

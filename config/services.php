@@ -77,6 +77,27 @@ return [
         'capi_token' => env('META_CAPI_TOKEN'),
     ],
 
+    // Google Analytics 4 (Consent Mode v2) sulle pagine pubbliche (login, registrazione, pagamento da link).
+    // Senza ID non carica nulla. Di norma gtag.js parte solo dopo il consenso ai cookie; con
+    // GA4_ADVANCED_CONSENT_MODE=1 parte subito con consenso negato (ping senza cookie).
+    'ga4' => [
+        'measurement_id'        => env('GA4_MEASUREMENT_ID'),
+        'advanced_consent_mode' => filter_var(env('GA4_ADVANCED_CONSENT_MODE', false), FILTER_VALIDATE_BOOL),
+    ],
+
+    // Umami (statistiche senza cookie, self-hosted): script e ID del sito. Senza ID non carica nulla.
+    // UMAMI_DOMAINS: host su cui tracciare (es. "login.sinistropro.it"), separati da virgola; vuoto = tutti.
+    'umami' => [
+        'script_url' => env('UMAMI_SCRIPT_URL'),
+        'website_id' => env('UMAMI_WEBSITE_ID'),
+        'domains'    => env('UMAMI_DOMAINS'),
+    ],
+
+    // Token degli agenti che leggono GET /api/growth/stats (solo numeri aggregati). Vuoto = endpoint spento.
+    'growth' => [
+        'stats_token' => env('GROWTH_STATS_TOKEN'),
+    ],
+
     // Registrazioni e prove verso Fusion CRM (endpoint webhook "SinistroPro – registrazioni e prove").
     'fusion_crm' => [
         'webhook_url'   => env('FUSION_CRM_WEBHOOK_URL'),
