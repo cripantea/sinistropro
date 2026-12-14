@@ -33,6 +33,7 @@ use App\Http\Controllers\Superadmin\AutomationController;
 use App\Http\Controllers\Superadmin\DocumentCategoryController;
 use App\Http\Controllers\Superadmin\FieldDictionaryController;
 use App\Http\Controllers\Superadmin\ModuleTemplateController;
+use App\Http\Controllers\Superadmin\ProvenienzaController;
 use App\Http\Controllers\Superadmin\SuperadminController;
 use App\Http\Controllers\Superadmin\TenantBillingController;
 use App\Http\Controllers\Superadmin\TenantController;
@@ -257,6 +258,7 @@ Route::middleware(['auth', 'superadmin'])->prefix('superadmin')->name('superadmi
     Route::get('/',            [SuperadminController::class, 'dashboard'])->name('dashboard');
     Route::post('/obiettivo',  [SuperadminController::class, 'obiettivo'])->name('obiettivo');
     Route::get('/audit-logs', [SuperadminController::class, 'auditLogs'])->name('audit-logs');
+    Route::get('/provenienza', ProvenienzaController::class)->name('provenienza');
     Route::get('/users',      [SuperadminController::class, 'users'])->name('users');
     Route::post('/users',    [SuperadminController::class, 'store'])->name('users.store');
     Route::patch('/users/{user}/toggle-active', [SuperadminController::class, 'toggleActive'])->name('users.toggle-active');

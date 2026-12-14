@@ -32,6 +32,7 @@ class Tenant extends Model
         'billing_details'                   => 'array',
         'free_until'                        => 'date',
         'setup_fee_paid_at'                 => 'datetime',
+        'first_paid_at'                     => 'datetime',
         'subscription_ends_at'              => 'datetime',
         'subscription_cancel_at_period_end' => 'boolean',
         'suspended_at'                      => 'datetime',

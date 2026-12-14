@@ -192,6 +192,8 @@ class StripeBilling
             'subscription_interval'             => $item->price->recurring->interval ?? $tenant->subscription_interval,
             'subscription_ends_at'              => $periodEnd ? Carbon::createFromTimestamp($periodEnd) : null,
             'subscription_cancel_at_period_end' => (bool) ($subscription->cancel_at_period_end ?? false) || ! empty($subscription->cancel_at),
+            // Primo passaggio a pagante (fine della prova o pagamento subito): serve a /api/growth/stats.
+            'first_paid_at'                     => $tenant->first_paid_at ?? ($subscription->status === 'active' ? now() : null),
         ])->save();
 
         if (! $hadAccess && $tenant->hasAccess()) {
