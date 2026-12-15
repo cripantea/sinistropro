@@ -106,3 +106,26 @@ test('nel sinistro si vedono anche le email dove il cliente è secondo destinata
     $this->cliente->update(['email' => 'Sinistri@agenzia.it']);
     expect($ids($this->pratica))->toBe([]);
 });
+
+test('amministratore di più condomini: nel sinistro solo le sue email che citano questo sinistro', function () {
+    $this->tenant->update(['settings' => [...$this->tenant->settings, 'numero_sinistro_campo' => 'numero_sinistro']]);
+    $this->cliente->update(['nome' => 'CONDOMINIO PRIMAVERA', 'email' => 'studio@ghisleni.it']);
+    $this->pratica->update(['custom_fields' => ['numero_sinistro' => '0840/99/000595']]);
+    Cliente::create(['tenant_id' => $this->tenant->id, 'nome' => 'CONDOMINIO AURORA', 'email' => 'Studio@Ghisleni.it']);
+    $id = $this->tenant->id;
+
+    $attese = [
+        emailRicevuta($id, 'studio@ghisleni.it', 'Sinistro 0840/99/000595 infiltrazione'),
+        emailRicevuta($id, 'studio@ghisleni.it', 'Documenti', ['body_text' => 'Vi mando i preventivi per il sx 000595.']),
+        emailRicevuta($id, 'studio@ghisleni.it', 'Cond. Primavera - perizia'),
+    ];
+    emailRicevuta($id, 'studio@ghisleni.it', 'Condominio Aurora - perizia');
+    emailRicevuta($id, 'studio@ghisleni.it', 'Sinistro 0840/99/000777');
+
+    $ids = fn () => collect($this->actingAs($this->admin)->getJson("/pratiche/{$this->pratica->id}/email")->assertOk()->json('messages'))->pluck('id')->sort()->values()->all();
+    expect($ids())->toBe(collect($attese)->pluck('id')->sort()->values()->all());
+
+    // Indirizzo solo suo: tornano tutte le email del cliente.
+    \App\Models\Cliente::where('nome', 'CONDOMINIO AURORA')->update(['email' => 'aurora@example.com']);
+    expect(count($ids()))->toBe(5);
+});

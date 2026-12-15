@@ -168,19 +168,36 @@ class EmailController extends Controller
         $pratica->loadMissing('cliente');
         $indirizzi = self::indirizziCliente($pratica);
         $numeri = collect([$pratica->numeroCompagnia()])->filter(fn ($n) => mb_strlen((string) $n) >= 5)->values();
+        // Indirizzo usato anche da altri clienti o in rubrica (es. l'amministratore di più condomini):
+        // da lì si prendono solo le email che citano questo sinistro (numero o nome del cliente).
+        $condivisi = self::indirizziCondivisi($pratica, $indirizzi);
+        $riferimenti = self::riferimentiSinistro($pratica, $numeri);
 
         $messaggi = EmailMessage::query()
             // Sempre e solo l'agenzia del sinistro (anche per il superadmin senza agenzia scelta).
             ->where('email_messages.tenant_id', $pratica->tenant_id)
-            ->where(function ($q) use ($pratica, $indirizzi, $numeri) {
+            ->where(function ($q) use ($pratica, $indirizzi, $numeri, $condivisi, $riferimenti) {
                 $q->where('pratica_id', $pratica->id);
                 // Il cliente può essere mittente, uno qualsiasi dei destinatari o in copia.
                 foreach ($indirizzi as $indirizzo) {
-                    $like = '%"'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $indirizzo).'"%';
-                    $q->orWhereHas('thread', fn ($t) => $t->whereRaw('lower(counterpart_email) = ?', [$indirizzo]))
+                    $like = '%"'.self::escapeLike($indirizzo).'"%';
+                    $delCliente = fn ($w) => $w->whereHas('thread', fn ($t) => $t->whereRaw('lower(counterpart_email) = ?', [$indirizzo]))
                         ->orWhereRaw('lower(email_messages.from_address) = ?', [$indirizzo])
                         ->orWhereRaw("lower(cast(email_messages.to_addresses as char)) like ? escape '!'", [$like])
                         ->orWhereRaw("lower(cast(email_messages.cc_addresses as char)) like ? escape '!'", [$like]);
+                    if (! in_array($indirizzo, $condivisi, true)) {
+                        $q->orWhere($delCliente);
+                    } elseif ($riferimenti['oggetto'] || $riferimenti['testo']) {
+                        $q->orWhere(fn ($w) => $w->where($delCliente)->where(function ($r) use ($riferimenti) {
+                            foreach ($riferimenti['oggetto'] as $t) {
+                                $r->orWhereRaw("lower(email_messages.subject) like ? escape '!'", ['%'.self::escapeLike($t).'%']);
+                            }
+                            foreach ($riferimenti['testo'] as $t) {
+                                $r->orWhereRaw("lower(email_messages.body_text) like ? escape '!'", ['%'.self::escapeLike($t).'%'])
+                                    ->orWhereRaw("lower(email_messages.body_html) like ? escape '!'", ['%'.self::escapeLike($t).'%']);
+                            }
+                        }));
+                    }
                 }
                 foreach ($numeri as $n) {
                     $q->orWhere('subject', 'like', '%'.$n.'%');
@@ -272,6 +289,47 @@ class EmailController extends Controller
         ])->filter(fn ($d) => filter_var($d['email'], FILTER_VALIDATE_EMAIL) && ! in_array(mb_strtolower($d['email']), $giaScelti, true))->values();
 
         return ['scelti' => $scelti, 'rubrica' => $rubrica];
+    }
+
+    /**
+     * Indirizzi del cliente che compaiono anche nella scheda di un altro cliente o in rubrica:
+     * di solito l'amministratore di condominio, che scrive per tutti i suoi condomini.
+     *
+     * @return array<int, string>
+     */
+    private static function indirizziCondivisi(Pratica $pratica, array $indirizzi): array
+    {
+        return collect($indirizzi)->filter(function ($indirizzo) use ($pratica) {
+            $like = '%'.self::escapeLike($indirizzo).'%';
+            $altroCliente = \App\Models\Cliente::acrossAllTenants()->where('tenant_id', $pratica->tenant_id)
+                ->where('id', '!=', $pratica->cliente_id)->whereRaw("lower(email) like ? escape '!'", [$like])->exists();
+
+            return $altroCliente || Contatto::acrossAllTenants()->where('tenant_id', $pratica->tenant_id)
+                ->whereRaw("lower(email) like ? escape '!'", [$like])->exists();
+        })->values()->all();
+    }
+
+    /**
+     * Come un'email può citare il sinistro: numero della compagnia (intero o l'ultima parte, es. 000595)
+     * nell'oggetto o nel testo, nome del cliente (anche senza "Condominio") nell'oggetto.
+     *
+     * @return array{oggetto: array<int, string>, testo: array<int, string>}
+     */
+    private static function riferimentiSinistro(Pratica $pratica, $numeri): array
+    {
+        $codici = collect($numeri)->flatMap(fn ($n) => [mb_strtolower($n), mb_strtolower((string) Str::afterLast($n, '/'))])
+            ->filter(fn ($n) => mb_strlen($n) >= 5)->unique()->values();
+
+        $nome = mb_strtolower(trim(preg_replace('/\s+/', ' ', (string) $pratica->cliente?->nome)));
+        $senzaPrefisso = trim(preg_replace('/^(condominio|cond\.?|supercondominio)\s+/u', '', $nome));
+        $nomi = collect([$nome, $senzaPrefisso])->filter(fn ($n) => mb_strlen($n) >= 5)->unique()->values();
+
+        return ['oggetto' => $codici->concat($nomi)->unique()->values()->all(), 'testo' => $codici->all()];
+    }
+
+    private static function escapeLike(string $testo): string
+    {
+        return str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $testo);
     }
 
     private static function indirizziCliente(Pratica $pratica): array
