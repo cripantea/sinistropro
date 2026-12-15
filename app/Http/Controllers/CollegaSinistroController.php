@@ -103,7 +103,7 @@ class CollegaSinistroController extends Controller
 
         $query = EmailMessage::acrossAllTenants()->where('email_messages.tenant_id', $pratica->tenant_id)
             ->whereNotIn('email_messages.id', $giaNelSinistro->all() ?: [0])
-            ->with(['pratica.cliente:id,nome', 'attachments:id,email_message_id,inline']);
+            ->with(['pratica.cliente:id,nome', 'attachments:id,email_message_id,is_inline']);
 
         if (mb_strlen($q) >= 2) {
             $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_strtolower($q)).'%';
@@ -135,7 +135,7 @@ class CollegaSinistroController extends Controller
             'oggetto' => $m->subject,
             'anteprima' => \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) ($m->body_text ?: $m->body_html)))), 140),
             'data' => $m->email_timestamp?->toIso8601String(),
-            'allegati' => $m->attachments->where('inline', false)->count(),
+            'allegati' => $m->attachments->where('is_inline', false)->count(),
             'sinistro' => $m->pratica ? self::sinistro($m->pratica) : null,
         ]);
 

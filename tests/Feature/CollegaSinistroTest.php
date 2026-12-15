@@ -50,13 +50,18 @@ function idsEmailSinistro($test, Pratica $p): array
 test('un\'email dell\'amministratore senza numero si collega a mano al sinistro, con le risposte, e si può spostare', function () {
     $senzaNumero = emailDa($this->tenant->id, 'studio@ghisleni.it', 'Preventivo infiltrazioni', ['message_id' => '<a1@ghisleni.it>']);
     $risposta = emailDa($this->tenant->id, 'studio@ghisleni.it', 'Re: Preventivo infiltrazioni', ['message_id' => '<a2@ghisleni.it>', 'in_reply_to' => '<a1@ghisleni.it>']);
+    // Con allegati (uno nel testo, uno vero): in "Aggiungi email" si conta solo quello vero.
+    foreach ([false, true] as $nelTesto) {
+        \App\Models\EmailAttachment::create(['tenant_id' => $this->tenant->id, 'email_message_id' => $senzaNumero->id, 'filename' => 'preventivo.pdf', 'mime_type' => 'application/pdf', 'size' => 10, 's3_key' => 'x/'.(int) $nelTesto, 'is_inline' => $nelTesto]);
+    }
     $this->actingAs($this->admin);
 
     // Prima non si vede (indirizzo di più condomini, non cita il sinistro); in "Aggiungi email" sì.
     expect(idsEmailSinistro($this, $this->primavera))->toBe([]);
     $this->getJson("/pratiche/{$this->primavera->id}/email/da-aggiungere")->assertOk()
         ->assertJsonPath('indirizzi', ['studio@ghisleni.it'])
-        ->assertJsonCount(2, 'email');
+        ->assertJsonCount(2, 'email')
+        ->assertJson(fn ($j) => $j->where('email', fn ($e) => collect($e)->firstWhere('id', $senzaNumero->id)['allegati'] === 1)->etc());
 
     $this->postJson("/email/messaggi/{$senzaNumero->id}/sinistro", ['pratica_id' => $this->primavera->id])->assertOk()
         ->assertJsonPath('sinistro.etichetta', '0840/99/000595 · CONDOMINIO PRIMAVERA')
