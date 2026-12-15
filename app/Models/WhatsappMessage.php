@@ -15,6 +15,7 @@ class WhatsappMessage extends Model
     protected $fillable = [
         'tenant_id',
         'whatsapp_conversation_id',
+        'pratica_id',
         'user_id',
         'direction',
         'source',
@@ -85,6 +86,12 @@ class WhatsappMessage extends Model
     {
         return in_array($this->media_type, self::MEDIA_APRIBILI, true) && $this->media_id
             ? route('whatsapp.media', ['message' => $this->id], false) : null;
+    }
+
+    /** Sinistro a cui è legato il messaggio (scritto dal sinistro, risposta, o collegato a mano). */
+    public function pratica(): BelongsTo
+    {
+        return $this->belongsTo(Pratica::class)->withoutGlobalScopes();
     }
 
     public function user(): BelongsTo

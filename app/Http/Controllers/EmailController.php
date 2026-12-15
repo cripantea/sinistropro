@@ -19,6 +19,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -83,7 +84,7 @@ class EmailController extends Controller
         $thread->update(['unread_count' => 0]);
 
         $messages = $thread->messages()
-            ->with('attachments')
+            ->with(['attachments', 'pratica.cliente:id,nome', 'pratica.currentStatus:id,is_closed'])
             ->orderBy('email_timestamp')
             ->get()
             ->map(fn (EmailMessage $m) => $this->messagePayload($m));
@@ -167,44 +168,7 @@ class EmailController extends Controller
     {
         $pratica->loadMissing('cliente');
         $indirizzi = self::indirizziCliente($pratica);
-        $numeri = collect([$pratica->numeroCompagnia()])->filter(fn ($n) => mb_strlen((string) $n) >= 5)->values();
-        // Indirizzo usato anche da altri clienti o in rubrica (es. l'amministratore di più condomini):
-        // da lì si prendono solo le email che citano questo sinistro (numero o nome del cliente).
-        $condivisi = self::indirizziCondivisi($pratica, $indirizzi);
-        $riferimenti = self::riferimentiSinistro($pratica, $numeri);
-
-        $messaggi = EmailMessage::query()
-            // Sempre e solo l'agenzia del sinistro (anche per il superadmin senza agenzia scelta).
-            ->where('email_messages.tenant_id', $pratica->tenant_id)
-            ->where(function ($q) use ($pratica, $indirizzi, $numeri, $condivisi, $riferimenti) {
-                $q->where('pratica_id', $pratica->id);
-                // Il cliente può essere mittente, uno qualsiasi dei destinatari o in copia.
-                foreach ($indirizzi as $indirizzo) {
-                    $like = '%"'.self::escapeLike($indirizzo).'"%';
-                    $delCliente = fn ($w) => $w->whereHas('thread', fn ($t) => $t->whereRaw('lower(counterpart_email) = ?', [$indirizzo]))
-                        ->orWhereRaw('lower(email_messages.from_address) = ?', [$indirizzo])
-                        ->orWhereRaw("lower(cast(email_messages.to_addresses as char)) like ? escape '!'", [$like])
-                        ->orWhereRaw("lower(cast(email_messages.cc_addresses as char)) like ? escape '!'", [$like]);
-                    if (! in_array($indirizzo, $condivisi, true)) {
-                        $q->orWhere($delCliente);
-                    } elseif ($riferimenti['oggetto'] || $riferimenti['testo']) {
-                        $q->orWhere(fn ($w) => $w->where($delCliente)->where(function ($r) use ($riferimenti) {
-                            foreach ($riferimenti['oggetto'] as $t) {
-                                $r->orWhereRaw("lower(email_messages.subject) like ? escape '!'", ['%'.self::escapeLike($t).'%']);
-                            }
-                            foreach ($riferimenti['testo'] as $t) {
-                                $r->orWhereRaw("lower(email_messages.body_text) like ? escape '!'", ['%'.self::escapeLike($t).'%'])
-                                    ->orWhereRaw("lower(email_messages.body_html) like ? escape '!'", ['%'.self::escapeLike($t).'%']);
-                            }
-                        }));
-                    }
-                }
-                foreach ($numeri as $n) {
-                    $q->orWhere('subject', 'like', '%'.$n.'%');
-                }
-            })
-            // Le email già legate a un altro sinistro restano lì.
-            ->where(fn ($q) => $q->whereNull('pratica_id')->orWhere('pratica_id', $pratica->id))
+        $messaggi = $this->queryPerPratica($pratica)
             ->with('attachments')
             ->orderByDesc('email_timestamp')
             ->limit(200)
@@ -289,6 +253,71 @@ class EmailController extends Controller
         ])->filter(fn ($d) => filter_var($d['email'], FILTER_VALIDATE_EMAIL) && ! in_array(mb_strtolower($d['email']), $giaScelti, true))->values();
 
         return ['scelti' => $scelti, 'rubrica' => $rubrica];
+    }
+
+    /** Id delle email che oggi si vedono nel sinistro (per proporre solo le altre in "Aggiungi email"). */
+    public function idsPerPratica(Pratica $pratica): array
+    {
+        return $this->queryPerPratica($pratica)->limit(1000)->pluck('email_messages.id')->all();
+    }
+
+    /** Indirizzi del cliente del sinistro (senza la casella dell'agenzia). */
+    public static function indirizziDelCliente(Pratica $pratica): array
+    {
+        return self::indirizziCliente($pratica->loadMissing('cliente'));
+    }
+
+    /**
+     * Email del sinistro: scritte dal sinistro o collegate (con le risposte), quelle con il cliente,
+     * quelle col numero nell'oggetto; mai quelle legate a un altro sinistro o tolte a mano da questo.
+     */
+    private function queryPerPratica(Pratica $pratica): \Illuminate\Database\Eloquent\Builder
+    {
+        $pratica->loadMissing('cliente');
+        $indirizzi = self::indirizziCliente($pratica);
+        $numeri = collect([$pratica->numeroCompagnia()])->filter(fn ($n) => mb_strlen((string) $n) >= 5)->values();
+        // Indirizzo usato anche da altri clienti o in rubrica (es. l'amministratore di più condomini):
+        // da lì si prendono solo le email che citano questo sinistro (numero o nome del cliente).
+        $condivisi = self::indirizziCondivisi($pratica, $indirizzi);
+        $riferimenti = self::riferimentiSinistro($pratica, $numeri);
+
+        return EmailMessage::query()
+            // Sempre e solo l'agenzia del sinistro (anche per il superadmin senza agenzia scelta).
+            ->where('email_messages.tenant_id', $pratica->tenant_id)
+            ->where(function ($q) use ($pratica, $indirizzi, $numeri, $condivisi, $riferimenti) {
+                $q->where('pratica_id', $pratica->id);
+                // Il cliente può essere mittente, uno qualsiasi dei destinatari o in copia.
+                foreach ($indirizzi as $indirizzo) {
+                    $like = '%"'.self::escapeLike($indirizzo).'"%';
+                    $delCliente = fn ($w) => $w->whereHas('thread', fn ($t) => $t->whereRaw('lower(counterpart_email) = ?', [$indirizzo]))
+                        ->orWhereRaw('lower(email_messages.from_address) = ?', [$indirizzo])
+                        ->orWhereRaw("lower(cast(email_messages.to_addresses as char)) like ? escape '!'", [$like])
+                        ->orWhereRaw("lower(cast(email_messages.cc_addresses as char)) like ? escape '!'", [$like]);
+                    if (! in_array($indirizzo, $condivisi, true)) {
+                        $q->orWhere($delCliente);
+                    } elseif ($riferimenti['oggetto'] || $riferimenti['testo']) {
+                        $q->orWhere(fn ($w) => $w->where($delCliente)->where(function ($r) use ($riferimenti) {
+                            foreach ($riferimenti['oggetto'] as $t) {
+                                $r->orWhereRaw("lower(email_messages.subject) like ? escape '!'", ['%'.self::escapeLike($t).'%']);
+                            }
+                            foreach ($riferimenti['testo'] as $t) {
+                                $r->orWhereRaw("lower(email_messages.body_text) like ? escape '!'", ['%'.self::escapeLike($t).'%'])
+                                    ->orWhereRaw("lower(email_messages.body_html) like ? escape '!'", ['%'.self::escapeLike($t).'%']);
+                            }
+                        }));
+                    }
+                }
+                foreach ($numeri as $n) {
+                    $q->orWhere('subject', 'like', '%'.$n.'%');
+                }
+            })
+            // Le email già legate a un altro sinistro restano lì.
+            ->where(fn ($q) => $q->whereNull('pratica_id')->orWhere('pratica_id', $pratica->id))
+            // Tolte a mano da questo sinistro: non ricompaiono.
+            ->whereNotExists(fn ($e) => $e->select(DB::raw(1))->from('email_messaggi_esclusi')
+                ->whereColumn('email_messaggi_esclusi.email_message_id', 'email_messages.id')
+                ->where('email_messaggi_esclusi.pratica_id', $pratica->id));
+
     }
 
     /**
@@ -562,6 +591,8 @@ class EmailController extends Controller
             'bodyText' => $m->body_html ? null : $m->body_text,
             'status' => $m->status,
             'praticaId' => $m->pratica_id,
+            // Nella Posta: a quale sinistro è collegata (solo se caricato, per non fare una query per email).
+            'sinistro' => $m->relationLoaded('pratica') && $m->pratica ? CollegaSinistroController::sinistro($m->pratica) : null,
             'createdAt' => $m->email_timestamp?->toIso8601String(),
             'attachments' => $m->attachments->map(fn (EmailAttachment $a) => $a->toPayload()),
         ];

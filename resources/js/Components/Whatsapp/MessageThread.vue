@@ -86,10 +86,17 @@
                 :class="conMedia(m) ? 'px-2 pt-1' : ''">{{ m.body }}</p>
 
               <div class="flex items-center justify-end gap-1 mt-1" :class="conMedia(m) ? 'px-2 pb-1' : ''">
+                <span v-if="mostraSinistro" class="mr-auto pr-2 text-[10px] font-medium truncate max-w-[12rem]"
+                  :class="m.praticaId && m.praticaId === praticaFissa ? 'text-emerald-700' : (m.praticaId ? 'text-amber-700' : 'text-gray-400')"
+                  :title="etichettaSinistro(m.praticaId)">📁 {{ etichettaSinistro(m.praticaId) }}</span>
                 <span v-if="m.userName && m.direction === 'outbound'" class="text-[10px] text-gray-500">{{ m.userName }} ·</span>
                 <span v-if="m.source === 'echo'" class="text-[10px] text-gray-500 italic">inviato da telefono</span>
                 <span class="text-[10px] text-gray-400">{{ ora(m.createdAt) }}</span>
                 <StatusTicks v-if="m.direction === 'outbound'" :status="m.status" />
+                <template v-if="spostabili && praticaFissa">
+                  <button v-if="m.praticaId !== praticaFissa" type="button" class="ml-1 text-[10px] font-semibold text-[#075E54] hover:underline" title="Questo messaggio riguarda questo sinistro" @click="$emit('sposta', m.id, praticaFissa)">Metti qui</button>
+                  <button v-else type="button" class="ml-1 text-[10px] text-gray-400 hover:text-gray-700 hover:underline" title="Non riguarda questo sinistro: resta nella chat completa" @click="$emit('sposta', m.id, null)">Togli</button>
+                </template>
                 <button type="button" title="Elimina da SinistroPro" class="ml-1 text-[10px] text-gray-400 hover:text-red-600 hover:underline" @click="elimina(m)">Elimina</button>
               </div>
             </div>
@@ -103,6 +110,13 @@
       </p>
       <template v-else>
         <p v-if="sendError" class="px-3 pt-2 text-xs text-red-600 bg-[#f0f0f0] shrink-0">{{ sendError }}</p>
+        <div v-if="sceltaNecessaria" class="flex items-center gap-2 px-3 pt-2 bg-[#f0f0f0] shrink-0 text-xs">
+          <label for="sinistro-messaggio" class="text-gray-600 shrink-0">Per il sinistro</label>
+          <select id="sinistro-messaggio" v-model="sceltaSinistro" class="flex-1 min-w-0 text-xs rounded-lg border-gray-300 py-1" :class="!sceltaSinistro ? 'border-amber-400' : ''">
+            <option :value="null">Scegli… (questo numero ha {{ sinistri?.length }} sinistri)</option>
+            <option v-for="x in sinistri ?? []" :key="x.id" :value="x.id">{{ x.etichetta }}{{ x.chiuso ? ' (chiuso)' : '' }}</option>
+          </select>
+        </div>
         <div v-if="templates" class="flex items-center gap-2 px-3 pt-2 bg-[#f0f0f0] shrink-0 text-xs">
           <button type="button" class="rounded-full px-2.5 py-0.5 border" :class="modo === 'testo' ? 'bg-white border-gray-300 font-semibold' : 'border-transparent text-gray-500'" @click="modo = 'testo'">Testo libero</button>
           <button type="button" class="rounded-full px-2.5 py-0.5 border" :class="modo === 'template' ? 'bg-white border-gray-300 font-semibold' : 'border-transparent text-gray-500'" @click="modo = 'template'">Template</button>
@@ -119,6 +133,7 @@
               <input v-for="(_, i) in valori" :key="i" v-model="valori[i]" type="text" class="w-full text-sm rounded-lg border-gray-300" :placeholder="`Variabile {{${i + 1}}}`" />
               <p class="text-sm bg-white rounded-lg px-3 py-2 whitespace-pre-line text-gray-700">{{ anteprimaTemplate }}</p>
             </template>
+            <p v-if="templateScelto && mancaSinistro" class="text-xs text-amber-700">Scegli sopra per quale sinistro è: nome e numero si compilano da soli.</p>
             <div class="flex justify-end">
               <button type="submit" :disabled="!templatePronto || sending" class="px-4 py-1.5 rounded-lg text-sm font-semibold"
                 :class="templatePronto && !sending ? 'bg-[#25D366] text-white hover:bg-[#20bf59]' : 'bg-gray-300 text-gray-400 cursor-not-allowed'">
@@ -161,6 +176,7 @@ import StatusTicks from './StatusTicks.vue'
 import AnteprimaFoto from '@/Components/AnteprimaFoto.vue'
 import { estensione, giorno, nuovoGiorno, ora } from '@/chat'
 import type { ConversationSummary } from './ConversationList.vue'
+import type { SinistroBreve } from '@/Components/Email/CollegaSinistro.vue'
 
 export interface Message {
   id: number
@@ -174,6 +190,7 @@ export interface Message {
   status: string
   userName: string | null
   createdAt: string
+  praticaId?: number | null
 }
 
 const props = defineProps<{
@@ -186,12 +203,37 @@ const props = defineProps<{
   /** null/undefined = non noto (chat senza template) */
   finestraAperta?: boolean | null
   templates?: TemplateChat[] | null
+  /** Sinistri che usano questo numero */
+  sinistri?: SinistroBreve[] | null
+  /** Nel sinistro: i messaggi partono per questo sinistro */
+  praticaFissa?: number | null
+  /** Etichetta del sinistro su ogni messaggio */
+  mostraSinistro?: boolean
+  /** "Metti qui" / "Togli" sui messaggi (pannello del sinistro) */
+  spostabili?: boolean
 }>()
 
-export interface TemplateChat { id: number; name: string; body: string; variableCount: number; valori: string[] }
-export interface InvioChat { body?: string; templateId?: number; params?: string[] }
+export interface TemplateChat {
+  id: number; name: string; body: string; variableCount: number; valori: string[]
+  /** Usa dati del sinistro (nome, numero…): con più sinistri sullo stesso numero va scelto quale */
+  usaSinistro?: boolean
+  valoriPerSinistro?: Record<string, string[]>
+}
+export interface InvioChat { body?: string; templateId?: number; params?: string[]; praticaId?: number | null }
 
-const emit = defineEmits<{ send: [payload: InvioChat]; deleted: [messageId: number] }>()
+const emit = defineEmits<{ send: [payload: InvioChat]; deleted: [messageId: number]; sposta: [messageId: number, praticaId: number | null] }>()
+
+// Stesso numero per più sinistri: si sceglie per quale è il messaggio (nel sinistro è già fissato).
+const sceltaSinistro = ref<number | null>(null)
+const sceltaNecessaria = computed(() => !props.praticaFissa && (props.sinistri?.length ?? 0) > 1)
+const praticaEffettiva = computed<number | null>(() =>
+  props.praticaFissa ?? sceltaSinistro.value ?? (props.sinistri?.length === 1 ? props.sinistri[0].id : null))
+const mancaSinistro = computed(() => sceltaNecessaria.value && !sceltaSinistro.value && !!templateScelto.value?.usaSinistro)
+function etichettaSinistro(id?: number | null): string {
+  if (!id) return 'Senza sinistro'
+  return props.sinistri?.find((x) => x.id === id)?.numero ?? `Sinistro #${id}`
+}
+watch(() => props.conversation?.id, () => { sceltaSinistro.value = null })
 
 async function elimina(m: Message) {
   if (!window.confirm('Eliminare questo messaggio da SinistroPro? Chi l\'ha ricevuto su WhatsApp lo tiene comunque.')) return
@@ -207,15 +249,19 @@ const modo = ref<'testo' | 'template'>('testo')
 const templateId = ref<number | null>(null)
 const valori = ref<string[]>([])
 const templateScelto = computed(() => props.templates?.find((t) => t.id === templateId.value) ?? null)
-const templatePronto = computed(() => !!templateScelto.value && valori.value.every((v) => v.trim() !== ''))
+const templatePronto = computed(() => !!templateScelto.value && !mancaSinistro.value && valori.value.every((v) => v.trim() !== ''))
 const anteprimaTemplate = computed(() => templateScelto.value?.body.replace(/\{\{(\d+)\}\}/g, (m, n) => valori.value[Number(n) - 1]?.trim() || m) ?? '')
 function preparaValori() {
   const t = templateScelto.value
-  valori.value = t ? Array.from({ length: t.variableCount }, (_, i) => t.valori[i] ?? '') : []
+  const id = praticaEffettiva.value
+  const base = (id && t?.valoriPerSinistro?.[String(id)]) || t?.valori || []
+  valori.value = t ? Array.from({ length: t.variableCount }, (_, i) => base[i] ?? '') : []
 }
+// Cambiando sinistro si ricompilano nome e numero.
+watch(sceltaSinistro, () => { if (templateScelto.value) preparaValori() })
 function inviaTemplate() {
   if (!templatePronto.value || props.sending || !templateScelto.value) return
-  emit('send', { templateId: templateScelto.value.id, params: valori.value.map((v) => v.trim()) })
+  emit('send', { templateId: templateScelto.value.id, params: valori.value.map((v) => v.trim()), praticaId: praticaEffettiva.value })
   templateId.value = null
   valori.value = []
 }
@@ -241,7 +287,7 @@ const scrollEl = ref<HTMLElement | null>(null)
 function submit() {
   const body = draft.value.trim()
   if (!body || props.sending) return
-  emit('send', { body })
+  emit('send', { body, praticaId: praticaEffettiva.value })
   draft.value = ''
 }
 

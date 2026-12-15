@@ -17,13 +17,28 @@
       </Link>
     </div>
 
+    <!-- Numero usato da più sinistri: qui solo i messaggi di questo -->
+    <div v-if="loaded && condiviso" class="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2 bg-amber-50 border-b border-amber-100 text-xs text-amber-900">
+      <span>
+        Questo numero è usato anche in {{ sinistri.length - 1 }} {{ sinistri.length - 1 === 1 ? 'altro sinistro' : 'altri sinistri' }}.
+        <template v-if="!tuttaLaChat">Vedi solo i messaggi di questo sinistro<template v-if="nascosti"> ({{ nascosti }} nascosti)</template>.</template>
+        <template v-else>Vedi tutta la chat: con «Metti qui» sposti un messaggio in questo sinistro.</template>
+      </span>
+      <button type="button" class="font-semibold underline ml-auto" @click="tuttaLaChat = !tuttaLaChat">{{ tuttaLaChat ? 'Solo questo sinistro' : 'Mostra tutta la chat' }}</button>
+    </div>
+
     <!-- Chat -->
-    <div v-else-if="loaded" class="h-[520px]">
+    <div v-if="loaded && phoneNumber" class="h-[520px]">
       <MessageThread
         :finestra-aperta="finestraAperta"
         :templates="templatesChat"
         :conversation="conversation"
-        :messages="messages"
+        :sinistri="sinistri"
+        :pratica-fissa="praticaId"
+        :mostra-sinistro="condiviso && tuttaLaChat"
+        :spostabili="condiviso"
+        @sposta="sposta"
+        :messages="visibili"
         :loading="messagesLoading"
         :sending="sending"
         :send-error="sendError"
@@ -33,7 +48,7 @@
       />
     </div>
 
-    <div v-else class="p-6 flex justify-center">
+    <div v-if="!loaded" class="p-6 flex justify-center">
       <svg class="animate-spin w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
@@ -43,7 +58,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
+import type { SinistroBreve } from '@/Components/Email/CollegaSinistro.vue'
 import axios from 'axios'
 import { Link, usePage } from '@inertiajs/vue3'
 import { useEcho } from '@laravel/echo-vue'
@@ -56,6 +72,23 @@ import type { ConversationSummary } from './ConversationList.vue'
 import type { PageProps } from '@/types'
 
 const props = defineProps<{ praticaId: number }>()
+
+const sinistri = ref<SinistroBreve[]>([])
+const condiviso = computed(() => sinistri.value.length > 1)
+const tuttaLaChat = ref(false)
+// Numero di più sinistri: di base solo i messaggi di questo (gli altri con «Mostra tutta la chat»).
+const visibili = computed(() => !condiviso.value || tuttaLaChat.value ? messages.value : messages.value.filter((m) => m.praticaId === props.praticaId))
+const nascosti = computed(() => messages.value.length - visibili.value.length)
+
+async function sposta(id: number, praticaId: number | null) {
+  try {
+    await axios.post(route('whatsapp.messaggi.sinistro', id), { pratica_id: praticaId })
+    const m = messages.value.find((x) => x.id === id)
+    if (m) m.praticaId = praticaId
+  } catch {
+    sendError.value = 'Non sono riuscito a spostare il messaggio, riprova.'
+  }
+}
 
 const page = usePage<PageProps>()
 const tenantId = page.props.auth.user.tenant_id
@@ -76,12 +109,13 @@ async function load() {
   clienteId.value = data.clienteId ?? null
   sessionConnected.value = data.sessionConnected
   conversation.value = data.conversation
+  sinistri.value = data.sinistri ?? []
   loaded.value = true
 
   if (conversation.value) {
     messagesLoading.value = true
     try {
-      const res = await axios.get(route('whatsapp.conversations.messages', conversation.value.id))
+      const res = await axios.get(route('whatsapp.conversations.messages', conversation.value.id), { params: { pratica_id: props.praticaId } })
       messages.value = res.data.messages
       finestraAperta.value = res.data.finestraAperta ?? null
       templatesChat.value = res.data.templates ?? null
@@ -97,7 +131,7 @@ async function sendMessage(payload: InvioChat) {
   sending.value = true
   sendError.value = null
   try {
-    const { data } = await axios.post(route('whatsapp.conversations.store', conversation.value.id), { body: payload.body, template_id: payload.templateId, params: payload.params })
+    const { data } = await axios.post(route('whatsapp.conversations.store', conversation.value.id), { body: payload.body, template_id: payload.templateId, params: payload.params, pratica_id: props.praticaId })
     messages.value.push(data.message)
     if (data.errore) sendError.value = `Non inviato: ${data.errore}`
   } catch (e: any) {

@@ -44,6 +44,12 @@ class EmailMessage extends Model
         return $this->belongsTo(EmailThread::class, 'email_thread_id');
     }
 
+    /** Sinistro a cui è legato il messaggio (scritto dal sinistro, risposta, o collegato a mano). */
+    public function pratica(): BelongsTo
+    {
+        return $this->belongsTo(Pratica::class)->withoutGlobalScopes();
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

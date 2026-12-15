@@ -65,6 +65,7 @@ class WhatsappInvio
         $messaggio = $conversazione->messages()->create([
             'tenant_id' => $tenantId,
             'user_id' => $userId,
+            'pratica_id' => $praticaId,
             'direction' => 'outbound',
             'source' => 'api',
             'body' => $testo,

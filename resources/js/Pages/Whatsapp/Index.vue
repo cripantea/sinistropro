@@ -34,6 +34,8 @@
             :finestra-aperta="finestraAperta"
         :templates="templatesChat"
         :conversation="selectedConversation"
+            :sinistri="sinistriChat"
+            :mostra-sinistro="sinistriChat.length > 1"
             :messages="messages"
             :loading="messagesLoading"
             :sending="sending"
@@ -97,9 +99,12 @@ import ConversationList from '@/Components/Whatsapp/ConversationList.vue'
 import type { ConversationSummary } from '@/Components/Whatsapp/ConversationList.vue'
 import MessageThread from '@/Components/Whatsapp/MessageThread.vue'
 import type { Message, InvioChat, TemplateChat } from '@/Components/Whatsapp/MessageThread.vue'
+import type { SinistroBreve } from '@/Components/Email/CollegaSinistro.vue'
 
 const finestraAperta = ref<boolean | null>(null)
 const templatesChat = ref<TemplateChat[] | null>(null)
+// Sinistri che usano il numero della chat aperta (più di uno: si sceglie per quale è il messaggio).
+const sinistriChat = ref<SinistroBreve[]>([])
 import EmbeddedSignupButton from '@/Components/Whatsapp/EmbeddedSignupButton.vue'
 import type { PageProps } from '@/types'
 
@@ -145,6 +150,7 @@ async function loadConversations() {
 }
 
 async function selectConversation(id: number) {
+  sinistriChat.value = []
   selectedConversationId.value = id
   messagesLoading.value = true
   const conv = conversations.value.find((c) => c.id === id)
@@ -154,6 +160,7 @@ async function selectConversation(id: number) {
     messages.value = data.messages
       finestraAperta.value = data.finestraAperta ?? null
       templatesChat.value = data.templates ?? null
+      sinistriChat.value = data.sinistri ?? []
   } finally {
     messagesLoading.value = false
   }
@@ -165,7 +172,7 @@ async function sendMessage(payload: InvioChat) {
   sending.value = true
   sendError.value = null
   try {
-    const { data } = await axios.post(route('whatsapp.conversations.store', selectedConversationId.value), { body: payload.body, template_id: payload.templateId, params: payload.params })
+    const { data } = await axios.post(route('whatsapp.conversations.store', selectedConversationId.value), { body: payload.body, template_id: payload.templateId, params: payload.params, pratica_id: payload.praticaId ?? null })
     messages.value.push(data.message)
     if (data.errore) sendError.value = `Non inviato: ${data.errore}`
     const conv = conversations.value.find((c) => c.id === selectedConversationId.value)

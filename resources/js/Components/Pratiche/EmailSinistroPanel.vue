@@ -6,7 +6,10 @@
         Corrispondenza email
         <span v-if="messaggi.length" class="text-indigo-200 font-normal">· {{ messaggi.length }}</span>
       </span>
-      <button v-if="caricato && configurata && !scrivendo" type="button" @click="apriNuova" class="text-xs font-semibold bg-white text-indigo-700 rounded-lg px-3 py-1.5 hover:bg-indigo-50">+ Scrivi email</button>
+      <span class="flex items-center gap-2">
+        <button v-if="caricato && !aggiungendo" type="button" @click="aggiungendo = true; scrivendo = false" class="text-xs font-semibold text-white border border-white/50 rounded-lg px-3 py-1.5 hover:bg-white/10">+ Aggiungi email</button>
+        <button v-if="caricato && configurata && !scrivendo" type="button" @click="apriNuova" class="text-xs font-semibold bg-white text-indigo-700 rounded-lg px-3 py-1.5 hover:bg-indigo-50">+ Scrivi email</button>
+      </span>
     </div>
 
     <div v-if="!caricato" class="p-6 flex justify-center">
@@ -14,6 +17,9 @@
     </div>
 
     <template v-else>
+      <!-- Email della casella da mettere in questo sinistro -->
+      <AggiungiEmailSinistro v-if="aggiungendo" :pratica-id="praticaId" @chiudi="aggiungendo = false" @aggiunte="aggiungendo = false; carica()" />
+
       <!-- Nuova email dal sinistro -->
       <form v-if="scrivendo" @submit.prevent="invia" class="p-4 space-y-3 border-b border-gray-100 bg-gray-50/60">
         <div>
@@ -47,8 +53,10 @@
 
       <p v-if="!configurata" class="px-5 pt-4 text-xs text-gray-500">Nessuna casella email collegata: le email si vedono qui, ma per scriverne serve collegare la casella in Impostazioni → Casella email.</p>
 
+      <p v-if="erroreLista" class="px-5 pt-3 text-xs text-red-600">{{ erroreLista }}</p>
+
       <p v-if="!messaggi.length" class="p-6 text-sm text-gray-400 italic text-center">
-        Nessuna email per questo sinistro. Qui compaiono quelle scritte dal sinistro (con le risposte), quelle inviate dalle automazioni, quelle con il cliente e quelle che citano il numero del sinistro nell'oggetto.
+        Nessuna email per questo sinistro. Qui compaiono quelle scritte dal sinistro (con le risposte), quelle inviate dalle automazioni, quelle con il cliente e quelle che citano il numero del sinistro nell'oggetto. Le altre si aggiungono con «+ Aggiungi email».
       </p>
 
       <ul v-else class="divide-y divide-gray-100 max-h-[560px] overflow-y-auto">
@@ -79,7 +87,8 @@
             <div class="mt-3 flex gap-3 text-xs">
               <button v-if="configurata" type="button" @click="rispondi(m)" class="text-indigo-600 font-semibold hover:underline">Rispondi</button>
               <Link :href="route('email.index')" class="text-gray-500 hover:underline">Apri in Email</Link>
-              <button type="button" @click="elimina(m)" class="ml-auto text-red-600 hover:underline">Elimina</button>
+              <button v-if="m.id > 0" type="button" @click="togli(m)" class="ml-auto text-gray-500 hover:underline" title="Resta nella casella, non si vede più in questo sinistro">Togli dal sinistro</button>
+              <button type="button" @click="elimina(m)" class="text-red-600 hover:underline" :class="m.id > 0 ? '' : 'ml-auto'">Elimina</button>
             </div>
           </div>
         </li>
@@ -95,6 +104,7 @@ import { Link } from '@inertiajs/vue3'
 import AllegatiEmail from '@/Components/Email/AllegatiEmail.vue'
 import { accodaFile } from '@/allegatiEmail'
 import SceltaFirma from '@/Components/Email/SceltaFirma.vue'
+import AggiungiEmailSinistro from '@/Components/Pratiche/AggiungiEmailSinistro.vue'
 import type { StatoFirme } from '@/Components/Email/GestioneFirme.vue'
 import type { EmailMessageItem } from '@/Components/Email/EmailThread.vue'
 
@@ -127,6 +137,20 @@ async function carica() {
   caricato.value = true
 }
 onMounted(carica)
+
+const aggiungendo = ref(false)
+const erroreLista = ref<string | null>(null)
+
+async function togli(m: EmailMessageItem) {
+  erroreLista.value = null
+  try {
+    await axios.delete(route('email.messaggi.sinistro.destroy', m.id), { data: { pratica_id: props.praticaId } })
+    messaggi.value = messaggi.value.filter((x) => x.id !== m.id)
+    aperto.value = null
+  } catch {
+    erroreLista.value = 'Non sono riuscito a toglierla dal sinistro, riprova.'
+  }
+}
 
 async function elimina(m: EmailMessageItem) {
   if (!window.confirm('Eliminare questa email da SinistroPro? Chi l\'ha ricevuta la tiene comunque.')) return

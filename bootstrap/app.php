@@ -34,7 +34,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // API, e "abort" nelle chiamate dell'app (axios): errore in JSON col messaggio leggibile
+        // (prima arrivava una pagina HTML e a schermo restava solo "Invio non riuscito"). La validazione resta com'era.
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*'),
+            fn (Request $request, \Throwable $e) => $request->is('api/*')
+                || ($e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface && $request->expectsJson() && ! $request->header('X-Inertia')),
         );
     })->create();

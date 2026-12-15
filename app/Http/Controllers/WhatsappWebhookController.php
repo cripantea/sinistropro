@@ -146,6 +146,8 @@ class WhatsappWebhookController extends Controller
         $whatsappMessage = WhatsappMessage::create([
             'tenant_id' => $session->tenant_id,
             'whatsapp_conversation_id' => $conversation->id,
+            // Numero con più sinistri: va a quello del messaggio citato o dell'ultimo scambio.
+            'pratica_id' => \App\Support\SinistriDelNumero::praticaPerMessaggio($conversation, $message['context']['id'] ?? null),
             'direction' => 'inbound',
             'source' => 'api',
             ...WhatsappMessage::mediaAttributes($message),
@@ -180,6 +182,7 @@ class WhatsappWebhookController extends Controller
                 'mediaMime' => $whatsappMessage->media_mime_type,
                 'mediaFilename' => $whatsappMessage->media_filename,
                 'status' => $whatsappMessage->status,
+                'praticaId' => $whatsappMessage->pratica_id,
                 'createdAt' => ($whatsappMessage->wa_timestamp ?? $whatsappMessage->created_at)?->toIso8601String(),
             ],
         ]);
@@ -370,6 +373,8 @@ class WhatsappWebhookController extends Controller
         $whatsappMessage = WhatsappMessage::create([
             'tenant_id' => $session->tenant_id,
             'whatsapp_conversation_id' => $conversation->id,
+            // Numero con più sinistri: va a quello del messaggio citato o dell'ultimo scambio.
+            'pratica_id' => \App\Support\SinistriDelNumero::praticaPerMessaggio($conversation, $message['context']['id'] ?? null),
             'direction' => 'outbound',
             'source' => 'echo',
             ...WhatsappMessage::mediaAttributes($message),
@@ -405,6 +410,7 @@ class WhatsappWebhookController extends Controller
                 'mediaMime' => $whatsappMessage->media_mime_type,
                 'mediaFilename' => $whatsappMessage->media_filename,
                 'status' => $whatsappMessage->status,
+                'praticaId' => $whatsappMessage->pratica_id,
                 'createdAt' => ($whatsappMessage->wa_timestamp ?? $whatsappMessage->created_at)?->toIso8601String(),
             ],
         ]);

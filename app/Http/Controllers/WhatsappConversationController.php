@@ -8,7 +8,7 @@ use App\Models\WhatsappTemplate;
 use App\Models\Pratica;
 use App\Models\WhatsappConversation;
 use App\Models\WhatsappSession;
-use App\Support\NumeroWhatsapp;
+use App\Support\SinistriDelNumero;
 use App\Support\TenantContext;
 use App\Services\WhatsappCloudApiClient;
 use Illuminate\Http\JsonResponse;
@@ -17,8 +17,6 @@ use Illuminate\Http\Request;
 class WhatsappConversationController extends Controller
 {
     /** Stesse convenzioni di nome campo usate nel resto dell'app (Automazioni, mockup wa.me). */
-    private const PHONE_KEYS = ['telefono', 'tel', 'phone', 'cellulare', 'mobile', 'numero_tel'];
-
     private const NAME_KEYS = ['nome', 'cliente', 'contraente', 'assicurato', 'nominativo'];
 
     public function __construct(private WhatsappCloudApiClient $client) {}
@@ -38,8 +36,7 @@ class WhatsappConversationController extends Controller
         $fields = $pratica->custom_fields ?? [];
         // Numero: prima un campo telefono del sinistro, poi il telefono del cliente
         // (le automazioni scrivono al cliente: prima qui risultava "nessun numero").
-        $phoneNumber = $this->extractDigits($fields, self::PHONE_KEYS)
-            ?? NumeroWhatsapp::normalizza($pratica->cliente?->telefono);
+        $phoneNumber = SinistriDelNumero::numeroDelSinistro($pratica);
 
         $session = WhatsappSession::where('tenant_id', $tenantId)->first();
         $sessionConnected = $session?->status === 'active';
@@ -69,6 +66,8 @@ class WhatsappConversationController extends Controller
             'phoneNumber' => $phoneNumber,
             'sessionConnected' => $sessionConnected,
             'conversation' => $this->conversationPayload($conversation),
+            // Più sinistri sullo stesso numero: nel sinistro si vedono solo i messaggi suoi.
+            'sinistri' => SinistriDelNumero::per($tenantId, $phoneNumber)->map(fn ($p) => CollegaSinistroController::sinistro($p))->values(),
         ]);
     }
 
@@ -92,27 +91,6 @@ class WhatsappConversationController extends Controller
         return null;
     }
 
-    private function extractDigits(array $fields, array $keys): ?string
-    {
-        $value = $this->extractValue($fields, $keys);
-        if ($value === null) {
-            return null;
-        }
-        $digits = preg_replace('/\D/', '', $value);
-        if ($digits === '') {
-            return null;
-        }
-
-        // I numeri italiani vengono spesso inseriti senza prefisso internazionale
-        // (es. 3331234567), mentre WhatsApp usa sempre il formato internazionale
-        // (393331234567): senza normalizzare, il numero non combacerebbe mai.
-        if (strlen($digits) <= 10 && ! str_starts_with($digits, '39')) {
-            $digits = '39'.$digits;
-        }
-
-        return $digits;
-    }
-
     public function index(): JsonResponse
     {
         $tenantId = TenantContext::id();
@@ -125,7 +103,7 @@ class WhatsappConversationController extends Controller
         return response()->json(['conversations' => $conversations]);
     }
 
-    public function messages(WhatsappConversation $conversation): JsonResponse
+    public function messages(Request $request, WhatsappConversation $conversation): JsonResponse
     {
         abort_unless(self::puoVedere($conversation), 403);
 
@@ -139,14 +117,37 @@ class WhatsappConversationController extends Controller
             ->get()
             ->map(fn ($m) => $this->messagePayload($m));
 
-        return response()->json(['messages' => $messages] + $this->perScrivere($conversation));
+        $sinistri = SinistriDelNumero::per((int) $conversation->tenant_id, $conversation->phone_number);
+        $scelta = $request->filled('pratica_id') ? $sinistri->firstWhere('id', $request->integer('pratica_id')) : null;
+
+        return response()->json([
+            'messages' => $messages,
+            'sinistri' => $sinistri->map(fn ($p) => CollegaSinistroController::sinistro($p))->values(),
+        ] + $this->perScrivere($conversation, $sinistri, $scelta));
+    }
+
+    /** Sinistro "ovvio" della chat: quello scelto, l'unico del numero, o (numero senza sinistri) quello ricordato. */
+    private static function sinistroPredefinito(WhatsappConversation $conversation, $sinistri, ?Pratica $scelta): ?Pratica
+    {
+        if ($scelta) {
+            return $scelta;
+        }
+        if ($sinistri->count() === 1) {
+            return $sinistri->first();
+        }
+
+        return $sinistri->isEmpty() && $conversation->pratica_id ? Pratica::find($conversation->pratica_id) : null;
     }
 
     /** Finestra di 24 ore e template approvati (già compilati coi dati del sinistro, se la chat ne ha uno). */
-    private function perScrivere(WhatsappConversation $conversation): array
+    private function perScrivere(WhatsappConversation $conversation, $sinistri, ?Pratica $scelta): array
     {
-        $pratica = $conversation->pratica_id ? Pratica::find($conversation->pratica_id) : null;
+        $pratica = self::sinistroPredefinito($conversation, $sinistri, $scelta);
         $planner = app(AutomationPlanner::class);
+        $compila = fn (WhatsappTemplate $t, ?Pratica $p) => array_map(
+            fn ($codice) => $p && $codice !== '' ? trim($planner->compilePratica($codice, $p, $p->cliente?->nome)) : '',
+            $t->parametri(),
+        );
 
         return [
             'finestraAperta' => WhatsappInvio::finestraAperta($conversation),
@@ -156,10 +157,13 @@ class WhatsappConversationController extends Controller
                     'name' => $t->name,
                     'body' => $t->body,
                     'variableCount' => $t->variable_count,
-                    'valori' => array_map(
-                        fn ($codice) => $pratica && $codice !== '' ? trim($planner->compilePratica($codice, $pratica, $pratica->cliente?->nome)) : '',
-                        $t->parametri(),
-                    ),
+                    'valori' => $compila($t, $pratica),
+                    // Il template usa dati del sinistro (nome, numero…): con più sinistri va scelto quale.
+                    'usaSinistro' => collect($t->parametri())->contains(fn ($c) => $c !== ''),
+                    // Numero con più sinistri: valori già pronti per ognuno, si cambia scegliendo il sinistro.
+                    'valoriPerSinistro' => $sinistri->count() > 1
+                        ? $sinistri->mapWithKeys(fn (Pratica $p) => [$p->id => $compila($t, $p)])->all()
+                        : (object) [],
                 ])->values(),
         ];
     }
@@ -174,6 +178,7 @@ class WhatsappConversationController extends Controller
             'template_id' => ['nullable', 'integer'],
             'params' => ['nullable', 'array', 'max:20'],
             'params.*' => ['nullable', 'string', 'max:500'],
+            'pratica_id' => ['nullable', 'integer'],
         ]);
 
         $session = WhatsappSession::where('tenant_id', $authed->tenant_id)->where('status', 'active')->first();
@@ -189,8 +194,24 @@ class WhatsappConversationController extends Controller
             }
         }
 
+        // A quale sinistro va il messaggio: quello scelto (deve usare questo numero), altrimenti quello ovvio.
+        $sinistri = SinistriDelNumero::per((int) $authed->tenant_id, $conversation->phone_number);
+        if (! empty($data['pratica_id'])) {
+            $pratica = $sinistri->firstWhere('id', (int) $data['pratica_id'])
+                ?? Pratica::where('tenant_id', $authed->tenant_id)->find((int) $data['pratica_id']);
+            abort_unless($pratica, 422, 'Sinistro non trovato.');
+        } else {
+            $pratica = self::sinistroPredefinito($conversation, $sinistri, null);
+            if (! $pratica && $sinistri->count() > 1 && $template && collect($template->parametri())->contains(fn ($c) => $c !== '')) {
+                return response()->json(['message' => 'Questo numero ha più sinistri: scegli per quale sinistro è il messaggio.'], 422);
+            }
+        }
+        if ($pratica && $conversation->pratica_id !== $pratica->id) {
+            $conversation->update(['pratica_id' => $pratica->id]);
+        }
+
         $esito = app(WhatsappInvio::class)->invia(
-            $authed->tenant_id, $conversation->phone_number, (string) ($data['body'] ?? ''), $template, $params ?? [], $conversation->pratica_id, $authed->id,
+            $authed->tenant_id, $conversation->phone_number, (string) ($data['body'] ?? ''), $template, $params ?? [], $pratica?->id, $authed->id,
         );
 
         return response()->json([
@@ -223,6 +244,7 @@ class WhatsappConversationController extends Controller
                 'mediaMime' => $m->media_mime_type,
                 'mediaFilename' => $m->media_filename,
             'status' => $m->status,
+            'praticaId' => $m->pratica_id,
             'userName' => $m->user?->name,
             'createdAt' => ($m->wa_timestamp ?? $m->created_at)?->toIso8601String(),
         ];

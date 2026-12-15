@@ -58,6 +58,11 @@
               </div>
             </header>
 
+            <!-- Sinistro a cui è collegata (o si collega da qui) -->
+            <div class="px-4 pt-2.5">
+              <CollegaSinistro :message-id="m.id" :sinistro="m.sinistro ?? null" @cambiato="(s) => { m.sinistro = s; m.praticaId = s?.id ?? null }" />
+            </div>
+
             <!-- Testo -->
             <div class="px-4 py-3">
               <div v-if="m.bodyHtml" class="email-body text-sm text-gray-800 leading-relaxed break-words" v-html="m.bodyHtml" />
@@ -132,6 +137,8 @@
 </template>
 
 <script setup lang="ts">
+import CollegaSinistro from '@/Components/Email/CollegaSinistro.vue'
+import type { SinistroBreve } from '@/Components/Email/CollegaSinistro.vue'
 import { nextTick, ref, watch } from 'vue'
 import AllegatiEmail from '@/Components/Email/AllegatiEmail.vue'
 import SceltaFirma from '@/Components/Email/SceltaFirma.vue'
@@ -166,6 +173,9 @@ export interface EmailMessageItem {
   attachments: EmailMessageAttachment[]
   /** true quando il corpo non è stato inviato via realtime (email troppo grande) */
   truncated?: boolean
+  praticaId?: number | null
+  /** Sinistro a cui è collegata (nella Posta) */
+  sinistro?: SinistroBreve | null
 }
 
 const props = defineProps<{

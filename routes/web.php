@@ -155,6 +155,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/whatsapp/conversations/{conversation}/messages', [WhatsappConversationController::class, 'messages'])->name('whatsapp.conversations.messages');
     Route::post('/whatsapp/conversations/{conversation}/messages', [WhatsappConversationController::class, 'store'])->name('whatsapp.conversations.store');
     Route::delete('/whatsapp/messaggi/{id}', [\App\Http\Controllers\EliminaMessaggiController::class, 'whatsapp'])->whereNumber('id')->name('whatsapp.messaggi.destroy');
+    Route::post('/whatsapp/messaggi/{id}/sinistro', [\App\Http\Controllers\CollegaSinistroController::class, 'collegaWhatsapp'])->whereNumber('id')->name('whatsapp.messaggi.sinistro');
 });
 
 // --- Email ---
@@ -168,6 +169,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/email/automatiche/{id}', [\App\Http\Controllers\EliminaMessaggiController::class, 'emailAutomatica'])->whereNumber('id')->name('email.automatiche.destroy');
     Route::post('/email/compose', [EmailController::class, 'compose'])->name('email.compose');
     Route::get('/pratiche/{pratica}/email', [EmailController::class, 'perPratica'])->name('pratiche.email');
+    Route::get('/pratiche/{pratica}/email/da-aggiungere', [\App\Http\Controllers\CollegaSinistroController::class, 'emailDaAggiungere'])->name('pratiche.email.da-aggiungere');
+    Route::get('/sinistri/cerca', [\App\Http\Controllers\CollegaSinistroController::class, 'cerca'])->middleware('throttle:120,1')->name('sinistri.cerca');
+    Route::post('/email/messaggi/{id}/sinistro', [\App\Http\Controllers\CollegaSinistroController::class, 'collegaEmail'])->whereNumber('id')->name('email.messaggi.sinistro');
+    Route::delete('/email/messaggi/{id}/sinistro', [\App\Http\Controllers\CollegaSinistroController::class, 'scollegaEmail'])->whereNumber('id')->name('email.messaggi.sinistro.destroy');
     Route::post('/email/firme', [\App\Http\Controllers\FirmaEmailController::class, 'store'])->name('email.firme.store');
     Route::put('/email/firme/{firma}', [\App\Http\Controllers\FirmaEmailController::class, 'update'])->name('email.firme.update');
     Route::delete('/email/firme/{firma}', [\App\Http\Controllers\FirmaEmailController::class, 'destroy'])->name('email.firme.destroy');
