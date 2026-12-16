@@ -9,6 +9,7 @@ use App\Models\Tenant;
 use App\Models\TenantStatus;
 use App\Models\User;
 use App\Services\PdfUnicoService;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use setasign\Fpdi\Fpdi;
 
@@ -138,4 +139,20 @@ test('con molti allegati l\'indice va su più pagine e i numeri di pagina restan
         ->and($righe[44]['pagina'])->toBe(2 + $scheda + 45)
         ->and(pagineDi(file_get_contents($dir.'/out.pdf')))->toBe(2 + $scheda + 45);
     PdfUnicoService::pulisciCartella($dir);
+});
+
+test('"Scarica Pacchetto PDF" dà il PDF unico; se fallisce, la sola scheda e l\'errore nel log', function () {
+    ($this->allega)('a.pdf', pdfFinto(2, 'A'));
+    ($this->allega)('b.jpg', immagineFinta('jpg', 300, 300));
+    $nome = 'attachment; filename=sinistro-'.$this->pratica->id.'-'.now()->format('Y-m-d').'.pdf';
+
+    $r = $this->get("/pratiche/{$this->pratica->id}/export-pdf")->assertOk()->assertHeader('content-disposition', $nome);
+    expect(pagineDi(file_get_contents($r->baseResponse->getFile()->getPathname())))->toBe(5); // indice + scheda + 2 + 1
+
+    // Il PDF unico si rompe: esce comunque la scheda.
+    $this->mock(PdfUnicoService::class, fn ($m) => $m->shouldReceive('scaricaAllegati')->andThrow(new RuntimeException('S3 giù')));
+    Log::spy();
+    $r = $this->get("/pratiche/{$this->pratica->id}/export-pdf")->assertOk()->assertHeader('content-disposition', $nome);
+    expect(pagineDi($r->getContent()))->toBe(1);
+    Log::shouldHaveReceived('error')->withArgs(fn ($msg, $ctx) => str_contains($msg, 'PDF unico non generato') && $ctx['errore'] === 'S3 giù');
 });
