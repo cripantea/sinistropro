@@ -407,6 +407,9 @@
             <span class="text-xs text-gray-400">{{ allegatiList.length }} file totali</span>
             <a v-if="allegatiList.length" :href="route('pratiche.allegati.zip', pratica.id)"
               class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 border border-indigo-200 rounded-lg px-2.5 py-1 hover:bg-indigo-50">Scarica tutti (ZIP)</a>
+            <a v-if="allegatiList.length" :href="route('pratiche.pdf-unico', pratica.id)"
+              title="Indice, scheda del sinistro e tutti gli allegati in un solo PDF (è anche dentro lo ZIP)"
+              class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 border border-indigo-200 rounded-lg px-2.5 py-1 hover:bg-indigo-50">Scarica PDF unico</a>
           </div>
         </div>
 

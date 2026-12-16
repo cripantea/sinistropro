@@ -28,20 +28,26 @@ class PdfExportController extends Controller
             'allegati',
         ]);
 
-        $pdf = Pdf::loadView('pdf.pratica', self::datiVista($pratica))
-            ->setPaper('a4', 'portrait')
-            ->setOptions([
-                'defaultFont'   => 'DejaVu Sans',
-                'isRemoteEnabled' => false,
-                'isHtml5ParserEnabled' => true,
-                'dpi'           => 150,
-            ]);
+        $pdf = self::schedaPdf($pratica);
 
         // Nel nome file il numero sinistro dell'agenzia (se impostato), altrimenti l'id.
         $numero = preg_replace('/[^A-Za-z0-9._-]+/', '-', ltrim($pratica->numero, '#'));
         $filename = sprintf('sinistro-%s-%s.pdf', trim($numero, '-') ?: $pratica->id, now()->format('Y-m-d'));
 
         return $pdf->download($filename);
+    }
+
+    /** Scheda del sinistro (A4): usata qui e come prima parte del "PDF unico" (PdfUnicoService). */
+    public static function schedaPdf(Pratica $pratica): \Barryvdh\DomPDF\PDF
+    {
+        return Pdf::loadView('pdf.pratica', self::datiVista($pratica))
+            ->setPaper('a4', 'portrait')
+            ->setOptions([
+                'defaultFont' => 'DejaVu Sans',
+                'isRemoteEnabled' => false,
+                'isHtml5ParserEnabled' => true,
+                'dpi' => 150,
+            ]);
     }
 
     /** Dati per la vista; la riga del liquidatore solo per le agenzie che l'hanno chiesta (config/agenzie.php). */
@@ -51,11 +57,11 @@ class PdfExportController extends Controller
         $id = $pratica->contatti['liquidatore'] ?? null;
 
         return [
-            'pratica'           => $pratica,
-            'dataSinistro'      => self::dataSinistro($pratica),
-            'persona'           => self::persona($pratica),
+            'pratica' => $pratica,
+            'dataSinistro' => self::dataSinistro($pratica),
+            'persona' => self::persona($pratica),
             'mostraLiquidatore' => $mostra,
-            'liquidatore'       => $mostra && $id
+            'liquidatore' => $mostra && $id
                 ? Contatto::withoutGlobalScopes()->where('tenant_id', $pratica->tenant_id)->find($id)
                 : null,
         ];
