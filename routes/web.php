@@ -105,6 +105,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/pratiche/{pratica}/export-pdf', PdfExportController::class)->name('pratiche.export-pdf');
     // Tutti gli allegati del sinistro in uno ZIP
     Route::get('/pratiche/{pratica}/allegati/zip', \App\Http\Controllers\AllegatiZipController::class)->name('pratiche.allegati.zip');
+    // Scheda + tutti gli allegati in un solo PDF con indice (è anche dentro lo ZIP)
+    Route::get('/pratiche/{pratica}/pdf-unico', \App\Http\Controllers\PdfUnicoController::class)->name('pratiche.pdf-unico');
 
     // Ispezioni (sopralluoghi) — crea/aggiorna ispezione + aggiorna stato pratica
     Route::post('/pratiche/{pratica}/ispezioni', [IspezioneController::class, 'store'])->name('ispezioni.store');
