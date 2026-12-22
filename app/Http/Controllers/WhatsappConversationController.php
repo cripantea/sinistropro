@@ -8,6 +8,7 @@ use App\Models\WhatsappTemplate;
 use App\Models\Pratica;
 use App\Models\WhatsappConversation;
 use App\Models\WhatsappSession;
+use App\Support\NumeroWhatsapp;
 use App\Support\SinistriDelNumero;
 use App\Support\TenantContext;
 use App\Services\WhatsappCloudApiClient;
@@ -94,13 +95,88 @@ class WhatsappConversationController extends Controller
     public function index(): JsonResponse
     {
         $tenantId = TenantContext::id();
+        $nomi = self::rubrica((int) $tenantId);
 
         $conversations = WhatsappConversation::where('tenant_id', $tenantId)
             ->orderByRaw('last_message_at IS NULL, last_message_at DESC')
             ->get()
-            ->map(fn (WhatsappConversation $c) => $this->conversationPayload($c));
+            ->map(fn (WhatsappConversation $c) => $this->conversationPayload($c, $nomi[$c->phone_number] ?? null));
 
         return response()->json(['conversations' => $conversations]);
+    }
+
+    /**
+     * Numeri salvati dell'agenzia → nome, come la rubrica di WhatsApp: prima i clienti, poi i contatti.
+     *
+     * @return array<string, string>
+     */
+    private static function rubrica(int $tenantId): array
+    {
+        $nomi = [];
+        foreach ([\App\Models\Contatto::class, \App\Models\Cliente::class] as $modello) {
+            $modello::acrossAllTenants()->where('tenant_id', $tenantId)->whereNotNull('telefono')->where('telefono', '!=', '')
+                ->toBase()->select('nome', 'telefono')->orderBy('id')
+                ->each(function ($r) use (&$nomi) {
+                    if (($n = NumeroWhatsapp::normalizza($r->telefono)) && trim((string) $r->nome) !== '') {
+                        $nomi[$n] = trim($r->nome);
+                    }
+                }, 2000);
+        }
+
+        return $nomi;
+    }
+
+    /** Ricerca per "Cerca o inizia una nuova chat": clienti e contatti con quel nome o numero. */
+    public function cerca(Request $request): JsonResponse
+    {
+        $tenantId = (int) TenantContext::id();
+        $q = trim((string) $request->query('q', ''));
+        if (mb_strlen($q) < 2) {
+            return response()->json(['risultati' => []]);
+        }
+        $cifre = preg_replace('/\D/', '', $q);
+        // Il numero si cerca senza prefisso: "3896542866" trova anche "+39 389 654 2866".
+        $cifre = strlen($cifre) > 10 && str_starts_with($cifre, '39') ? substr($cifre, 2) : $cifre;
+
+        $risultati = collect();
+        foreach (['cliente' => \App\Models\Cliente::class, 'contatto' => \App\Models\Contatto::class] as $tipo => $modello) {
+            $modello::acrossAllTenants()->where('tenant_id', $tenantId)->whereNotNull('telefono')->where('telefono', '!=', '')
+                ->where(function ($w) use ($q, $cifre) {
+                    $w->where('nome', 'like', '%'.addcslashes($q, '%_\\').'%');
+                    if (strlen($cifre) >= 4) {
+                        // Telefono salvato con spazi o trattini: confronto sulle sole cifre.
+                        $w->orWhereRaw("REPLACE(REPLACE(REPLACE(REPLACE(telefono, ' ', ''), '-', ''), '.', ''), '/', '') LIKE ?", ['%'.$cifre.'%']);
+                    }
+                })
+                ->orderBy('nome')->limit(15)->get(['id', 'nome', 'telefono'])
+                ->each(function ($r) use ($tipo, &$risultati) {
+                    if ($n = NumeroWhatsapp::normalizza($r->telefono)) {
+                        $risultati->push(['tipo' => $tipo, 'nome' => $r->nome, 'telefono' => $n]);
+                    }
+                });
+        }
+
+        return response()->json(['risultati' => $risultati->unique('telefono')->take(20)->values()]);
+    }
+
+    /** Apre (o ritrova) la chat con un numero, anche mai scritto prima: come "Nuova chat" di WhatsApp. */
+    public function apri(Request $request): JsonResponse
+    {
+        $tenantId = (int) TenantContext::id();
+        abort_unless($tenantId > 0, 403);
+        $data = $request->validate(['telefono' => ['required', 'string', 'max:30'], 'nome' => ['nullable', 'string', 'max:255']]);
+        $numero = NumeroWhatsapp::normalizza($data['telefono']);
+        if (! $numero || strlen($numero) > 15) {
+            return response()->json(['message' => 'Numero non valido: scrivilo con il prefisso, es. 389 654 2866 o +41 79 123 4567.'], 422);
+        }
+
+        $nome = trim((string) ($data['nome'] ?? '')) ?: (self::rubrica($tenantId)[$numero] ?? null);
+        $conversation = WhatsappConversation::firstOrCreate(
+            ['tenant_id' => $tenantId, 'phone_number' => $numero],
+            ['contact_name' => $nome],
+        );
+
+        return response()->json(['conversation' => $this->conversationPayload($conversation, $nome)]);
     }
 
     public function messages(Request $request, WhatsappConversation $conversation): JsonResponse
@@ -220,12 +296,13 @@ class WhatsappConversationController extends Controller
         ]);
     }
 
-    private function conversationPayload(WhatsappConversation $c): array
+    private function conversationPayload(WhatsappConversation $c, ?string $nomeRubrica = null): array
     {
         return [
             'id' => $c->id,
             'phoneNumber' => $c->phone_number,
-            'contactName' => $c->contact_name,
+            // Nome salvato in SinistroPro (cliente/contatto) prima del nome profilo WhatsApp, come sul telefono.
+            'contactName' => $nomeRubrica ?? $c->contact_name,
             'lastMessagePreview' => $c->last_message_preview,
             'lastMessageAt' => $c->last_message_at?->toIso8601String(),
             'unreadCount' => $c->unread_count,

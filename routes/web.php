@@ -154,6 +154,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/whatsapp/embedded-signup', [WhatsappEmbeddedSignupController::class, 'sync'])->name('whatsapp.embedded-signup.sync');
 
     Route::get('/whatsapp/conversations', [WhatsappConversationController::class, 'index'])->name('whatsapp.conversations.index');
+    Route::get('/whatsapp/cerca', [WhatsappConversationController::class, 'cerca'])->middleware('throttle:120,1')->name('whatsapp.cerca');
+    Route::post('/whatsapp/conversations', [WhatsappConversationController::class, 'apri'])->middleware('throttle:60,1')->name('whatsapp.conversations.apri');
     Route::get('/whatsapp/conversations/{conversation}/messages', [WhatsappConversationController::class, 'messages'])->name('whatsapp.conversations.messages');
     Route::post('/whatsapp/conversations/{conversation}/messages', [WhatsappConversationController::class, 'store'])->name('whatsapp.conversations.store');
     Route::delete('/whatsapp/messaggi/{id}', [\App\Http\Controllers\EliminaMessaggiController::class, 'whatsapp'])->whereNumber('id')->name('whatsapp.messaggi.destroy');

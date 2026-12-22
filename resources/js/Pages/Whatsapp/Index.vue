@@ -24,10 +24,13 @@
       <div class="flex-1 flex min-h-0">
         <div class="w-80 border-r border-gray-200 bg-white shrink-0 min-h-0">
           <ConversationList
+            ref="lista"
             :conversations="conversations"
             :selected-id="selectedConversationId"
             @select="selectConversation"
+            @start="apriChat"
           />
+          <p v-if="erroreApri" class="px-4 py-2 text-xs text-red-600 bg-red-50">{{ erroreApri }}</p>
         </div>
         <div class="flex-1 min-h-0">
           <MessageThread
@@ -149,6 +152,21 @@ async function loadConversations() {
   conversations.value = data.conversations
 }
 
+// "Nuova chat": apre (o ritrova) la chat con un cliente, un contatto o un numero scritto a mano.
+const lista = ref<InstanceType<typeof ConversationList> | null>(null)
+const erroreApri = ref<string | null>(null)
+async function apriChat(dati: { telefono: string; nome: string | null }) {
+  erroreApri.value = null
+  try {
+    const { data } = await axios.post(route('whatsapp.conversations.apri'), dati)
+    if (!conversations.value.some((c) => c.id === data.conversation.id)) conversations.value.unshift(data.conversation)
+    lista.value?.svuota()
+    await selectConversation(data.conversation.id)
+  } catch (e: any) {
+    erroreApri.value = e?.response?.data?.message ?? 'Chat non aperta. Riprova.'
+  }
+}
+
 async function selectConversation(id: number) {
   sinistriChat.value = []
   selectedConversationId.value = id
@@ -189,7 +207,8 @@ async function sendMessage(payload: InvioChat) {
 
 function upsertConversation(summary: ConversationSummary, isOpen: boolean) {
   const existing = conversations.value.find((c) => c.id === summary.id)
-  const merged = { ...summary, unreadCount: isOpen ? 0 : summary.unreadCount }
+  // Il nome della rubrica (cliente/contatto) resta: gli eventi in tempo reale portano solo il nome profilo.
+  const merged = { ...summary, contactName: existing?.contactName || summary.contactName, unreadCount: isOpen ? 0 : summary.unreadCount }
   if (existing) {
     Object.assign(existing, merged)
   } else {
