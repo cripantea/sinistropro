@@ -128,7 +128,7 @@ const chatVisibili = computed(() => {
   const num = senzaPrefisso(cifre(q.value))
   return lista.filter((c) =>
     pulisci(c.contactName ?? '').includes(testo)
-    || (num.length >= 3 && c.phoneNumber.includes(num))
+    || (num.length >= 2 && c.phoneNumber.includes(num))
     || pulisci(c.lastMessagePreview ?? '').includes(testo))
 })
 

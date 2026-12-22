@@ -16,7 +16,7 @@
       <div class="flex items-center justify-between gap-3 px-4 py-2 bg-green-50 border-b border-green-100 shrink-0">
         <p class="text-xs text-green-700">
           <span class="inline-block w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
-          Numero collegato — {{ phoneNumber ? `+${phoneNumber}` : '—' }}
+          Numero collegato — {{ phoneNumber ? `+${phoneNumber.replace(/^\+/, '')}` : '—' }}
         </p>
         <Link v-if="puoTemplate" :href="route('impostazioni.whatsapp-template.index')" class="text-xs font-semibold text-green-800 bg-white border border-green-200 rounded-lg px-3 py-1 hover:bg-green-100">🧩 Template WhatsApp</Link>
       </div>

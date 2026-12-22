@@ -31,6 +31,8 @@ test('la ricerca trova clienti e contatti per nome o numero, solo della propria 
     // Numero scritto con il prefisso e senza spazi: trova anche quelli salvati con spazi o trattini.
     expect($this->getJson('/whatsapp/cerca?q=%2B393409998888')->json('risultati.0.nome'))->toBe('Studio Bianchi');
     expect($this->getJson('/whatsapp/cerca?q=1112')->json('risultati.0.nome'))->toBe('Mario Rossi');
+    // Due cifre bastano, come su WhatsApp.
+    expect(collect($this->getJson('/whatsapp/cerca?q=99')->json('risultati'))->pluck('nome')->all())->toBe(['Studio Bianchi']);
     expect($this->getJson('/whatsapp/cerca?q=Segreto')->json('risultati'))->toBe([]);
     expect($this->getJson('/whatsapp/cerca?q=m')->json('risultati'))->toBe([]);
 });

@@ -143,7 +143,8 @@ class WhatsappConversationController extends Controller
             $modello::acrossAllTenants()->where('tenant_id', $tenantId)->whereNotNull('telefono')->where('telefono', '!=', '')
                 ->where(function ($w) use ($q, $cifre) {
                     $w->where('nome', 'like', '%'.addcslashes($q, '%_\\').'%');
-                    if (strlen($cifre) >= 4) {
+                    // Si cerca nel numero da 2 cifre in su se si stanno scrivendo cifre (es. "38"), da 4 se il testo ha anche lettere.
+                    if (strlen($cifre) >= 4 || (strlen($cifre) >= 2 && ! preg_match('/\pL/u', $q))) {
                         // Telefono salvato con spazi o trattini: confronto sulle sole cifre.
                         $w->orWhereRaw("REPLACE(REPLACE(REPLACE(REPLACE(telefono, ' ', ''), '-', ''), '.', ''), '/', '') LIKE ?", ['%'.$cifre.'%']);
                     }
