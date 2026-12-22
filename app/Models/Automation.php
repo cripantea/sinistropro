@@ -57,6 +57,17 @@ class Automation extends Model
         'cliente_date_field' => 'Scadenza di una data del cliente',
     ];
 
+    /** Data del veicolo (non del cliente) usabile nei promemoria "Scadenza di una data del cliente". */
+    public const CAMPO_REVISIONE = 'veicolo.scadenza_revisione';
+
+    /** days_before speciale: il promemoria parte il 1° del mese in cui cade la scadenza. */
+    public const INIZIO_MESE = -1;
+
+    public function suVeicolo(): bool
+    {
+        return str_starts_with((string) $this->watched_field, 'veicolo.');
+    }
+
     public function whatsappTemplate(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(WhatsappTemplate::class);

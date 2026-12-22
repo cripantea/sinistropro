@@ -755,8 +755,9 @@ class ClientiImporter
     /** I campi data dei clienti con un promemoria attivo: importarli fa partire messaggi. */
     private function avvisiAutomazioni(int $tenantId, array $mapping): void
     {
-        $campi = collect($mapping)->filter(fn ($t) => str_starts_with($t, 'custom_fields.'))
-            ->map(fn ($t) => substr($t, 14))->values();
+        // Campi del cliente ("custom_fields.x" → "x") e date del veicolo ("veicolo.scadenza_revisione" resta così).
+        $campi = collect($mapping)->filter(fn ($t) => str_starts_with((string) $t, 'custom_fields.') || str_starts_with((string) $t, 'veicolo.'))
+            ->map(fn ($t) => str_starts_with($t, 'custom_fields.') ? substr($t, 14) : $t)->values();
         if ($campi->isEmpty()) {
             return;
         }

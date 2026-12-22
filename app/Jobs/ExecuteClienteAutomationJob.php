@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Mail\AutomazioneNotificaMail;
 use App\Models\Automation;
 use App\Models\Cliente;
+use App\Models\Veicolo;
 use App\Models\WhatsappSession;
 use App\Services\AutomationPlanner;
 use App\Support\AllegatiEmail;
@@ -30,6 +31,7 @@ class ExecuteClienteAutomationJob implements ShouldQueue
         public readonly Automation $automation,
         public readonly string     $fieldName,
         public readonly ?array     $override = null,
+        public readonly ?Veicolo   $veicolo = null,
     ) {
         $this->onQueue('automations');
     }
@@ -44,7 +46,11 @@ class ExecuteClienteAutomationJob implements ShouldQueue
             return;
         }
 
-        $fieldValue = $cliente->custom_fields[$this->fieldName] ?? null;
+        $veicolo    = $this->veicolo ? Veicolo::acrossAllTenants()->find($this->veicolo->id) : null;
+        if ($this->veicolo && ! $veicolo) {
+            return; // veicolo eliminato nel frattempo
+        }
+        $fieldValue = AutomationPlanner::valoreData($cliente, $this->fieldName, $veicolo);
 
         // Con override (conferma dell'utente) si usano esattamente i destinatari scelti;
         // altrimenti il cliente dell'anagrafica.
@@ -53,18 +59,18 @@ class ExecuteClienteAutomationJob implements ShouldQueue
         $allegati = $automation->channel === 'whatsapp' ? [] : AllegatiEmail::contenuti($automation);
 
         foreach ($recipients as $r) {
-            $compiled = $planner->compileCliente($automation->message_template, $cliente, $fieldValue);
+            $compiled = $planner->compileCliente($automation->message_template, $cliente, $fieldValue, $veicolo);
             // {nome_cliente} = nome del destinatario scelto, se diverso dal cliente
             if (! empty($r['name']) && $r['name'] !== $cliente->nome) {
                 $compiled = str_replace($cliente->nome, $r['name'], $compiled);
             }
 
             if (in_array($automation->channel, ['email', 'both'], true)) {
-                $this->sendEmail($r['email'] ?? null, $r['name'] ?? null, $compiled, $cliente, $mailer, $this->override['cc'] ?? [], $allegati);
+                $this->sendEmail($r['email'] ?? null, $r['name'] ?? null, $compiled, $cliente, $mailer, $this->override['cc'] ?? [], $allegati, $veicolo);
             }
 
             if (in_array($automation->channel, ['whatsapp', 'both'], true)) {
-                $this->sendWhatsapp($r['phone'] ?? null, $compiled, $cliente);
+                $this->sendWhatsapp($r['phone'] ?? null, $compiled, $cliente, $fieldValue, $veicolo);
             }
         }
 
@@ -72,12 +78,13 @@ class ExecuteClienteAutomationJob implements ShouldQueue
             'cliente_id'    => $cliente->id,
             'automation_id' => $automation->id,
             'field'         => $this->fieldName,
+            'veicolo_id'    => $veicolo?->id,
             'destinatari'   => count($recipients),
             'confermata'    => $this->override !== null,
         ]);
     }
 
-    private function sendEmail(?string $email, ?string $name, string $compiled, Cliente $cliente, TenantMailerResolver $mailer, array $cc = [], array $allegati = []): void
+    private function sendEmail(?string $email, ?string $name, string $compiled, Cliente $cliente, TenantMailerResolver $mailer, array $cc = [], array $allegati = [], ?Veicolo $veicolo = null): void
     {
         if (! $email) {
             Log::warning('ExecuteClienteAutomationJob: email mancante', ['cliente_id' => $cliente->id]);
@@ -91,7 +98,7 @@ class ExecuteClienteAutomationJob implements ShouldQueue
             $cliente->tenant,
             $email,
             new AutomazioneNotificaMail(
-                emailSubject:  app(\App\Services\AutomationPlanner::class)->oggettoCliente($this->automation, $cliente, $this->fieldName),
+                emailSubject:  app(\App\Services\AutomationPlanner::class)->oggettoCliente($this->automation, $cliente, $this->fieldName, $veicolo),
                 compiledBody:  $compiled,
                 tenantName:    $cliente->tenant?->name ?? '',
                 documentLinks: [],
@@ -103,7 +110,7 @@ class ExecuteClienteAutomationJob implements ShouldQueue
         );
     }
 
-    private function sendWhatsapp(?string $phone, string $compiled, Cliente $cliente): void
+    private function sendWhatsapp(?string $phone, string $compiled, Cliente $cliente, ?string $valore, ?Veicolo $veicolo): void
     {
         if (! $phone) {
             Log::warning('ExecuteClienteAutomationJob: telefono mancante', ['cliente_id' => $cliente->id]);
@@ -112,9 +119,8 @@ class ExecuteClienteAutomationJob implements ShouldQueue
 
         $template = $this->automation->whatsappTemplate;
         $planner = app(AutomationPlanner::class);
-        $valore = $cliente->custom_fields[$this->fieldName] ?? null;
         $valori = $template
-            ? array_map(fn ($codice) => $planner->compileCliente($codice, $cliente, $valore), $template->parametri($this->automation->whatsapp_params ?: null))
+            ? array_map(fn ($codice) => $planner->compileCliente($codice, $cliente, $valore, $veicolo), $template->parametri($this->automation->whatsapp_params ?: null))
             : [];
 
         $esito = app(WhatsappInvio::class)->invia($cliente->tenant_id, $phone, $compiled, $template, $valori, null, null, $cliente->nome);

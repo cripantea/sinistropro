@@ -140,7 +140,7 @@ class WhatsappWebhookController extends Controller
         );
 
         $body = WhatsappMessage::bodyFrom($message);
-        $mediaType = $message['type'] !== 'text' ? $message['type'] : null;
+        $mediaType = WhatsappMessage::tipoMedia($message);
         $timestamp = isset($message['timestamp']) ? Carbon::createFromTimestamp((int) $message['timestamp']) : now();
 
         $whatsappMessage = WhatsappMessage::create([
@@ -367,7 +367,7 @@ class WhatsappWebhookController extends Controller
         );
 
         $body = WhatsappMessage::bodyFrom($message);
-        $mediaType = ($message['type'] ?? 'text') !== 'text' ? $message['type'] : null;
+        $mediaType = WhatsappMessage::tipoMedia($message);
         $timestamp = isset($message['timestamp']) ? Carbon::createFromTimestamp((int) $message['timestamp']) : now();
 
         $whatsappMessage = WhatsappMessage::create([

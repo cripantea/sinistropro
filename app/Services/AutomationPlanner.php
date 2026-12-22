@@ -8,6 +8,7 @@ use App\Models\Contatto;
 use App\Models\Pratica;
 use App\Models\TenantStatus;
 use App\Models\User;
+use App\Models\Veicolo;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -69,6 +70,7 @@ class AutomationPlanner
                 ? [
                     'template' => $t->name,
                     'approvato' => $t->approvato(),
+                    'pulsanti' => $t->pulsanti ?? [],
                     'testo' => $t->rendi(array_map(fn ($c) => $this->compilePratica($c, $pratica, $recipients[0]['name'] ?? null, $statusName), $t->parametri($automation->whatsapp_params ?: null))),
                 ]
                 : null,
@@ -180,20 +182,38 @@ class AutomationPlanner
     }
 
     /** Oggetto del promemoria al cliente: quello scritto nell'automazione o "Promemoria — nome". */
-    public function oggettoCliente(Automation $automation, Cliente $cliente, string $field): string
+    public function oggettoCliente(Automation $automation, Cliente $cliente, string $field, ?Veicolo $veicolo = null): string
     {
         $oggetto = trim((string) $automation->subject);
 
         return $oggetto !== ''
-            ? $this->compileCliente($oggetto, $cliente, $cliente->custom_fields[$field] ?? null)
+            ? $this->compileCliente($oggetto, $cliente, self::valoreData($cliente, $field, $veicolo), $veicolo)
             : "Promemoria — {$cliente->nome}";
+    }
+
+    /** La data osservata: dal veicolo (es. scadenza revisione) o dai campi del cliente. */
+    public static function valoreData(Cliente $cliente, string $field, ?Veicolo $veicolo = null): ?string
+    {
+        if (str_starts_with($field, 'veicolo.')) {
+            return $veicolo?->{substr($field, 8)}?->format('Y-m-d');
+        }
+
+        return $cliente->custom_fields[$field] ?? null;
     }
 
     /** Variabili dei promemoria su date del cliente. */
     public const VARIABILI_CLIENTE = [
         '{nome_cliente}'  => 'Nome del cliente',
         '{data_scadenza}' => 'La data che scade',
+        '{mese_scadenza}' => 'Il mese della scadenza (es. gennaio 2027)',
         '{nome_tenant}'   => 'Nome dell\'agenzia',
+    ];
+
+    /** In più, per i promemoria su una data del veicolo. */
+    public const VARIABILI_VEICOLO = [
+        '{targa}'   => 'Targa del veicolo',
+        '{marca}'   => 'Marca del veicolo',
+        '{modello}' => 'Modello del veicolo',
     ];
 
     /** Variabili utilizzabili nei messaggi dei sinistri (mostrate nell'editor delle automazioni). */
@@ -322,33 +342,47 @@ class AutomationPlanner
     // ─────────────────────────────────────────────────────────────────────────
 
     /** @return array<string, mixed> */
-    public function planCliente(Cliente $cliente, Automation $automation, string $field): array
+    public function planCliente(Cliente $cliente, Automation $automation, string $field, ?Veicolo $veicolo = null): array
     {
         $cliente->loadMissing('tenant');
         $recipients = [$this->recipient('cliente', $cliente->nome, $this->filled($cliente->email), $this->filled($cliente->telefono), 'cliente')];
+        $valore = self::valoreData($cliente, $field, $veicolo);
 
         return [
             'id'         => $automation->id,
             'name'       => $automation->name,
             'channel'    => $automation->channel,
-            'subject'    => $this->oggettoCliente($automation, $cliente, $field),
+            'subject'    => $this->oggettoCliente($automation, $cliente, $field, $veicolo),
             'recipients' => $recipients,
             'cc'         => [],
             'documents'  => [],
             'allegati'   => $this->allegatiPiano($automation),
             'document_categories' => [],
-            'message'    => $this->compileCliente($automation->message_template, $cliente, $cliente->custom_fields[$field] ?? null),
+            'message'    => $this->compileCliente($automation->message_template, $cliente, $valore, $veicolo),
+            'whatsapp'   => ($t = $automation->whatsappTemplate) && $automation->channel !== 'email'
+                ? [
+                    'template' => $t->name,
+                    'approvato' => $t->approvato(),
+                    'pulsanti' => $t->pulsanti ?? [],
+                    'testo' => $t->rendi(array_map(fn ($c) => $this->compileCliente($c, $cliente, $valore, $veicolo), $t->parametri($automation->whatsapp_params ?: null))),
+                ]
+                : null,
         ];
     }
 
-    public function compileCliente(string $template, Cliente $cliente, ?string $fieldValue): string
+    public function compileCliente(string $template, Cliente $cliente, ?string $fieldValue, ?Veicolo $veicolo = null): string
     {
-        $data = $fieldValue ? \Carbon\Carbon::parse($fieldValue)->format('d/m/Y') : '';
+        $giorno = $fieldValue ? \Carbon\Carbon::parse($fieldValue) : null;
+        $data = $giorno?->format('d/m/Y') ?? '';
         $replacements = [
             '{nome_cliente}'  => $cliente->nome,
             '{nome_tenant}'   => $cliente->tenant?->name ?? '',
             '{data_scadenza}' => $data,
             '{campo_data}'    => $data,
+            '{mese_scadenza}' => $giorno ? $giorno->locale('it')->translatedFormat('F Y') : '',
+            '{targa}'         => (string) $veicolo?->targa,
+            '{marca}'         => (string) $veicolo?->marca,
+            '{modello}'       => (string) $veicolo?->modello,
         ];
         foreach ($cliente->custom_fields ?? [] as $key => $value) {
             $replacements["{cliente.{$key}}"] = \App\Support\Formato::valore($value);

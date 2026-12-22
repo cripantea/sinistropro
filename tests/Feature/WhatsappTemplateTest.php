@@ -189,3 +189,46 @@ test('lo studio peritale scelto nel sinistro si usa nei messaggi, solo per l\'ag
     $this->pratica->update(['contatti' => ['studio peritale' => $estraneo->id]]);
     expect($planner->compilePratica("Studio: {$codice}.", $this->pratica->fresh(), null))->toBe('Studio: .');
 });
+
+test('pulsanti di risposta rapida: vanno a Meta, si salvano e tornano dalla sincronizzazione', function () {
+    Http::fake(['fusionwa.test/api/v1/templates' => Http::response(['status' => 'success', 'template' => ['externalId' => 'E1', 'status' => 'PENDING']])]);
+
+    $this->actingAs($this->admin)->post('/impostazioni/whatsapp-template', [
+        'name' => 'promemoria_revisione', 'category' => 'UTILITY',
+        'corpo' => 'Gentile {nome_cliente}, la revisione di {targa} scade a fine {mese_scadenza}. Risponda qui.',
+        'pulsanti' => ['Prenota la revisione', ' ', 'Richiamatemi'],
+    ])->assertSessionHasNoErrors();
+
+    Http::assertSent(fn (Request $r) => $r['buttons'] === ['Prenota la revisione', 'Richiamatemi']
+        && $r['bodyExamples'] === ['Mario Rossi', 'AB123CD', 'gennaio 2027']);
+    expect(WhatsappTemplate::sole()->pulsanti)->toBe(['Prenota la revisione', 'Richiamatemi']);
+
+    // Senza pulsanti il campo non si manda; troppi o troppo lunghi: errore.
+    $this->post('/impostazioni/whatsapp-template', ['name' => 'a', 'category' => 'UTILITY', 'corpo' => 'Ciao {nome_cliente}, ok.', 'pulsanti' => ['1', '2', '3', '4']])->assertSessionHasErrors('pulsanti');
+    $this->post('/impostazioni/whatsapp-template', ['name' => 'b', 'category' => 'UTILITY', 'corpo' => 'Ciao {nome_cliente}, ok.', 'pulsanti' => [str_repeat('x', 26)]])->assertSessionHasErrors('pulsanti.0');
+
+    Http::fake(['fusionwa.test/api/v1/templates*' => Http::response(['status' => 'success', 'templates' => [
+        ['externalId' => 'E1', 'name' => 'promemoria_revisione', 'language' => 'it', 'status' => 'APPROVED', 'body' => WhatsappTemplate::sole()->body, 'variableCount' => 3, 'buttons' => ['Prenota', 'Richiamatemi']],
+    ]])]);
+    $this->post('/impostazioni/whatsapp-template/sincronizza')->assertSessionHas('success');
+    expect(WhatsappTemplate::sole()->pulsanti)->toBe(['Prenota', 'Richiamatemi']);
+});
+
+test('la risposta del cliente con un pulsante arriva in chat come testo', function () {
+    \Illuminate\Support\Facades\Event::fake();
+    config(['services.whatsapp_cloud.app_secret' => 'webhook-test']);
+    WhatsappSession::where('tenant_id', $this->tenant->id)->update(['phone_number_id' => '20']);
+    $body = json_encode(['entry' => [['changes' => [['field' => 'messages', 'value' => [
+        'metadata' => ['phone_number_id' => '20'],
+        'messages' => [['id' => 'wamid.btn', 'from' => '393331112222', 'type' => 'button', 'button' => ['text' => 'Prenota la revisione', 'payload' => 'Prenota la revisione']]],
+    ]]]]]]);
+
+    $this->call('POST', '/api/whatsapp/webhook', [], [], [], [
+        'CONTENT_TYPE' => 'application/json',
+        'HTTP_X_HUB_SIGNATURE_256' => 'sha256='.hash_hmac('sha256', $body, 'webhook-test'),
+    ], $body)->assertOk();
+
+    $m = WhatsappMessage::where('wa_message_id', 'wamid.btn')->sole();
+    expect($m->body)->toBe('Prenota la revisione')->and($m->media_type)->toBeNull()
+        ->and($m->conversation->last_message_preview)->toBe('Prenota la revisione');
+});

@@ -56,10 +56,22 @@ class WhatsappMessage extends Model
         ];
     }
 
+    /** Tipo di media del messaggio; null per testo e risposte ai pulsanti (sono solo testo). */
+    public static function tipoMedia(array $message): ?string
+    {
+        $tipo = $message['type'] ?? 'text';
+
+        return in_array($tipo, ['text', 'button', 'interactive'], true) ? null : $tipo;
+    }
+
     /** Testo del messaggio, o didascalia di foto, video e documenti. */
     public static function bodyFrom(array $message): ?string
     {
         return $message['text']['body']
+            // Risposta con un pulsante del template (o di un messaggio interattivo): il testo del pulsante.
+            ?? $message['button']['text']
+            ?? $message['interactive']['button_reply']['title']
+            ?? $message['interactive']['list_reply']['title']
             ?? $message['image']['caption']
             ?? $message['video']['caption']
             ?? $message['document']['caption']

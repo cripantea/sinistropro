@@ -22,7 +22,8 @@ class RegoleAutomazione
     {
         $trigger = (string) $request->input('trigger_type');
         $campiPratica = collect($tenant->getCustomFieldsSchema())->where('type', 'date')->pluck('name')->push('data_appuntamento')->all();
-        $campiCliente = collect($tenant->getClienteCustomFieldsSchema())->where('type', 'date')->pluck('name')->all();
+        $campiCliente = collect($tenant->getClienteCustomFieldsSchema())->where('type', 'date')->pluck('name')
+            ->when($tenant->hasFeature('veicoli'), fn ($c) => $c->push(Automation::CAMPO_REVISIONE))->all();
         $utenti = Rule::exists('users', 'id')->where('tenant_id', $tenant->id);
         $contatti = Rule::exists('contatti', 'id')->where('tenant_id', $tenant->id);
 
@@ -35,7 +36,7 @@ class RegoleAutomazione
                 'nullable', 'string',
                 Rule::in($trigger === 'cliente_date_field' ? $campiCliente : $campiPratica),
             ],
-            'days_before' => ['nullable', 'integer', 'min:0', 'max:365'],
+            'days_before' => ['nullable', 'integer', 'min:'.Automation::INIZIO_MESE, 'max:365'],
             'offset_days' => ['nullable', 'integer', 'min:-365', 'max:365'],
             'ripeti' => ['boolean'],
             'channel' => ['required', Rule::in(['email', 'whatsapp', 'both'])],

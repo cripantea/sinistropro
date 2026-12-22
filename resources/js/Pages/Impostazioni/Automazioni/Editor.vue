@@ -171,9 +171,19 @@
               <p v-if="!opzioni.dateCliente.length" class="text-xs text-amber-700 mt-1">Nessuna data tra i campi cliente: aggiungila in <Link :href="route('impostazioni.campi')" class="underline">Campi</Link>.</p>
             </div>
             <div>
-              <label class="field-label">Quanti giorni prima</label>
-              <input v-model.number="form.days_before" type="number" min="0" max="365" class="field-input w-24" />
-              <p class="text-xs text-gray-500 mt-1">0 = il giorno stesso. Va sempre al cliente, ogni mattina alle 8.</p>
+              <label class="field-label">Quando</label>
+              <div class="flex items-center gap-2">
+                <select v-model="quandoCliente" class="field-input">
+                  <option value="giorni">giorni prima della data</option>
+                  <option value="mese">il 1° del mese della scadenza</option>
+                </select>
+                <input v-if="quandoCliente === 'giorni'" v-model.number="form.days_before" type="number" min="0" max="365" class="field-input w-24" />
+              </div>
+              <p class="text-xs text-gray-500 mt-1">
+                <template v-if="quandoCliente === 'mese'">Il 1° di ogni mese, alle 8, a chi ha la scadenza in quel mese.</template>
+                <template v-else>0 = il giorno stesso. Ogni mattina alle 8.</template>
+                Va sempre al cliente{{ suVeicolo ? ', un messaggio per ogni veicolo' : '' }}.
+              </p>
             </div>
           </div>
 
@@ -209,6 +219,7 @@
               <p v-if="templateScelto.status !== 'APPROVED'" class="text-xs text-amber-700">Il template è ancora in revisione: finché Meta non lo approva parte il testo libero.</p>
               <p class="text-xs text-gray-500">Su WhatsApp parte questo testo (il messaggio qui sotto resta per l'email):</p>
               <p class="text-sm text-gray-800 whitespace-pre-line bg-white rounded border border-gray-200 px-3 py-2">{{ templateScelto.body }}</p>
+              <p v-if="templateScelto.pulsanti?.length" class="text-xs text-gray-600">Pulsanti: <span v-for="p in templateScelto.pulsanti" :key="p" class="inline-block rounded-full bg-white border border-gray-200 px-2 py-0.5 mr-1">↩ {{ p }}</span></p>
               <div v-for="(_, i) in form.whatsapp_params" :key="i" class="flex items-center gap-2">
                 <span class="text-xs font-mono text-gray-500 w-10 shrink-0" v-text="segnaposto(i)" />
                 <select v-model="form.whatsapp_params[i]" class="field-input text-sm">
@@ -393,6 +404,7 @@
               <p class="px-3 py-2 bg-green-50 border-b border-green-200 text-sm"><span class="text-gray-500">WhatsApp, template</span> <span class="font-mono font-medium">{{ anteprima.piano.whatsapp.template }}</span>
                 <span v-if="!anteprima.piano.whatsapp.approvato" class="text-amber-700"> (in revisione: per ora parte il testo libero)</span></p>
               <p class="px-3 py-3 text-sm text-gray-800 whitespace-pre-line">{{ anteprima.piano.whatsapp.testo }}</p>
+              <p v-if="anteprima.piano.whatsapp.pulsanti?.length" class="px-3 pb-3 flex flex-wrap gap-1"><span v-for="p in anteprima.piano.whatsapp.pulsanti" :key="p" class="text-xs rounded-full bg-sky-50 text-sky-700 px-2 py-0.5">↩ {{ p }}</span></p>
             </div>
             <div v-if="usaEmail" class="flex items-center gap-2">
               <button type="button" :disabled="prova.invio" class="text-sm font-semibold px-3 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50" @click="inviaProva">
@@ -430,11 +442,12 @@ interface Opzioni {
   categorie: { id: number; name: string }[]
   variabiliPratica: { codice: string; etichetta: string }[]
   variabiliCliente: { codice: string; etichetta: string }[]
+  variabiliVeicolo: { codice: string; etichetta: string }[]
   pratiche: Voce[]
   clienti: Voce[]
   emailCollegata: boolean
   whatsappCollegato: boolean
-  templatesWhatsapp: { id: number; name: string; status: string; body: string; variabili: string[]; variableCount: number }[]
+  templatesWhatsapp: { id: number; name: string; status: string; body: string; variabili: string[]; variableCount: number; pulsanti?: string[] }[]
   contatti: { id: number; nome: string; email: string | null; telefono: string | null; tags: string[] }[]
   inneschi: { valore: string; etichetta: string }[]
 }
@@ -493,11 +506,18 @@ const dettaglioInnesco = computed<{ testo: string; mancante?: boolean }>(() => {
     case 'cliente_date_field': {
       const n = nomeData(props.opzioni.dateCliente)
       if (!n) return { testo: 'Scegli la data del cliente', mancante: true }
+      if (form.days_before === INIZIO_MESE) return { testo: `Il 1° del mese di «${n}», alle 8:00` }
       return { testo: `${form.days_before ? `${form.days_before} giorni prima di` : 'Il giorno di'} «${n}», alle 8:00` }
     }
   }
   return { testo: '' }
 })
+
+// Promemoria cliente: "N giorni prima" oppure "il 1° del mese" (days_before = -1).
+const INIZIO_MESE = -1
+const quandoCliente = ref<'giorni' | 'mese'>(form.days_before === INIZIO_MESE ? 'mese' : 'giorni')
+watch(quandoCliente, (q) => { form.days_before = q === 'mese' ? INIZIO_MESE : Math.max(0, form.days_before) })
+const suVeicolo = computed(() => (form.watched_field ?? '').startsWith('veicolo.'))
 
 // "N giorni prima/dopo" ↔ offset_days con segno
 const giorniOffset = ref(Math.abs(form.offset_days) || 1)
@@ -620,7 +640,9 @@ const riassuntoDestinatari = computed(() => {
 
 const nomiCategorie = computed(() => props.opzioni.categorie.filter((c) => form.document_category_ids.includes(c.id)).map((c) => c.name).join(', '))
 const perCliente = computed(() => form.trigger_type === 'cliente_date_field')
-const variabili = computed(() => perCliente.value ? props.opzioni.variabiliCliente : props.opzioni.variabiliPratica)
+const variabili = computed(() => perCliente.value
+  ? [...props.opzioni.variabiliCliente, ...(suVeicolo.value ? props.opzioni.variabiliVeicolo : [])]
+  : props.opzioni.variabiliPratica)
 const oggettoPredefinito = computed(() => perCliente.value ? 'Promemoria — {nome_cliente}' : 'Sinistro #{numero_pratica} — {stato_corrente}')
 
 const campoMessaggio = ref<HTMLTextAreaElement | null>(null)

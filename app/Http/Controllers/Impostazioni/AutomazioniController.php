@@ -11,6 +11,7 @@ use App\Models\DocumentCategory;
 use App\Models\EmailLog;
 use App\Models\Pratica;
 use App\Models\Tenant;
+use App\Models\Veicolo;
 use App\Models\WhatsappSession;
 use App\Services\AutomationPlanner;
 use App\Services\TenantMailerResolver;
@@ -187,9 +188,21 @@ class AutomazioniController extends Controller
     private function piano(Request $request, Tenant $tenant, Automation $automazione, AutomationPlanner $planner): array
     {
         if ($automazione->trigger_type === 'cliente_date_field') {
-            $cliente = Cliente::where('tenant_id', $tenant->id)->find($request->integer('cliente_id'))
-                ?? Cliente::where('tenant_id', $tenant->id)->latest()->first();
+            $scelto = Cliente::where('tenant_id', $tenant->id)->find($request->integer('cliente_id'));
+            $cliente = $scelto ?? Cliente::where('tenant_id', $tenant->id)->latest()->first();
             abort_unless($cliente, 422, 'Serve almeno un cliente per l\'anteprima.');
+            $cliente = $automazione->suVeicolo() ? $scelto : $cliente;
+
+            if ($automazione->suVeicolo()) {
+                // Esempio: il veicolo scelto, altrimenti la prossima scadenza.
+                $colonna = substr((string) $automazione->watched_field, 8);
+                $veicoli = Veicolo::where('tenant_id', $tenant->id)->whereNotNull($colonna)->with('cliente');
+                $veicolo = ($cliente ? (clone $veicoli)->where('cliente_id', $cliente->id)->first() : null)
+                    ?? (clone $veicoli)->where($colonna, '>=', today()->startOfMonth())->orderBy($colonna)->first();
+                abort_unless($veicolo?->cliente, 422, 'Serve almeno un veicolo con questa data per l\'anteprima.');
+
+                return $planner->planCliente($veicolo->cliente, $automazione, (string) $automazione->watched_field, $veicolo);
+            }
 
             return $planner->planCliente($cliente, $automazione, (string) $automazione->watched_field);
         }
@@ -232,8 +245,10 @@ class AutomazioniController extends Controller
                 ...collect($tenant->getCustomFieldsSchema())->where('type', 'date')->map(fn ($f) => ['name' => $f['name'], 'label' => $f['label']])->values()->all(),
             ],
             'dateCliente' => $tenant->hasFeature('clienti')
-                ? collect($tenant->getClienteCustomFieldsSchema())->where('type', 'date')->map(fn ($f) => ['name' => $f['name'], 'label' => $f['label']])->values()->all()
+                ? collect($tenant->getClienteCustomFieldsSchema())->where('type', 'date')->map(fn ($f) => ['name' => $f['name'], 'label' => $f['label']])->values()
+                    ->when($tenant->hasFeature('veicoli'), fn ($c) => $c->push(['name' => Automation::CAMPO_REVISIONE, 'label' => 'Scadenza revisione del veicolo']))->all()
                 : [],
+            'variabiliVeicolo' => collect(AutomationPlanner::VARIABILI_VEICOLO)->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values()->all(),
             'utenti' => $tenant->users()->where('is_active', true)->where('role', '!=', 'superadmin')->orderBy('name')->get(['id', 'name', 'email', 'role'])->toArray(),
             'contatti' => Contatto::where('tenant_id', $tenant->id)->where('is_active', true)->orderBy('nome')->get(['id', 'nome', 'email', 'telefono', 'tags'])
                 ->map(fn ($c) => ['id' => $c->id, 'nome' => $c->nome, 'email' => $c->email, 'telefono' => $c->telefono, 'tags' => $c->tags ?? []])->all(),
@@ -267,7 +282,11 @@ class AutomazioniController extends Controller
             'date_field' => 'Quando cambia «'.$data($opzioni['datePratica']).'»',
             'date_reminder' => $this->giorni($a->offset_days).' «'.$data($opzioni['datePratica']).'»',
             'status_duration' => "Fermo da {$a->offset_days} ".($a->offset_days === 1 ? 'giorno' : 'giorni').' in «'.($a->status?->name ?? '?').'»'.($a->ripeti ? ', ripetuto' : ''),
-            'cliente_date_field' => ($a->days_before ? "{$a->days_before} giorni prima di" : 'Il giorno di').' «'.$data($opzioni['dateCliente']).'» del cliente',
+            'cliente_date_field' => match (true) {
+                $a->days_before === Automation::INIZIO_MESE => 'Il 1° del mese di',
+                $a->days_before > 0 => "{$a->days_before} giorni prima di",
+                default => 'Il giorno di',
+            }.' «'.$data($opzioni['dateCliente']).'»'.($a->suVeicolo() ? '' : ' del cliente'),
             default => $a->trigger_type,
         };
     }

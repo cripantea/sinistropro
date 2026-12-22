@@ -88,6 +88,19 @@
               <label class="field-label">Piè di pagina <span class="font-normal text-gray-400">(facoltativo)</span></label>
               <input v-model="form.footer_text" type="text" maxlength="60" class="field-input" :placeholder="'Es. Rispondi a questo messaggio per info'" />
             </div>
+            <div>
+              <label class="field-label">Pulsanti di risposta rapida <span class="font-normal text-gray-400">(facoltativi, max 3)</span></label>
+              <div class="space-y-2">
+                <div v-for="(_, i) in form.pulsanti" :key="i" class="flex items-center gap-2">
+                  <input v-model="form.pulsanti[i]" type="text" maxlength="25" class="field-input" :placeholder="['Prenota', 'Richiamatemi', 'Già fatto'][i]" />
+                  <span class="text-xs text-gray-400 w-10 text-right shrink-0">{{ form.pulsanti[i].length }}/25</span>
+                  <button type="button" @click="form.pulsanti.splice(i, 1)" class="text-gray-400 hover:text-red-600 text-lg leading-none" title="Togli">×</button>
+                </div>
+              </div>
+              <button v-if="form.pulsanti.length < 3" type="button" @click="form.pulsanti.push('')" class="mt-2 text-sm font-semibold text-indigo-600 hover:underline">+ Aggiungi pulsante</button>
+              <p class="text-xs text-gray-500 mt-1">Il cliente risponde con un tocco: la risposta arriva nella chat WhatsApp come un messaggio.</p>
+              <p v-if="errorePulsanti" class="text-sm text-red-600 mt-1">{{ errorePulsanti }}</p>
+            </div>
             <p v-if="modifica" class="text-xs text-amber-700 bg-amber-50 rounded px-2 py-1.5">La modifica viene inviata a Meta e il template torna in revisione. Per i template approvati Meta consente una modifica al giorno.</p>
           </div>
 
@@ -100,6 +113,7 @@
                 <p class="whitespace-pre-line break-words" v-html="anteprima" />
                 <p v-if="form.footer_text" class="text-xs text-gray-400 mt-1.5">{{ form.footer_text }}</p>
               </div>
+              <div v-for="(p, i) in form.pulsanti.filter((x) => x.trim())" :key="i" class="mt-1 bg-white rounded-lg shadow-sm px-3 py-2 text-sm text-center font-medium text-sky-600">↩ {{ p }}</div>
             </div>
             <p class="text-xs text-gray-500 mt-2">I dati veri (nome, numero sinistro…) si inseriscono da soli a ogni invio.</p>
           </div>
@@ -123,6 +137,7 @@ import ImpostazioniLayout from '@/Components/Impostazioni/Layout.vue'
 interface Template {
   id: number; name: string; language: string; category: string; status: string; statusLabel: string; statusReason: string | null
   body: string; corpo: string | null; variabili: string[]; variableCount: number; headerText: string | null; footerText: string | null
+  pulsanti: string[]
 }
 
 const props = defineProps<{
@@ -132,22 +147,27 @@ const props = defineProps<{
   usati: Record<number, string[]>
 }>()
 
-const modelli = [
+const tuttiModelli: { titolo: string; name: string; corpo: string; pulsanti?: string[]; richiede?: string }[] = [
+  { titolo: 'Promemoria revisione', name: 'promemoria_revisione', richiede: '{mese_scadenza}', pulsanti: ['Prenota la revisione', 'Richiamatemi', "L'ho già fatta"],
+    corpo: 'Gentile {nome_cliente}, le ricordiamo che la revisione del suo veicolo targato *{targa}* scade entro fine *{mese_scadenza}*. Dopo la scadenza il veicolo non può circolare. Può prenotarla da noi rispondendo a questo messaggio.' },
   { titolo: 'Aggiornamento stato', name: 'aggiornamento_sinistro', corpo: 'Gentile {nome_cliente}, la pratica n. {numero_pratica} è passata allo stato: {stato_corrente}. Per qualsiasi domanda rispondi a questo messaggio.' },
   { titolo: 'Promemoria perizia', name: 'promemoria_perizia', corpo: 'Gentile {nome_cliente}, ti ricordiamo la perizia per il sinistro n. {numero_pratica} fissata per {data_perizia}. Per spostarla rispondi a questo messaggio.' },
   { titolo: 'Sollecito documenti', name: 'sollecito_documenti', corpo: 'Gentile {nome_cliente}, per la pratica n. {numero_pratica} siamo ancora in attesa dei documenti richiesti. Puoi inviarli rispondendo a questo messaggio.' },
   { titolo: 'Richiesta documenti', name: 'richiesta_documenti', corpo: 'Gentile {nome_cliente}, per procedere con la pratica n. {numero_pratica} ci servono alcuni documenti. Rispondi a questo messaggio e ti diciamo quali.' },
 ]
+// I modelli che usano dati non disponibili per questa agenzia (es. veicoli) non si mostrano.
+const modelli = computed(() => tuttiModelli.filter((m) => !m.richiede || props.variabili.some((v) => v.codice === m.richiede)))
 
 const editor = ref(false)
 const modifica = ref<Template | null>(null)
 const sincronizzando = ref(false)
 const campo = ref<HTMLTextAreaElement | null>(null)
-const form = useForm({ name: '', category: 'UTILITY', header_text: '', corpo: '', footer_text: '' })
+const form = useForm({ name: '', category: 'UTILITY', header_text: '', corpo: '', footer_text: '', pulsanti: [] as string[] })
+const errorePulsanti = computed(() => Object.entries(form.errors).find(([k]) => k.startsWith('pulsanti'))?.[1])
 
 const nomeMeta = (s: string) => s.toLowerCase().replace(/[^a-z0-9_]/g, '_')
 
-function apri(t?: Template, modello?: { name: string; corpo: string }) {
+function apri(t?: Template, modello?: { name: string; corpo: string; pulsanti?: string[] }) {
   form.clearErrors()
   modifica.value = t ?? null
   Object.assign(form, {
@@ -156,6 +176,7 @@ function apri(t?: Template, modello?: { name: string; corpo: string }) {
     header_text: t?.headerText ?? '',
     corpo: t ? (t.corpo || t.body) : (modello?.corpo ?? ''),
     footer_text: t?.footerText ?? '',
+    pulsanti: [...(t?.pulsanti ?? modello?.pulsanti ?? [])],
   })
   editor.value = true
 }

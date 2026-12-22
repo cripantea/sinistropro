@@ -23,10 +23,13 @@ class WhatsappTemplate extends Model
 
     protected $fillable = [
         'tenant_id', 'external_id', 'name', 'language', 'category', 'status', 'status_reason',
-        'body', 'corpo', 'variabili', 'variable_count', 'header_text', 'footer_text',
+        'body', 'corpo', 'variabili', 'variable_count', 'header_text', 'footer_text', 'pulsanti',
     ];
 
-    protected $casts = ['variabili' => 'array', 'variable_count' => 'integer'];
+    protected $casts = ['variabili' => 'array', 'variable_count' => 'integer', 'pulsanti' => 'array'];
+
+    /** Pulsanti di risposta rapida: al massimo 3 (WhatsApp li mostra tutti sotto il messaggio). */
+    public const MAX_PULSANTI = 3;
 
     public function scopeApprovati($query)
     {
@@ -72,6 +75,7 @@ class WhatsappTemplate extends Model
             'variableCount' => $this->variable_count,
             'headerText' => $this->header_text,
             'footerText' => $this->footer_text,
+            'pulsanti' => $this->pulsanti ?? [],
             'updatedAt' => $this->updated_at?->toIso8601String(),
         ];
     }

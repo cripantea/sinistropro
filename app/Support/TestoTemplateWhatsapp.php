@@ -22,6 +22,9 @@ class TestoTemplateWhatsapp
         '{giorni_in_stato}' => '7',
         '{rubrica.studio_peritale}' => 'Studio Peritale Bianchi',
         '{data_scadenza}' => '30/11/2026',
+        '{mese_scadenza}' => 'gennaio 2027',
+        '{marca}' => 'Fiat',
+        '{modello}' => 'Panda',
     ];
 
     /** @return array{body: string, variabili: array<string, string>, esempi: array<int, string>} */

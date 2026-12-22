@@ -32,7 +32,11 @@ class WhatsappTemplateController extends Controller
             'templates' => WhatsappTemplate::where('tenant_id', $tenant->id)->orderBy('name')->get()->map->perUi(),
             'collegato' => $this->collegato($tenant),
             'variabili' => collect(AutomationPlanner::variabiliPratica($tenant->id))->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values()
-                ->merge(collect($tenant->getCustomFieldsSchema())->map(fn ($f) => ['codice' => '{campi_custom.'.$f['name'].'}', 'etichetta' => $f['label']]))->all(),
+                ->merge(collect($tenant->getCustomFieldsSchema())->map(fn ($f) => ['codice' => '{campi_custom.'.$f['name'].'}', 'etichetta' => $f['label']]))
+                // Per i promemoria ai clienti (scadenze, revisione del veicolo).
+                ->merge($tenant->hasFeature('clienti') ? collect(AutomationPlanner::VARIABILI_CLIENTE)->except(['{nome_cliente}', '{nome_tenant}'])->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values() : [])
+                ->merge($tenant->hasFeature('veicoli') ? collect(AutomationPlanner::VARIABILI_VEICOLO)->except('{targa}')->map(fn ($l, $k) => ['codice' => $k, 'etichetta' => $l])->values() : [])
+                ->unique('codice')->values()->all(),
             'usati' => Automation::where('tenant_id', $tenant->id)->whereNotNull('whatsapp_template_id')->get(['id', 'name', 'whatsapp_template_id'])
                 ->groupBy('whatsapp_template_id')->map(fn ($l) => $l->pluck('name'))->all(),
         ]);
@@ -65,6 +69,7 @@ class WhatsappTemplateController extends Controller
                 'variable_count' => (int) ($r['variableCount'] ?? 0),
                 'header_text' => $r['headerText'] ?? null,
                 'footer_text' => $r['footerText'] ?? null,
+                'pulsanti' => array_values(array_filter((array) ($r['buttons'] ?? []), 'is_string')) ?: null,
             ]);
             // Modificato fuori da SinistroPro: la versione "con i nomi" non vale più.
             if ($bodyCambiato) {
@@ -161,12 +166,17 @@ class WhatsappTemplateController extends Controller
             'header_text' => ['nullable', 'string', 'max:60'],
             'corpo' => ['required', 'string', 'max:1024'],
             'footer_text' => ['nullable', 'string', 'max:60'],
+            'pulsanti' => ['nullable', 'array', 'max:'.WhatsappTemplate::MAX_PULSANTI],
+            'pulsanti.*' => ['nullable', 'string', 'max:25'],
         ], [
             'name.required' => 'Dai un nome al template (es. sollecito_documenti).',
             'name.regex' => 'Solo lettere minuscole, numeri e _ (es. sollecito_documenti).',
             'corpo.required' => 'Scrivi il messaggio.',
             'corpo.max' => 'Il messaggio può avere al massimo 1024 caratteri.',
+            'pulsanti.max' => 'Al massimo '.WhatsappTemplate::MAX_PULSANTI.' pulsanti.',
+            'pulsanti.*.max' => 'Il testo di un pulsante può avere al massimo 25 caratteri.',
         ]);
+        $dati['pulsanti'] = collect($dati['pulsanti'] ?? [])->map(fn ($p) => trim((string) $p))->filter()->unique()->values()->all();
         $dati['language'] = $template?->language ?? ($dati['language'] ?? null ?: 'it');
 
         return $dati + TestoTemplateWhatsapp::converti($dati['corpo'], $tenant->name);
@@ -179,6 +189,8 @@ class WhatsappTemplateController extends Controller
             'bodyText' => $dati['body'],
             'bodyExamples' => $dati['esempi'],
             'footerText' => $dati['footer_text'] ?? null,
+            // Stringhe = pulsanti di risposta rapida (formato di FusionWA).
+            'buttons' => $dati['pulsanti'] ?: null,
         ], fn ($v) => $v !== null && $v !== '');
     }
 
@@ -191,6 +203,7 @@ class WhatsappTemplateController extends Controller
             'variable_count' => count($dati['esempi']),
             'header_text' => $dati['header_text'] ?? null,
             'footer_text' => $dati['footer_text'] ?? null,
+            'pulsanti' => $dati['pulsanti'] ?: null,
         ];
     }
 
