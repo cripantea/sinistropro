@@ -2,7 +2,7 @@
   "strumento": "Simulatore della classe di merito CU (bonus-malus)",
   "url": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/",
   "descrizione": "Simulatore gratuito della classe di merito CU dopo un sinistro, con la Tabella 1 del Regolamento IVASS n. 58/2026: classe dell'anno prossimo, andamento a 5 anni e anni per tornare alla classe di oggi.",
-  "aggiornato_al": "2026-12-10",
+  "aggiornato_al": "2026-12-22",
   "fonti": [
     {
       "titolo": "Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026)",
@@ -13,7 +13,7 @@
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art133"
     }
   ],
-  "come_citare": "Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026); art. 133 D.Lgs. 7 settembre 2005, n. 209; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-classe-di-merito/, valori aggiornati al 10/12/2026",
+  "come_citare": "Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 5 e 6 e Tabella 1 (GU n. 50 del 02/03/2026); art. 133 D.Lgs. 7 settembre 2005, n. 209; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-classe-di-merito/, valori aggiornati al 22/12/2026",
   "link_con_parametri": {
     "esempio": "https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1",
     "parametri": {

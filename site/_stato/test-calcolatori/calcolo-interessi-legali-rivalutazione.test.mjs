@@ -47,13 +47,19 @@ t('rivalutazione + interessi anno per anno: ogni anno sul capitale rivalutato a 
   assert.equal(r.righe[1].interessi, Math.round(10000 * c25 * 0.02 * 100) / 100);
   assert.equal(r.coefficiente, 1.065); assert.equal(r.capitaleRivalutato, 10650);
 });
-t('blocchi: prima del 1999, dopo il 31/12/2026 (tasso 2027 non ancora fissato), date invertite', () => {
+t('blocchi: prima del 1999, dopo il 31/12/2027 (tasso 2028 non ancora fissato), date invertite', () => {
   assert.ok(I.calcola({ capitale: 1, dal: '1998-05-01', al: '2000-01-01' }).errore);
-  assert.ok(I.calcola({ capitale: 1, dal: '2026-01-01', al: '2027-01-01' }).errore);
+  assert.ok(I.calcola({ capitale: 1, dal: '2026-01-01', al: '2028-01-01' }).errore);
   assert.ok(I.calcola({ capitale: 1, dal: '2026-01-02', al: '2026-01-01' }).errore);
 });
 t('mese oltre l\'ultimo indice pubblicato: usa l\'ultimo e lo segnala', () => {
   const r = I.calcola({ capitale: 1000, dal: '2026-01-10', al: '2026-12-20', modo: 'rivalutazione' });
   assert.equal(r.meseFinale, I.ultimoIndice); assert.equal(r.indiceStimato, true);
+});
+t('tasso 2027: 3,40% (DM 14 dicembre 2026, GU n. 291 del 15/12/2026) e indice novembre 2026 = 105,1', () => {
+  assert.equal(I.tasso(2027).tasso, 3.4); assert.equal(I.tasso(2026).tasso, 1.6);
+  assert.equal(I.ULTIMO, '2027-12-31'); assert.equal(I.indice('2026-11').valore, 105.1);
+  const r = I.calcola({ capitale: 10000, dal: '2026-07-01', al: '2027-07-01', modo: 'interessi' });
+  assert.ok(!r.errore); assert.equal(r.righe[r.righe.length - 1].tasso, 3.4);
 });
 console.log(`\n${ok} controlli superati`);

@@ -1,8 +1,8 @@
 {
   "strumento": "Calcolo interessi legali e rivalutazione monetaria ISTAT",
   "url": "https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/",
-  "descrizione": "Calcolo gratuito degli interessi legali (tasso 2026: 1,6%) e della rivalutazione monetaria con l'indice ISTAT FOI senza tabacchi, anno per anno, su un risarcimento o qualsiasi somma.",
-  "aggiornato_al": "2026-12-10",
+  "descrizione": "Calcolo gratuito degli interessi legali (tasso 2027: 3,4%) e della rivalutazione monetaria con l'indice ISTAT FOI senza tabacchi, anno per anno, su un risarcimento o qualsiasi somma.",
+  "aggiornato_al": "2026-12-22",
   "fonti": [
     {
       "titolo": "art. 1284 c.c. e decreti del Ministero dell'economia (note su Normattiva)",
@@ -17,13 +17,13 @@
       "url": "https://www.istat.it/notizia/indice-dei-prezzi-per-le-rivalutazioni-monetarie/"
     }
   ],
-  "come_citare": "art. 1284 c.c. e decreti del Ministero dell'economia (note su Normattiva); ISTAT, indice FOI senza tabacchi (banca dati esploradati.istat.it); ISTAT, indice dei prezzi per le rivalutazioni monetarie (coefficienti di raccordo); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/, valori aggiornati al 10/12/2026",
+  "come_citare": "art. 1284 c.c. e decreti del Ministero dell'economia (note su Normattiva); ISTAT, indice FOI senza tabacchi (banca dati esploradati.istat.it); ISTAT, indice dei prezzi per le rivalutazioni monetarie (coefficienti di raccordo); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/, valori aggiornati al 22/12/2026",
   "link_con_parametri": {
-    "esempio": "https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-10-31&modo=entrambi",
+    "esempio": "https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-11-30&modo=entrambi",
     "parametri": {
       "importo": "somma in euro",
       "dal": "data iniziale AAAA-MM-GG (dal 1999-01-01)",
-      "al": "data finale AAAA-MM-GG (fino al 2026-12-31)",
+      "al": "data finale AAAA-MM-GG (fino al 2027-12-31)",
       "modo": "entrambi, interessi o rivalutazione"
     }
   },
@@ -154,6 +154,12 @@
       "tasso_percento": 1.6,
       "decreto": "DM 10 dicembre 2025",
       "gazzetta_ufficiale": "GU n. 289 del 13/12/2025"
+    },
+    {
+      "dal_anno": 2027,
+      "tasso_percento": 3.4,
+      "decreto": "DM 14 dicembre 2026",
+      "gazzetta_ufficiale": "GU n. 291 del 15/12/2026"
     }
   ],
   "tasso_per_anno": {
@@ -184,12 +190,13 @@
     "2023": 5,
     "2024": 2.5,
     "2025": 2,
-    "2026": 1.6
+    "2026": 1.6,
+    "2027": 3.4
   },
-  "calcolo_fino_al": "2026-12-31",
+  "calcolo_fino_al": "2027-12-31",
   "indice_foi_senza_tabacchi": {
-    "ultimo_mese": "2026-10",
-    "ultimo_valore": 105.4,
+    "ultimo_mese": "2026-11",
+    "ultimo_valore": 105.1,
     "coefficienti_di_raccordo": {
       "base 1995 → 2010": 1.373,
       "base 2010 → 2015": 1.071,
@@ -583,40 +590,42 @@
           103.1,
           103.7,
           104.3,
-          105.4
+          105.4,
+          105.1
         ]
       }
     }
   },
   "coefficienti_da_gennaio": {
-    "1999-01": 1.739,
-    "2000-01": 1.703,
-    "2001-01": 1.652,
-    "2002-01": 1.615,
-    "2003-01": 1.573,
-    "2004-01": 1.542,
-    "2005-01": 1.519,
-    "2006-01": 1.486,
-    "2007-01": 1.464,
-    "2008-01": 1.423,
-    "2009-01": 1.402,
-    "2010-01": 1.384,
-    "2011-01": 1.354,
-    "2012-01": 1.313,
-    "2013-01": 1.284,
-    "2014-01": 1.277,
-    "2015-01": 1.287,
-    "2016-01": 1.283,
-    "2017-01": 1.272,
-    "2018-01": 1.261,
-    "2019-01": 1.252,
-    "2020-01": 1.246,
-    "2021-01": 1.243,
-    "2022-01": 1.188,
-    "2023-01": 1.082,
-    "2024-01": 1.073,
-    "2025-01": 1.058,
-    "2026-01": 1.05
+    "1999-01": 1.734,
+    "2000-01": 1.698,
+    "2001-01": 1.647,
+    "2002-01": 1.61,
+    "2003-01": 1.569,
+    "2004-01": 1.538,
+    "2005-01": 1.514,
+    "2006-01": 1.482,
+    "2007-01": 1.46,
+    "2008-01": 1.419,
+    "2009-01": 1.398,
+    "2010-01": 1.38,
+    "2011-01": 1.35,
+    "2012-01": 1.309,
+    "2013-01": 1.281,
+    "2014-01": 1.274,
+    "2015-01": 1.283,
+    "2016-01": 1.28,
+    "2017-01": 1.268,
+    "2018-01": 1.257,
+    "2019-01": 1.248,
+    "2020-01": 1.242,
+    "2021-01": 1.24,
+    "2022-01": 1.185,
+    "2023-01": 1.079,
+    "2024-01": 1.07,
+    "2025-01": 1.055,
+    "2026-01": 1.047,
+    "2027-01": null
   },
   "metodo": "Interessi = capitale × tasso × giorni / 365 per ogni anno solare (giorno iniziale escluso, finale incluso). Rivalutazione = capitale × coefficiente FOI a 3 decimali. Su un risarcimento: interessi sul capitale rivalutato anno per anno (Cass. SU 1712/1995)."
 }

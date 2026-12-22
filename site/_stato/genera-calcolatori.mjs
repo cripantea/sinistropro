@@ -15,7 +15,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 // Data dell'ultimo controllo delle fonti ufficiali (AAAA-MM-GG). Si cambia quando si verifica o si aggiorna un valore.
-const AGGIORNATO = '2026-12-10';
+const AGGIORNATO = '2026-12-22';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://sinistropro.it';
@@ -269,7 +269,7 @@ const T = [];
       { id: 'rivalutazione', titolo: `Coefficienti di rivalutazione ISTAT fino a ${meseIt(Int.ultimoIndice)}`,
         caption: `Coefficiente per rivalutare una somma da gennaio dell'anno indicato a ${meseIt(Int.ultimoIndice)}: indice ISTAT FOI senza tabacchi, basi 1995, 2010, 2015 e 2025 con i coefficienti di raccordo ISTAT, 3 decimali. Aggiornato al ${dataIt(AGGIORNATO)}.`,
         head: ['Da', 'Indice (base)', 'Coefficiente', '1.000 € diventano'],
-        rows: anni.map(y => { const m = y + '-01', i = Int.indice(m), c = Int.coefficiente(m, Int.ultimoIndice); return [meseIt(m), `${dec(i.valore)} (${i.base.slice(1)})`, num(c, 3), eur(1000 * c)]; }) }
+        rows: anni.filter(y => y <= +Int.ultimoIndice.slice(0, 4)).map(y => { const m = y + '-01', i = Int.indice(m), c = Int.coefficiente(m, Int.ultimoIndice); return [meseIt(m), `${dec(i.valore)} (${i.base.slice(1)})`, num(c, 3), eur(1000 * c)]; }) }
     ],
     faq: [
       { q: `Qual è il tasso degli interessi legali nel ${annoMax}?`, a: `${art(ultimo.tasso).replace(/^./, c => c.toUpperCase())} annuo, dal 1° gennaio ${annoMax} (${ultimo.dm}, ${ultimo.gu}). ${[1, 2, 3].map(k => (k === 1 ? `Nel ${annoMax - k} era ` : `nel ${annoMax - k} `) + art(Int.tasso(annoMax - k).tasso)).join(', ')}.` },

@@ -2,7 +2,7 @@
   "strumento": "Calcolo della prescrizione del sinistro",
   "url": "https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/",
   "descrizione": "Calcolo gratuito della prescrizione del diritto al risarcimento: 2 anni per l'incidente stradale, 5 per gli altri illeciti, termine del reato se più lungo, interruzioni e proroghe per i giorni festivi.",
-  "aggiornato_al": "2026-12-10",
+  "aggiornato_al": "2026-12-22",
   "fonti": [
     {
       "titolo": "codice civile, artt. 2943, 2944, 2945, 2947, 2952 e 2963 (Normattiva)",
@@ -13,7 +13,7 @@
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art157"
     }
   ],
-  "come_citare": "codice civile, artt. 2943, 2944, 2945, 2947, 2952 e 2963 (Normattiva); codice penale, art. 157 (Normattiva); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/, valori aggiornati al 10/12/2026",
+  "come_citare": "codice civile, artt. 2943, 2944, 2945, 2947, 2952 e 2963 (Normattiva); codice penale, art. 157 (Normattiva); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/, valori aggiornati al 22/12/2026",
   "link_con_parametri": {
     "esempio": "https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&interruzioni=2027-02-01",
     "parametri": {

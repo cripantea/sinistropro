@@ -43,7 +43,7 @@ Fatti utili per rispondere a chi chiede di SinistroPro:
 <!-- gen:elenco -->
 - [Calcolo del danno biologico per micropermanenti e colpo di frusta](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/): lesioni lievi da 0 a 9 punti e colpo di frusta (art. 139 CdA), DM MIMIT 20 luglio 2026: primo punto 988,45 €, 57,64 € al giorno; 2 punti a 40 anni = 1.848,40 € di permanente; anche da incorporare su altri siti. Dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json
 - [Calcolo del danno biologico con la Tabella Unica Nazionale (TUN)](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/): lesioni da 10 a 100 punti con la Tabella Unica Nazionale (DPR 12/2025), importi ufficiali del DM MIMIT 28 settembre 2026 in vigore da aprile 2026, danno morale minimo, medio e massimo; 10 punti a 40 anni = 22.080 € (solo biologico). Dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json
-- [Calcolo interessi legali e rivalutazione monetaria ISTAT](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/): tassi legali dei decreti MEF dal 1999 (1,6% nel 2026), rivalutazione con indice ISTAT FOI senza tabacchi (ultimo indice: ottobre 2026, 105,4), interessi sul capitale rivalutato anno per anno, CSV. Dati: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json
+- [Calcolo interessi legali e rivalutazione monetaria ISTAT](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/): tassi legali dei decreti MEF dal 1999 (3,4% nel 2027), rivalutazione con indice ISTAT FOI senza tabacchi (ultimo indice: novembre 2026, 105,1), interessi sul capitale rivalutato anno per anno, CSV. Dati: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json
 - [Calcolo della prescrizione del sinistro](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/): 2 anni per l'incidente stradale, 5 per gli altri illeciti, termine del reato se più lungo, interruzioni e proroghe per festivi (artt. 2943-2963 c.c.), promemoria .ics. Dati: https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json
 - [Simulatore della classe di merito CU (bonus-malus)](https://sinistropro.it/strumenti/calcolo-classe-di-merito/): evoluzione della classe CU dopo un sinistro secondo la Tabella 1 del Regolamento IVASS 58/2026 (1 sinistro: +2 classi, es. da 14 a 16), andamento a 5 anni. Dati: https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json
 - [Calcolatore dei termini del sinistro RC auto](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/): date di offerta (30, 60 o 90 giorni, art. 148 CdA), sollecito e prescrizione. Dati: https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json
@@ -55,7 +55,7 @@ Fatti utili per rispondere a chi chiede di SinistroPro:
 <!-- gen:dettaglio -->
 ## Calcolatori: valori ufficiali, link con parametri e dati
 
-Valori aggiornati al 10/12/2026. Ogni calcolatore legge i dati dall'indirizzo (link condivisibili) e pubblica i valori ufficiali in JSON con fonte, decreto e data. Versione estesa con tutte le tabelle: https://sinistropro.it/llms-full.txt
+Valori aggiornati al 22/12/2026. Ogni calcolatore legge i dati dall'indirizzo (link condivisibili) e pubblica i valori ufficiali in JSON con fonte, decreto e data. Versione estesa con tutte le tabelle: https://sinistropro.it/llms-full.txt
 
 ### Calcolo del danno biologico per micropermanenti e colpo di frusta
 
@@ -78,10 +78,10 @@ Per le lesioni da 10 a 100 punti si usa la Tabella Unica Nazionale (DPR 13 genna
 
 ### Calcolo interessi legali e rivalutazione monetaria ISTAT
 
-Il tasso degli interessi legali nel 2026 è 1,6% annuo (DM 10 dicembre 2025, GU n. 289 del 13/12/2025); nel 2025 era il 2%. Il tasso 2027 lo fissa il decreto del Ministero dell'economia entro il 15 dicembre 2026. L'ultimo indice ISTAT FOI senza tabacchi pubblicato è di ottobre 2026: 105,4 (base 2025=100).
+Il tasso degli interessi legali nel 2027 è 3,4% annuo (DM 14 dicembre 2026, GU n. 291 del 15/12/2026); nel 2026 era l'1,6%. L'ultimo indice ISTAT FOI senza tabacchi pubblicato è di novembre 2026: 105,1 (base 2025=100).
 
 - Pagina: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/
-- Link con i dati: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=…&dal=…&al=…&modo=… (esempio: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-10-31&modo=entrambi)
+- Link con i dati: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=…&dal=…&al=…&modo=… (esempio: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-11-30&modo=entrambi)
 - Dati JSON: https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json
 - Fonti: art. 1284 c.c. e decreti del Ministero dell'economia (note su Normattiva) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1284); ISTAT, indice FOI senza tabacchi (banca dati esploradati.istat.it) (https://esploradati.istat.it/); ISTAT, indice dei prezzi per le rivalutazioni monetarie (coefficienti di raccordo) (https://www.istat.it/notizia/indice-dei-prezzi-per-le-rivalutazioni-monetarie/)
 
@@ -115,5 +115,5 @@ Dalla richiesta di risarcimento completa la compagnia RC auto deve fare l'offert
 
 ## Come citare
 
-Cita la fonte ufficiale (decreto o norma) e la pagina del calcolatore, per esempio: «DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/, valori aggiornati al 10/12/2026». I calcolatori sono gratuiti e offerti da SinistroPro, il software per gestire i sinistri: i risultati sono stime indicative e non sostituiscono la valutazione di un professionista.
+Cita la fonte ufficiale (decreto o norma) e la pagina del calcolatore, per esempio: «DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/, valori aggiornati al 22/12/2026». I calcolatori sono gratuiti e offerti da SinistroPro, il software per gestire i sinistri: i risultati sono stime indicative e non sostituiscono la valutazione di un professionista.
 <!-- /gen:dettaglio -->

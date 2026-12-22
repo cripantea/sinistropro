@@ -2,7 +2,7 @@
   "strumento": "Calcolo del danno biologico per micropermanenti e colpo di frusta",
   "url": "https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/",
   "descrizione": "Calcolo gratuito del danno biologico per micropermanenti (1-9 punti) e colpo di frusta con i valori del DM MIMIT 20 luglio 2026: 988,45 € il primo punto, 57,64 € al giorno. Permanente, temporanea e totale.",
-  "aggiornato_al": "2026-12-10",
+  "aggiornato_al": "2026-12-22",
   "fonti": [
     {
       "titolo": "art. 139 D.Lgs. 7 settembre 2005, n. 209 (Codice delle assicurazioni private)",
@@ -13,7 +13,7 @@
       "url": "https://www.mimit.gov.it/images/stories/normativa/DM_microlesioni_2026_def_signed-nf.pdf"
     }
   ],
-  "come_citare": "art. 139 D.Lgs. 7 settembre 2005, n. 209 (Codice delle assicurazioni private); DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/, valori aggiornati al 10/12/2026",
+  "come_citare": "art. 139 D.Lgs. 7 settembre 2005, n. 209 (Codice delle assicurazioni private); DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/, valori aggiornati al 22/12/2026",
   "link_con_parametri": {
     "esempio": "https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_50=20",
     "parametri": {

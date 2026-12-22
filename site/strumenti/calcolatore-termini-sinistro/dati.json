@@ -2,7 +2,7 @@
   "strumento": "Calcolatore dei termini del sinistro RC auto",
   "url": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/",
   "descrizione": "Calcolatore gratuito: entro quando la compagnia deve fare l'offerta di risarcimento (30, 60 o 90 giorni), quando sollecitare e quando si prescrive il diritto.",
-  "aggiornato_al": "2026-12-10",
+  "aggiornato_al": "2026-12-22",
   "fonti": [
     {
       "titolo": "artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209",
@@ -13,7 +13,7 @@
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2947"
     }
   ],
-  "come_citare": "artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209; codice civile, artt. 2943 e 2947 (Normattiva); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolatore-termini-sinistro/, valori aggiornati al 10/12/2026",
+  "come_citare": "artt. 145, 148 e 149 D.Lgs. 7 settembre 2005, n. 209; codice civile, artt. 2943 e 2947 (Normattiva); calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolatore-termini-sinistro/, valori aggiornati al 22/12/2026",
   "link_con_parametri": {
     "esempio": "https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60",
     "parametri": {

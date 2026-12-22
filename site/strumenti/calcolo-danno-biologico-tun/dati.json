@@ -2,7 +2,7 @@
   "strumento": "Calcolo del danno biologico con la Tabella Unica Nazionale (TUN)",
   "url": "https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/",
   "descrizione": "Calcolo gratuito del danno biologico e morale per lesioni da 10 a 100 punti con la Tabella Unica Nazionale (DPR 12/2025) e gli importi del DM MIMIT 28 settembre 2026, in vigore da aprile 2026.",
-  "aggiornato_al": "2026-12-10",
+  "aggiornato_al": "2026-12-22",
   "fonti": [
     {
       "titolo": "art. 138 D.Lgs. 7 settembre 2005, n. 209",
@@ -17,7 +17,7 @@
       "url": "https://www.mimit.gov.it/images/stories/normativa/DM_macrolesioni_2026_def_signed-nf.pdf"
     }
   ],
-  "come_citare": "art. 138 D.Lgs. 7 settembre 2005, n. 209; DPR 13 gennaio 2025, n. 12 (GU n. 40 del 18/02/2025, S.O. n. 4); DM MIMIT 28 settembre 2026, GU n. 235 del 09/10/2026, S.O. n. 41; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/, valori aggiornati al 10/12/2026",
+  "come_citare": "art. 138 D.Lgs. 7 settembre 2005, n. 209; DPR 13 gennaio 2025, n. 12 (GU n. 40 del 18/02/2025, S.O. n. 4); DM MIMIT 28 settembre 2026, GU n. 235 del 09/10/2026, S.O. n. 41; calcolo di SinistroPro.it, https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/, valori aggiornati al 22/12/2026",
   "link_con_parametri": {
     "esempio": "https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&morale=med",
     "parametri": {
