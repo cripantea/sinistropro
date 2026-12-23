@@ -156,3 +156,40 @@ test('chi ha aperto il sinistro può eliminarlo; con lui spariscono anche i file
     expect(Pratica::whereKey($mio->id)->exists())->toBeFalse();
     \Illuminate\Support\Facades\Storage::disk('s3')->assertMissing('allegati/prova.pdf');
 });
+
+// ── Controllo dicembre 2026 ──────────────────────────────────────────────────────────────
+
+test('gli esterni non ricevono la rubrica nel sinistro, nella posta del sinistro, in apertura e nella board', function () {
+    Contatto::create(['tenant_id' => $this->tenantA->id, 'tags' => ['studio peritale'], 'nome' => 'Studio Riservato', 'email' => 'riservato@example.test', 'telefono' => '3330000000']);
+
+    $this->actingAs($this->externalA);
+    $this->get("/pratiche/{$this->praticaA->id}")->assertInertia(fn ($p) => $p->where('categorieRubrica', []));
+    expect($this->getJson("/pratiche/{$this->praticaA->id}/email")->json('rubrica'))->toBe([]);
+    $this->get('/pratiche/create')->assertInertia(fn ($p) => $p->where('rubrica', []));
+    $this->get('/pratiche/kanban')->assertInertia(fn ($p) => $p->where('rubrica', []));
+
+    // Il collega interno la vede ancora.
+    $this->actingAs($this->userA)->get("/pratiche/{$this->praticaA->id}")
+        ->assertInertia(fn ($p) => $p->where('categorieRubrica', fn ($c) => count($c) > 0));
+});
+
+test('l\'esterno non cambia la compagnia nemmeno dal salvataggio del sinistro', function () {
+    $this->praticaA->update(['compagnia' => 'Generali']);
+    $this->actingAs($this->externalA)->putJson("/pratiche/{$this->praticaA->id}", ['current_status_id' => $this->statoA->id, 'compagnia' => 'Altra']);
+    expect($this->praticaA->fresh()->compagnia)->toBe('Generali');
+});
+
+test('server di posta scritti a mano: niente indirizzi interni né porte non di posta', function () {
+    $this->actingAs($this->adminA);
+    $base = ['email' => 'a@example.test', 'password' => 'x', 'avanzate' => true, 'host' => 'smtp.example.test', 'port' => 587, 'imap_host' => 'imap.example.test', 'imap_port' => 993];
+
+    $this->post('/impostazioni/email', ['host' => '127.0.0.1'] + $base)->assertSessionHasErrors('host');
+    $this->post('/impostazioni/email', ['imap_host' => '10.0.0.5'] + $base)->assertSessionHasErrors('imap_host');
+    $this->post('/impostazioni/email', ['host' => 'localhost'] + $base)->assertSessionHasErrors('host');
+    $this->post('/impostazioni/email', ['port' => 6379] + $base)->assertSessionHasErrors('port');
+});
+
+test('il download degli allegati email è sempre come file, col nome giusto', function () {
+    expect(\App\Services\AllegatoService::disposizioneDownload("pagina \"x\".html"))->toBe('attachment; filename="pagina x.html"; filename*=UTF-8\'\'pagina%20x.html')
+        ->and(\App\Services\AllegatoService::disposizioneDownload('perizia è.pdf'))->toStartWith('attachment; filename="perizia _.pdf"');
+});

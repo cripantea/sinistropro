@@ -111,6 +111,10 @@ class ImpostazioniEmailController extends Controller
             ];
         }
 
+        if (! empty($data['avanzate'])) {
+            $this->soloServerDiPosta($config);
+        }
+
         if ($errore = $tester->test($config + ['password' => $password], $provider['chiave'] ?? null)) {
             throw ValidationException::withMessages(['password' => $errore]);
         }
@@ -357,5 +361,25 @@ class ImpostazioniEmailController extends Controller
     private function tenant(): Tenant
     {
         return AccessoImpostazioni::tenant();
+    }
+
+    /**
+     * Server scritti a mano: solo indirizzi pubblici e porte di posta, così il collegamento di prova
+     * non può essere usato per raggiungere servizi interni del server (127.0.0.1, rete privata…).
+     */
+    private function soloServerDiPosta(array $config): void
+    {
+        $porte = ['port' => [25, 465, 587, 2525], 'imap_port' => [143, 993]];
+        foreach (['host' => 'port', 'imap_host' => 'imap_port'] as $campoHost => $campoPorta) {
+            if (! in_array((int) $config[$campoPorta], $porte[$campoPorta], true)) {
+                throw ValidationException::withMessages([$campoPorta => 'Porta non valida per un server di posta (invio: 25, 465, 587; ricezione: 143, 993).']);
+            }
+            $host = trim((string) $config[$campoHost]);
+            $ip = filter_var($host, FILTER_VALIDATE_IP) ? [$host] : (gethostbynamel($host) ?: []);
+            $interni = array_filter($ip, fn ($x) => ! filter_var($x, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE));
+            if ($interni || Str::lower($host) === 'localhost') {
+                throw ValidationException::withMessages([$campoHost => 'Questo server non è raggiungibile da SinistroPro: scrivi l\'indirizzo pubblico del server di posta.']);
+            }
+        }
     }
 }

@@ -95,7 +95,8 @@ class WhatsappConversationController extends Controller
     public function index(): JsonResponse
     {
         $tenantId = TenantContext::id();
-        $nomi = self::rubrica((int) $tenantId);
+        // Gli esterni (periti, carrozzerie…) non vedono la rubrica: per loro solo i nomi dei clienti.
+        $nomi = self::rubrica((int) $tenantId, auth()->user()->role !== 'external');
 
         $conversations = WhatsappConversation::where('tenant_id', $tenantId)
             ->orderByRaw('last_message_at IS NULL, last_message_at DESC')
@@ -110,10 +111,10 @@ class WhatsappConversationController extends Controller
      *
      * @return array<string, string>
      */
-    private static function rubrica(int $tenantId): array
+    private static function rubrica(int $tenantId, bool $conContatti = true): array
     {
         $nomi = [];
-        foreach ([\App\Models\Contatto::class, \App\Models\Cliente::class] as $modello) {
+        foreach (array_filter([$conContatti ? \App\Models\Contatto::class : null, \App\Models\Cliente::class]) as $modello) {
             $modello::acrossAllTenants()->where('tenant_id', $tenantId)->whereNotNull('telefono')->where('telefono', '!=', '')
                 ->toBase()->select('nome', 'telefono')->orderBy('id')
                 ->each(function ($r) use (&$nomi) {
@@ -129,6 +130,8 @@ class WhatsappConversationController extends Controller
     /** Ricerca per "Cerca o inizia una nuova chat": clienti e contatti con quel nome o numero. */
     public function cerca(Request $request): JsonResponse
     {
+        // Rubrica e anagrafica clienti: non per gli esterni (stessa regola di ContattoController).
+        abort_if($request->user()->role === 'external', 403);
         $tenantId = (int) TenantContext::id();
         $q = trim((string) $request->query('q', ''));
         if (mb_strlen($q) < 2) {
@@ -163,6 +166,7 @@ class WhatsappConversationController extends Controller
     /** Apre (o ritrova) la chat con un numero, anche mai scritto prima: come "Nuova chat" di WhatsApp. */
     public function apri(Request $request): JsonResponse
     {
+        abort_if($request->user()->role === 'external', 403);
         $tenantId = (int) TenantContext::id();
         abort_unless($tenantId > 0, 403);
         $data = $request->validate(['telefono' => ['required', 'string', 'max:30'], 'nome' => ['nullable', 'string', 'max:255']]);

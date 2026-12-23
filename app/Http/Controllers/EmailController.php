@@ -208,7 +208,7 @@ class EmailController extends Controller
         return response()->json([
             'messages' => $tutte,
             'destinatari' => $destinatari['scelti'],
-            'rubrica' => $destinatari['rubrica'],
+            'rubrica' => auth()->user()->role === 'external' ? [] : $destinatari['rubrica'],
             'oggetto' => 'Sinistro '.ltrim($pratica->numero, '#').($pratica->cliente?->nome ? ' — '.$pratica->cliente->nome : ''),
             'emailConfigured' => (bool) ($settings && $settings->is_active && $settings->host),
         ]);
@@ -407,6 +407,9 @@ class EmailController extends Controller
         $command = $s3Client->getCommand('GetObject', [
             'Bucket' => config('filesystems.disks.s3.bucket'),
             'Key' => $attachment->s3_key,
+            // Il file arriva da un mittente esterno: sempre scaricato, mai aperto come pagina (HTML/SVG).
+            'ResponseContentDisposition' => \App\Services\AllegatoService::disposizioneDownload((string) $attachment->filename),
+            'ResponseContentType' => 'application/octet-stream',
         ]);
 
         $url = (string) $s3Client->createPresignedRequest($command, self::PRESIGNED_TTL)->getUri();

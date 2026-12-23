@@ -53,3 +53,13 @@ test('nuova chat: si apre con un numero mai scritto, senza doppioni, col nome de
     $this->postJson('/whatsapp/conversations', ['telefono' => '123'])->assertStatus(422);
     expect(WhatsappConversation::where('tenant_id', $this->altro->id)->count())->toBe(0);
 });
+
+test('gli esterni non cercano in rubrica né aprono chat, e non vedono i nomi dei contatti', function () {
+    $esterno = User::factory()->create(['tenant_id' => $this->tenant->id, 'role' => 'external']);
+    WhatsappConversation::create(['tenant_id' => $this->tenant->id, 'phone_number' => '393409998888']);
+    $this->actingAs($esterno);
+
+    $this->getJson('/whatsapp/cerca?q=studio')->assertForbidden();
+    $this->postJson('/whatsapp/conversations', ['telefono' => '3896542866'])->assertForbidden();
+    expect($this->getJson('/whatsapp/conversations')->json('conversations.0.contactName'))->toBeNull();
+});

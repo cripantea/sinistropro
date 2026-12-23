@@ -50,6 +50,15 @@ class AllegatoService
         return (string) $s3Client->createPresignedRequest($command, self::PRESIGNED_TTL)->getUri();
     }
 
+    /** Intestazione Content-Disposition "attachment" con il nome del file (anche accentato). */
+    public static function disposizioneDownload(string $nome): string
+    {
+        $nome = trim(str_replace(["\r", "\n", '"', '\\'], '', $nome)) ?: 'allegato';
+        $ascii = preg_replace('/[^\x20-\x7E]/u', '_', $nome);
+
+        return 'attachment; filename="'.$ascii.'"; filename*=UTF-8\'\''.rawurlencode($nome);
+    }
+
     public function delete(Allegato $allegato): void
     {
         $this->assertTenantOwnership($allegato);

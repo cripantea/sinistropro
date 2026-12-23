@@ -200,7 +200,8 @@ class PraticaController extends Controller
             'statuses'      => $statuses,
             'pratiche'      => $pratiche,
             'periti'        => $periti,
-            'rubrica'       => self::rubricaApertura(),
+            // Gli esterni non vedono la rubrica (come in ContattoController).
+            'rubrica'       => auth()->user()->role === 'external' ? [] : self::rubricaApertura(),
             // Per aprire un sinistro direttamente dalla Board.
             'compagnie'     => $this->compagnie(),
             'chiediVeicolo' => $tenant->hasFeature('veicoli'),
@@ -220,7 +221,7 @@ class PraticaController extends Controller
             // I clienti si cercano mentre si digita (clienti.cerca): non si caricano più tutti nella pagina.
             'chiediVeicolo' => $tenant->hasFeature('veicoli'),
             'periti'  => Contatto::tag(Contatto::TAG_PERITO)->where('is_active', true)->orderBy('nome')->get(['id', 'nome']),
-            'rubrica' => self::rubricaApertura(),
+            'rubrica' => $user->role === 'external' ? [] : self::rubricaApertura(),
             'compagnie' => $this->compagnie(),
         ]);
     }
@@ -335,7 +336,7 @@ class PraticaController extends Controller
         return Inertia::render('Pratiche/Show', [
             'pratica'         => $pratica,
             'puoEliminare'    => self::puoEliminare($pratica),
-            'categorieRubrica' => self::categorieRubrica(),
+            'categorieRubrica' => auth()->user()->role === 'external' ? [] : self::categorieRubrica(),
             'firme'           => FirmaEmailController::elenco(),
             'categories'      => $enabledCategories,
             'moduleTemplates' => $moduleTemplates,
@@ -384,7 +385,8 @@ class PraticaController extends Controller
         $pratica->update([
             'current_status_id' => $newStatusId,
             'custom_fields'     => $customFields ?: null,
-        ] + ($request->has('compagnia') ? ['compagnia' => trim((string) $request->input('compagnia')) ?: null] : []));
+        // La compagnia non la cambiano gli esterni (come in updateCompagnia).
+        ] + ($request->has('compagnia') && $request->user()->role !== 'external' ? ['compagnia' => trim((string) $request->input('compagnia')) ?: null] : []));
 
         // Event-driven: lancia il sistema Automazioni se lo stato è cambiato.
         if ($newStatusId && $newStatusId != $oldStatusId) {
