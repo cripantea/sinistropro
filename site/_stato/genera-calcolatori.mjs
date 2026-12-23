@@ -598,11 +598,15 @@ const microPagine = [];
     const titolo = `${pt} di invalidità a ${e} anni: ${eur(r.permanente)} (micropermanenti ${V.decorrenza.slice(-4)})`;
     const descr = `Danno biologico permanente di ${pt} a ${e} anni con i valori del ${V.decreto} (art. 139 CdA): ${eur(r.permanente)}. Calcolo passo per passo, colpo di frusta e invalidità temporanea.`;
     const risp = `Con i valori in vigore da ${V.decorrenza} (${V.decreto}, ${V.gu}) un danno biologico permanente di <b>${pt}</b> per una persona di <b>${e} anni</b> vale <b>${eur(r.permanente)}</b> (art. 139 del Codice delle assicurazioni, lesioni lievi da incidente stradale). A questo si aggiunge l'invalidità temporanea: ${eur(V.giorno)} per ogni giorno al 100%.`;
+    // Le stesse domande sono scritte nella pagina (sezione «Domande»): FAQPage solo con testo visibile.
+    const faqPag = [
+      { q: `Quanto vale un danno biologico di ${pt} a ${e} anni?`, a: risp },
+      { q: `Quanto vale un colpo di frusta con ${pt} a ${e} anni?`, a: `Se il medico legale riconosce ${pt} di danno permanente, accertato con un esame strumentale (art. 139, comma 2), il permanente vale ${eur(r.permanente)}; si aggiunge l'invalidità temporanea (${eur(V.giorno)} al giorno al 100%). Senza accertamento strumentale si risarcisce solo la temporanea.` },
+    ];
     const ld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebPage', name: titolo, url: u, inLanguage: 'it-IT', dateModified: AGGIORNATO, description: descr, isPartOf: { '@type': 'WebSite', name: 'SinistroPro', url: BASE + '/' }, publisher: PUB,
         about: { '@type': 'WebApplication', name: micro.app, url: url(micro.slug) } },
-      { '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `Quanto vale un danno biologico di ${pt} a ${e} anni?`, acceptedAnswer: { '@type': 'Answer', text: testo(risp) } },
-        { '@type': 'Question', name: `Quanto vale un colpo di frusta con ${pt} a ${e} anni?`, acceptedAnswer: { '@type': 'Answer', text: `Se il medico legale riconosce ${pt} di danno permanente, accertato con un esame strumentale (art. 139, comma 2), il permanente vale ${eur(r.permanente)}; si aggiunge l'invalidità temporanea (${eur(V.giorno)} al giorno al 100%). Senza accertamento strumentale si risarcisce solo la temporanea.` } }] },
+      { '@type': 'FAQPage', mainEntity: faqPag.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: testo(f.a) } })) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'SinistroPro', item: BASE + '/' },
         { '@type': 'ListItem', position: 2, name: 'Strumenti gratuiti', item: BASE + '/strumenti/' },
@@ -664,7 +668,8 @@ ${JSON.stringify(ld, null, 2)}
       <div class="fs-table-wrap"><table class="sp-num"><caption>Danno permanente di ${pt} per età. ${capt}</caption><thead><tr><th scope="col">Età</th><th scope="col">Danno permanente</th></tr></thead><tbody>${stessiPunti.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>
       <h2 id="altri-punti">Altri punti a ${e} anni</h2>
       <div class="fs-table-wrap"><table class="sp-num"><caption>Danno permanente da 1 a 9 punti a ${e} anni. ${capt}</caption><thead><tr><th scope="col">Punti</th><th scope="col">Danno permanente</th></tr></thead><tbody>${stessaEta.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>
-      <p>Tutti i valori, la formula e il calcolatore completo: <a href="../">calcolo del danno biologico per micropermanenti e colpo di frusta</a>. Dati in JSON: <a href="../dati.json">dati.json</a>.</p>
+      <h2 id="domande">Domande</h2>
+${faqHtml(faqPag)}      <p>Tutti i valori, la formula e il calcolatore completo: <a href="../">calcolo del danno biologico per micropermanenti e colpo di frusta</a>. Dati in JSON: <a href="../dati.json">dati.json</a>.</p>
   </div></div>
 </section>
 <section class="fs-section fs-section--tight">
@@ -693,12 +698,16 @@ ${footer}
 
 // ---------- sitemap ----------
 {
-  const f = path.join(SITE, 'sitemap.xml');
+  // sitemap.xml è l'indice; le pagine strumento stanno in sitemap-strumenti.xml (vedi genera-agenti.mjs).
+  const f = path.join(SITE, 'sitemap-strumenti.xml');
   let x = fs.readFileSync(f, 'utf8');
   if (!x.includes('<!-- gen:calcolatori -->')) x = x.replace('</urlset>', '  <!-- gen:calcolatori -->\n  <!-- /gen:calcolatori -->\n</urlset>');
   for (const t of T) x = x.replace(new RegExp(`(<loc>${url(t.slug).replace(/[.]/g, '\\.')}</loc><lastmod>)[^<]*`), `$1${AGGIORNATO}`);
   x = sostituisci(x, 'calcolatori', microPagine.map(u => `  <url><loc>${u}</loc><lastmod>${AGGIORNATO}</lastmod></url>`).join('\n') + '\n', f);
   scrivi(f, x);
+  const fi = path.join(SITE, 'sitemap.xml');
+  const ultima = [...x.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]).sort().pop();
+  scrivi(fi, fs.readFileSync(fi, 'utf8').replace(/(<loc>https:\/\/sinistropro\.it\/sitemap-strumenti\.xml<\/loc><lastmod>)[^<]*/, `$1${ultima}`));
 }
 
 // ---------- llms.txt e llms-full.txt ----------

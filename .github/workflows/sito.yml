@@ -47,11 +47,14 @@ jobs:
               for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(f, encoding='utf-8').read(), re.S):
                   try: json.loads(b)
                   except Exception as e: print('JSON-LD non valido in', f, e); ok = False
-          try: xml.dom.minidom.parse('sitemap.xml')
-          except Exception as e: print('sitemap.xml non valida', e); ok = False
+          for sm in glob.glob('sitemap*.xml'):
+              try: xml.dom.minidom.parse(sm)
+              except Exception as e: print(sm, 'non valida', e); ok = False
           sys.exit(0 if ok else 1)
           PY
           for f in assets/*.js; do node --check "$f"; done
+      - name: FAQ del JSON-LD visibili nella pagina, parola per parola
+        run: node site/_stato/genera-agenti.mjs --controlla
 
   pubblica:
     needs: controlli
@@ -74,7 +77,7 @@ jobs:
       - name: Verifica in produzione
         run: |
           sleep 5
-          for u in / /prova/ /demo/ /robots.txt /sitemap.xml; do
+          for u in / /prova/ /demo/ /robots.txt /sitemap.xml /sitemap-core.xml /prezzi/index.md; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://sinistropro.it$u")
             echo "$u → $code"
             test "$code" = "200" || { echo "La produzione non risponde su $u"; exit 1; }

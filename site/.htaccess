@@ -1,0 +1,32 @@
+# Markdown per gli agenti AI: ogni pagina ha index.md accanto a index.html.
+# Funziona solo se il VirtualHost permette queste direttive (AllowOverride FileInfo) e se
+# mod_rewrite e mod_headers sono attivi: vedi site/_stato/apache-markdown.sh.
+
+AddType "text/markdown; charset=utf-8" .md
+AddCharset utf-8 .txt .json .xml
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # I test dei calcolatori servono solo in sviluppo: mai pubblicati.
+  RewriteRule (^|/)test[^/]*\.mjs$ - [F,L]
+
+  # /prezzi.md → /prezzi/index.md
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.md -f
+  RewriteRule ^(.+)\.md$ /$1/index.md [L]
+
+  # Accept: text/markdown (senza text/html) su una pagina che ha il suo index.md → il Markdown.
+  # Una pagina senza index.md risponde con l'HTML di sempre, mai 404.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+  RewriteRule ^(.*/)?$ /$1index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # La stessa pagina cambia con Accept: i proxy e le CDN devono saperlo.
+  Header merge Vary Accept
+  <FilesMatch "\.md$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>

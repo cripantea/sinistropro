@@ -1,55 +1,36 @@
-# sinistropro.it — tutto il sito è pubblico e leggibile, anche dai motori AI.
+# sinistropro.it — tutto il sito pubblico è leggibile, anche dai motori AI.
+# Le aree private dell'app stanno su login.sinistropro.it (robots a parte); qui restano chiusi
+# gli strumenti interni e le pagine di prova.
 
 User-agent: *
 Allow: /
+Disallow: /_stato/
+Disallow: /test-agenzia/
 
-# Motori AI: ricerca e risposta in tempo reale (sono questi che portano visite)
+# Motori AI (stessi 17 di fusionwa.com): ricerca, lettura su richiesta dell'utente, addestramento.
+# Google-Extended e Applebot-Extended non sono crawler: sono i permessi per Gemini e Apple Intelligence.
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: bingbot
-Allow: /
-
-User-agent: DuckAssistBot
-Allow: /
-
-User-agent: MistralAI-User
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-# Motori AI: addestramento dei modelli (vogliamo che conoscano il nome SinistroPro)
 User-agent: GPTBot
-Allow: /
-
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Claude-Code
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: MistralAI-Index
 User-agent: CCBot
 Allow: /
+Disallow: /_stato/
+Disallow: /test-agenzia/
 
+# Ogni pagina ha anche la versione Markdown (index.md accanto all'HTML, oppure Accept: text/markdown).
 # Indice per gli assistenti AI: https://sinistropro.it/llms.txt (versione estesa: /llms-full.txt)
 
 Sitemap: https://sinistropro.it/sitemap.xml
