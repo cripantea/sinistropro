@@ -5,15 +5,15 @@ canonical: https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermane
 source: https://sinistropro.it
 ---
 
-[SinistroPro](https://sinistropro.it/) › [Strumenti](https://sinistropro.it/strumenti/) › [Danno biologico micropermanenti](../) › 1 punto a 20 anni
+[SinistroPro](https://sinistropro.it/) › [Strumenti](https://sinistropro.it/strumenti/) › [Danno biologico micropermanenti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/) › 1 punto a 20 anni
 
 # 1 punto di invalidità a 20 anni: *939,03 €*
 
 **Risposta rapida.** Con i valori in vigore da aprile 2026 (DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026) un danno biologico permanente di **1 punto** per una persona di **20 anni** vale **939,03 €** (art. 139 del Codice delle assicurazioni, lesioni lievi da incidente stradale). A questo si aggiunge l'invalidità temporanea: 57,64 € per ogni giorno al 100%.
 
-Calcolo di **SinistroPro**, il software per gestire i sinistriValori aggiornati al 22/12/2026 · DM 20 luglio 2026
+Calcolo di **SinistroPro**, il software per gestire i sinistri Valori aggiornati al 22/12/2026 · DM 20 luglio 2026
 
-[Aggiungi i giorni di invalidità nel calcolatore](../?punti=1&eta=20)
+[Aggiungi i giorni di invalidità nel calcolatore](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=1&eta=20)
 
 ## Come si arriva a 939,03 €
 
@@ -35,10 +35,10 @@ I giorni di invalidità temporanea e la loro percentuale li stabilisce il medico
 
 | Giorni di invalidità | Temporanea | Totale |
 | --- | --- | --- |
-| 10 giorni al 100% | 576,40 € | [1.515,43 €](../?punti=1&eta=20&giorni_100=10) |
-| 20 giorni al 50% | 576,40 € | [1.515,43 €](../?punti=1&eta=20&giorni_50=20) |
-| 10 giorni al 100%, 20 al 50% e 15 al 25% | 1.368,95 € | [2.307,98 €](../?punti=1&eta=20&giorni_100=10&giorni_50=20&giorni_25=15) |
-| 15 giorni al 100%, 15 al 75% e 30 al 50% | 2.377,65 € | [3.316,68 €](../?punti=1&eta=20&giorni_100=15&giorni_75=15&giorni_50=30) |
+| 10 giorni al 100% | 576,40 € | [1.515,43 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=1&eta=20&giorni_100=10) |
+| 20 giorni al 50% | 576,40 € | [1.515,43 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=1&eta=20&giorni_50=20) |
+| 10 giorni al 100%, 20 al 50% e 15 al 25% | 1.368,95 € | [2.307,98 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=1&eta=20&giorni_100=10&giorni_50=20&giorni_25=15) |
+| 15 giorni al 100%, 15 al 75% e 30 al 50% | 2.377,65 € | [3.316,68 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=1&eta=20&giorni_100=15&giorni_75=15&giorni_50=30) |
 
 Colpo di frusta: il danno permanente si riconosce solo se accertato con un esame strumentale (art. 139, comma 2); altrimenti si risarcisce solo la temporanea. Il giudice può aumentare l'importo fino al 20% (comma 3).
 
@@ -49,12 +49,12 @@ Colpo di frusta: il danno permanente si riconosce solo se accertato con un esame
 | Età | Danno permanente |
 | --- | --- |
 | **20 anni** | 939,03 € |
-| [30 anni](../1-punto-30-anni/) | 889,61 € |
-| [40 anni](../1-punto-40-anni/) | 840,18 € |
-| [50 anni](../1-punto-50-anni/) | 790,76 € |
-| [60 anni](../1-punto-60-anni/) | 741,34 € |
-| [70 anni](../1-punto-70-anni/) | 691,92 € |
-| [80 anni](../1-punto-80-anni/) | 642,49 € |
+| [30 anni](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-30-anni/) | 889,61 € |
+| [40 anni](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-40-anni/) | 840,18 € |
+| [50 anni](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-50-anni/) | 790,76 € |
+| [60 anni](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-60-anni/) | 741,34 € |
+| [70 anni](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-70-anni/) | 691,92 € |
+| [80 anni](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-80-anni/) | 642,49 € |
 
 ## Altri punti a 20 anni
 
@@ -63,14 +63,14 @@ Colpo di frusta: il danno permanente si riconosce solo se accertato con un esame
 | Punti | Danno permanente |
 | --- | --- |
 | **1 punto** | 939,03 € |
-| [2 punti](../2-punti-20-anni/) | 2.065,86 € |
-| [3 punti](../3-punti-20-anni/) | 3.380,50 € |
-| [4 punti](../4-punti-20-anni/) | 4.882,94 € |
-| [5 punti](../5-punti-20-anni/) | 7.042,71 € |
-| [6 punti](../6-punti-20-anni/) | 9.578,08 € |
-| [7 punti](../7-punti-20-anni/) | 12.489,07 € |
-| [8 punti](../8-punti-20-anni/) | 15.775,66 € |
-| [9 punti](../9-punti-20-anni/) | 19.437,87 € |
+| [2 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-20-anni/) | 2.065,86 € |
+| [3 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-20-anni/) | 3.380,50 € |
+| [4 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-20-anni/) | 4.882,94 € |
+| [5 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-20-anni/) | 7.042,71 € |
+| [6 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-20-anni/) | 9.578,08 € |
+| [7 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-20-anni/) | 12.489,07 € |
+| [8 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-20-anni/) | 15.775,66 € |
+| [9 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-20-anni/) | 19.437,87 € |
 
 ## Domande
 
@@ -82,7 +82,7 @@ Con i valori in vigore da aprile 2026 (DM MIMIT 20 luglio 2026, GU Serie General
 
 Se il medico legale riconosce 1 punto di danno permanente, accertato con un esame strumentale (art. 139, comma 2), il permanente vale 939,03 €; si aggiunge l'invalidità temporanea (57,64 € al giorno al 100%). Senza accertamento strumentale si risarcisce solo la temporanea.
 
-Tutti i valori, la formula e il calcolatore completo: [calcolo del danno biologico per micropermanenti e colpo di frusta](../). Dati in JSON: [dati.json](../dati.json).
+Tutti i valori, la formula e il calcolatore completo: [calcolo del danno biologico per micropermanenti e colpo di frusta](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/). Dati in JSON: [dati.json](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json).
 
 Per professionisti
 

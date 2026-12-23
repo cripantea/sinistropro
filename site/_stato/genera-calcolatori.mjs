@@ -159,9 +159,12 @@ const T = [];
 }
 
 // 2. TUN
+// Griglia delle pagine statiche TUN = stessa griglia della tabella pubblicata nel calcolatore.
+const PUNTI_TUN = [10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100], ETA_TUN = [20, 30, 40, 50, 60, 70];
+const slugTun = (p, e) => `${p}-punti-${e}-anni`;
 {
   const V = Tun.VALORI;
-  const PUNTI = [10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100], ETA = [20, 30, 40, 50, 60, 70];
+  const PUNTI = PUNTI_TUN, ETA = ETA_TUN;
   const r10 = Tun.calcola({ punti: 10, eta: 40 }), r20 = Tun.calcola({ punti: 20, eta: 40 }), r25 = Tun.calcola({ punti: 25, eta: 40 });
   const P = { punti: 'punti', eta: 'eta', dataSinistro: 'data', g100: 'giorni_100', g75: 'giorni_75', g50: 'giorni_50', g25: 'giorni_25', morale: 'morale', personalizzazione: 'personalizzazione' };
   const params = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [P[k], v]));
@@ -193,11 +196,11 @@ const T = [];
     tabelle: [
       { id: 'tabella', titolo: 'TUN 2026: solo danno biologico per punti ed età',
         caption: `Tabella Unica Nazionale, Allegato II tabella 1 (solo danno biologico), importi del ${V.decreto} (${V.gu}), in vigore da ${V.decorrenza}. Aggiornato al ${dataIt(AGGIORNATO)}.`,
-        head: ['Punti', ...ETA.map(e => e + ' anni')], rows: PUNTI.map(p => [p + ' punti', ...ETA.map(e => eur(Tun.biologico(p, e), 0))]) },
+        head: ['Punti', ...ETA.map(e => e + ' anni')], rows: PUNTI.map(p => [p + ' punti', ...ETA.map(e => `<a href="${slugTun(p, e)}/">${eur(Tun.biologico(p, e), 0)}</a>`)]) },
       { id: 'tabella-morale', titolo: 'TUN 2026 a 40 anni: con il danno morale minimo, medio e massimo',
         caption: `Tabella Unica Nazionale, Allegato II tabelle 1, 2.A, 2.B e 2.C, età 40 anni, ${V.decreto}. Aggiornato al ${dataIt(AGGIORNATO)}.`,
         head: ['Punti', 'Solo biologico', 'Morale minimo', 'Morale medio', 'Morale massimo'],
-        rows: PUNTI.map(p => { const r = Tun.calcola({ punti: p, eta: 40 }); return [p + ' punti', eur(r.tabella.bio, 0), eur(r.tabella.min, 0), eur(r.tabella.med, 0), eur(r.tabella.max, 0)]; }) }
+        rows: PUNTI.map(p => { const r = Tun.calcola({ punti: p, eta: 40 }); return [`<a href="${slugTun(p, 40)}/">${p} punti</a>`, eur(r.tabella.bio, 0), eur(r.tabella.min, 0), eur(r.tabella.med, 0), eur(r.tabella.max, 0)]; }) }
     ],
     faq: [
       { q: 'Che cos\'è la Tabella Unica Nazionale (TUN)?', a: `È la tabella di legge per risarcire le lesioni gravi (da 10 a 100 punti di invalidità) da incidente stradale e da responsabilità sanitaria. È stata adottata con il ${V.dpr} (art. 138 del Codice delle assicurazioni) e i suoi importi si aggiornano ogni anno: quelli in vigore da ${V.decorrenza} sono del ${V.decreto}.` },
@@ -222,6 +225,7 @@ const T = [];
       eccezioni_arrotondamento: { tabella_1: { '50 punti, 1 anno': -1, '44 punti, 63 anni': -1, '44 punti, 90 anni': -1 }, tabella_2C: { '25 punti, 1 anno': -1, '85 punti, 1 anno': -1, '90 punti, 1 anno': -1 } },
       tabella_compatta_eur: Object.fromEntries(PUNTI.map(p => [p, Object.fromEntries(ETA.map(e => { const r = Tun.calcola({ punti: p, eta: e }); return [e, r.tabella]; }))]))
     },
+    pagine: { PUNTI, ETA },
     llms: `lesioni da 10 a 100 punti con la Tabella Unica Nazionale (DPR 12/2025), importi ufficiali del ${V.decreto} in vigore da ${V.decorrenza}, danno morale minimo, medio e massimo; 10 punti a 40 anni = ${eur(r10.biologico, 0)} (solo biologico)`
   });
 }
@@ -623,6 +627,7 @@ const microPagine = [];
 <title>${esc(titolo)}</title>
 <meta name="description" content="${esc(descr)}">
 <link rel="canonical" href="${u}">
+<link rel="alternate" type="text/markdown" href="index.md">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="SinistroPro">
@@ -696,6 +701,125 @@ ${footer}
   for (const d of fs.readdirSync(dir)) if (/^\d+-punt[oi]-\d+-anni$/.test(d) && !validi.has(d)) { fs.rmSync(path.join(dir, d), { recursive: true }); cambiati.push('rimossa ' + d); }
 }
 
+
+// ---------- pagine statiche TUN (lesioni da 10 a 100 punti) ----------
+const tun = T.find(t => t.slug === 'calcolo-danno-biologico-tun');
+{
+  const dir = path.join(STR, tun.slug);
+  const tool = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  const header = tool.match(/<header class="fs-header">[\s\S]*?<\/header>/)[0];
+  const footer = tool.match(/<footer[\s\S]*?<\/footer>/)[0];
+  const testaComune = tool.slice(tool.indexOf('<link rel="icon"'), tool.indexOf('<script src="/assets/pixel.js"></script>') + '<script src="/assets/pixel.js"></script>'.length);
+  const V = Tun.VALORI, { PUNTI, ETA } = tun.pagine;
+  const validi = new Set();
+  for (const p of PUNTI) for (const e of ETA) {
+    const s = slugTun(p, e); validi.add(s);
+    const u = `${url(tun.slug)}${s}/`;
+    const r = Tun.calcola({ punti: p, eta: e });
+    const anno = V.decorrenza.slice(-4);
+    const titolo = `${p} punti di invalidità a ${e} anni con la TUN: ${eur(r.biologico, 0)} (${anno})`;
+    const descr = `Danno biologico di ${p} punti a ${e} anni con la Tabella Unica Nazionale e gli importi del ${V.decreto}: ${eur(r.biologico, 0)}, con danno morale da ${eur(r.tabella.min, 0)} a ${eur(r.tabella.max, 0)}. Calcolo passo per passo.`;
+    const risp = `Con la Tabella Unica Nazionale (${V.dpr}) e gli importi del ${V.decreto} (${V.gu}), in vigore da ${V.decorrenza}, un danno biologico permanente di <b>${p} punti</b> per una persona di <b>${e} anni</b> vale <b>${eur(r.biologico, 0)}</b>. Con il danno morale si arriva a ${eur(r.tabella.min, 0)} (minimo), ${eur(r.tabella.med, 0)} (medio) o ${eur(r.tabella.max, 0)} (massimo). Vale per i sinistri avvenuti dopo il ${dataLunga(V.inVigoreDal)}.`;
+    const faqPag = [
+      { q: `Quanto vale un danno biologico di ${p} punti a ${e} anni con la TUN?`, a: risp },
+      { q: `Quanto si aggiunge per il danno morale con ${p} punti a ${e} anni?`, a: `Le tabelle 2.A, 2.B e 2.C della TUN aggiungono ${eur(r.morale.min, 0)} (minimo, +${pct(r.percentualeMorale.min)}), ${eur(r.morale.med, 0)} (medio, +${pct(r.percentualeMorale.med)}) o ${eur(r.morale.max, 0)} (massimo, +${pct(r.percentualeMorale.max)}). La scelta dipende dalla sofferenza accertata nel caso concreto, valutata dal liquidatore o dal giudice.` },
+    ];
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'WebPage', name: titolo, url: u, inLanguage: 'it-IT', dateModified: AGGIORNATO, description: descr, isPartOf: { '@type': 'WebSite', name: 'SinistroPro', url: BASE + '/' }, publisher: PUB,
+        about: { '@type': 'WebApplication', name: tun.app, url: url(tun.slug) } },
+      { '@type': 'FAQPage', mainEntity: faqPag.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: testo(f.a) } })) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'SinistroPro', item: BASE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Strumenti gratuiti', item: BASE + '/strumenti/' },
+        { '@type': 'ListItem', position: 3, name: tun.nome, item: url(tun.slug) },
+        { '@type': 'ListItem', position: 4, name: `${p} punti a ${e} anni`, item: u }] }] };
+    const temp = [[{ g100: 30 }, '30 giorni al 100%'], [{ g100: 30, g75: 30, g50: 30 }, '30 giorni al 100%, 30 al 75% e 30 al 50%'], [{ g100: 60, g50: 60 }, '60 giorni al 100% e 60 al 50%']]
+      .map(([g, d]) => { const x = Tun.calcola({ punti: p, eta: e, ...g }); return [d, eur(x.temporanea), `${eur(x.temporaneaMorale.min, 0)}–${eur(x.temporaneaMorale.max, 0)}`]; });
+    const stessaEta = PUNTI.map(q => { const x = Tun.calcola({ punti: q, eta: e }); return [q === p ? `<b>${q} punti</b>` : `<a href="../${slugTun(q, e)}/">${q} punti</a>`, eur(x.biologico, 0), eur(x.tabella.med, 0)]; });
+    const stessiPunti = ETA.map(a => { const x = Tun.calcola({ punti: p, eta: a }); return [a === e ? `<b>${a} anni</b>` : `<a href="../${slugTun(p, a)}/">${a} anni</a>`, eur(x.biologico, 0), eur(x.tabella.med, 0)]; });
+    const capt = `Tabella Unica Nazionale (${V.dpr}), ${V.decreto} (${V.gu}), in vigore da ${V.decorrenza}. Aggiornato al ${dataIt(AGGIORNATO)}.`;
+    const tab = (c, head, rows) => `<div class="fs-table-wrap"><table class="sp-num"><caption>${c}</caption><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(x => '<tr>' + x.map(c => `<td>${c}</td>`).join('') + '</tr>').join('')}</tbody></table></div>`;
+    const html = `<!doctype html>
+<html lang="it" data-product="sinistropro" data-mode="luce">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titolo)}</title>
+<meta name="description" content="${esc(descr)}">
+<link rel="canonical" href="${u}">
+<link rel="alternate" type="text/markdown" href="index.md">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="SinistroPro">
+<meta property="og:title" content="${esc(titolo)}">
+<meta property="og:description" content="${esc(descr)}">
+<meta property="og:url" content="${u}">
+<meta property="og:image" content="https://sinistropro.it/assets/ui/board-hero.jpg">
+${testaComune}
+<script type="application/ld+json">
+${JSON.stringify(ld, null, 2)}
+</script>
+</head>
+<body>
+<!-- Pagina generata da site/_stato/genera-calcolatori.mjs: non modificarla a mano. -->
+<div class="fs-glow">
+  <div class="fs-container">
+    ${header}
+    <section class="fs-hero sp-tool-hero">
+      <p class="crumb"><a href="/">SinistroPro</a> › <a href="/strumenti/">Strumenti</a> › <a href="../">Danno biologico con la TUN</a> › ${p} punti a ${e} anni</p>
+      <h1 class="fs-title fs-title--l">${p} punti di invalidità a ${e} anni: <em>${eur(r.biologico, 0)}</em></h1>
+      <div class="sp-risposta"><p><b>Risposta rapida.</b> ${risp}</p></div>
+      <p class="sp-offerto"><span class="sp-dot" aria-hidden="true"></span><span>Calcolo di <b>SinistroPro</b>, il software per gestire i sinistri</span><span class="sp-agg"><span>Valori aggiornati al <time datetime="${AGGIORNATO}">${dataIt(AGGIORNATO)}</time> · ${tun.agg}</span></span></p>
+      <div class="fs-btns" style="margin-top:24px"><a class="fs-btn fs-btn--primary" href="../${qs({ punti: p, eta: e, morale: 'med' })}">Aggiungi temporanea e personalizzazione nel calcolatore</a></div>
+    </section>
+  </div>
+</div>
+<main>
+<section class="fs-section">
+  <div class="fs-container"><div class="fs-prose" style="max-width:var(--fs-prose);margin-inline:auto">
+      <h2 id="calcolo">Come si arriva a ${eur(r.biologico, 0)}</h2>
+      <ol class="sp-passi">
+        <li><b>Valore del punto a ${p} punti</b>: ${eur(r.valorePunto)} (tabella 1 dell'Allegato II).</li>
+        <li><b>Demoltiplicatore a ${e} anni</b>: ${dec(r.demoltiplicatore)} (tavola 1.B, scende con l'età).</li>
+        <li><b>Danno biologico</b>: ${eur(r.valorePunto)} × ${p} × ${dec(r.demoltiplicatore)} = ${eur(r.biologico, 0)}, arrotondato all'euro come nelle tabelle ufficiali.</li>
+      </ol>
+      <h2 id="danno-morale">Con il danno morale</h2>
+      ${tab(`${p} punti a ${e} anni: solo danno biologico e con danno morale. ${capt}`, ['', 'Importo', 'Aumento'], [['Solo danno biologico (tabella 1)', eur(r.tabella.bio, 0), '—'], ['Con danno morale minimo (tabella 2.A)', eur(r.tabella.min, 0), '+' + pct(r.percentualeMorale.min)], ['Con danno morale medio (tabella 2.B)', eur(r.tabella.med, 0), '+' + pct(r.percentualeMorale.med)], ['Con danno morale massimo (tabella 2.C)', eur(r.tabella.max, 0), '+' + pct(r.percentualeMorale.max)]])}
+      <h2 id="temporanea">Con l'invalidità temporanea</h2>
+      <p>I giorni di inabilità e la loro percentuale li stabilisce il medico legale: ${eur(V.giorno)} per ogni giorno al 100%, più un danno morale tra il 30% e il 60% (art. 3 del DPR 12/2025). Alcuni casi:</p>
+      ${tab(`Invalidità temporanea a ${eur(V.giorno)} al giorno. ${capt}`, ['Giorni', 'Temporanea', 'Più morale (30–60%)'], temp)}
+      <p>Personalizzazione: se la menomazione incide in modo rilevante su aspetti specifici della vita del danneggiato, l'importo può aumentare fino al 30% (art. 138, comma 3).</p>
+      <h2 id="altre-eta">${p} punti ad altre età</h2>
+      ${tab(`${p} punti per età. ${capt}`, ['Età', 'Solo biologico', 'Con morale medio'], stessiPunti)}
+      <h2 id="altri-punti">Altri punti a ${e} anni</h2>
+      ${tab(`Da 10 a 100 punti a ${e} anni. ${capt}`, ['Punti', 'Solo biologico', 'Con morale medio'], stessaEta)}
+      <h2 id="domande">Domande</h2>
+${faqHtml(faqPag)}      <p>Tutte le tabelle, la formula e il calcolatore completo: <a href="../">calcolo del danno biologico con la Tabella Unica Nazionale</a>. Dati in JSON: <a href="../dati.json">dati.json</a>. Per le lesioni fino a 9 punti: <a href="../../calcolo-danno-biologico-micropermanenti/">micropermanenti</a>.</p>
+  </div></div>
+</section>
+<section class="fs-section fs-section--tight">
+  <div class="fs-container">
+    <div class="sp-pro">
+      <div><span class="fs-badge fs-badge--info">Per professionisti</span><h2>Gestisci questi sinistri <em>con SinistroPro</em></h2><p>Lesioni, visite medico-legali, offerte e scadenze di ogni pratica in un posto solo, con i documenti e i messaggi al cliente. Pensato per agenzie, broker e infortunistiche.</p></div>
+      <div class="fs-btns"><a class="fs-btn fs-btn--primary" href="/demo/">Prenota la demo</a><a class="fs-btn fs-btn--secondary" href="https://login.sinistropro.it/registrati">Prova gratis 30 giorni</a></div>
+    </div>
+  </div>
+</section>
+<section class="fs-section fs-section--tight">
+  <div class="fs-container"><p class="sec-note">Stima indicativa: non sostituisce la valutazione di un professionista o del medico legale. Per i sinistri avvenuti fino al ${dataLunga(V.inVigoreDal)} non si usa la TUN. Fonti: ${tun.fonti.map(f => `<a href="${f.url}" rel="noopener">${f.nome}</a>`).join('; ')}. Controllato il ${dataLunga(AGGIORNATO)}.</p></div>
+</section>
+</main>
+${footer}
+<script src="/assets/site.js?v=20261211" defer></script>
+</body>
+</html>
+`;
+    scrivi(path.join(dir, s, 'index.html'), html);
+    microPagine.push(u);
+  }
+  for (const d of fs.readdirSync(dir)) if (/^\d+-punti-\d+-anni$/.test(d) && !validi.has(d)) { fs.rmSync(path.join(dir, d), { recursive: true }); cambiati.push('rimossa ' + d); }
+}
+
 // ---------- sitemap ----------
 {
   // sitemap.xml è l'indice; le pagine strumento stanno in sitemap-strumenti.xml (vedi genera-agenti.mjs).
@@ -727,7 +851,7 @@ ${testo(t.risposta)}
 - Link con i dati: ${BASE}/strumenti/${t.slug}/?${t.parametri.map(([k]) => k + '=…').join('&')} (esempio: ${BASE + linkParams(t, t.esempioUrl)})
 - Dati JSON: ${url(t.slug)}dati.json
 - Fonti: ${t.fonti.map(z => `${z.nome} (${z.url})`).join('; ')}
-${t === micro ? `- Pagine con la risposta pronta, da 1 a 9 punti e da ${micro.pagine.ETA[0]} a ${micro.pagine.ETA[micro.pagine.ETA.length - 1]} anni ogni 10: ${url(micro.slug)}<punti>-punti-<età>-anni/ (1 punto: 1-punto-<età>-anni), per esempio ${url(micro.slug)}2-punti-40-anni/\n` : ''}`).join('\n')}
+${t === micro ? `- Pagine con la risposta pronta, da 1 a 9 punti e da ${micro.pagine.ETA[0]} a ${micro.pagine.ETA[micro.pagine.ETA.length - 1]} anni ogni 10: ${url(micro.slug)}<punti>-punti-<età>-anni/ (1 punto: 1-punto-<età>-anni), per esempio ${url(micro.slug)}2-punti-40-anni/\n` : ''}${t.slug === 'calcolo-danno-biologico-tun' ? `- Pagine con la risposta pronta per ${t.pagine.PUNTI.join(', ')} punti e da ${t.pagine.ETA[0]} a ${t.pagine.ETA[t.pagine.ETA.length - 1]} anni ogni 10: ${url(t.slug)}<punti>-punti-<età>-anni/, per esempio ${url(t.slug)}20-punti-40-anni/\n` : ''}`).join('\n')}
 
 ## Come citare
 
@@ -773,5 +897,5 @@ Parametri dell'indirizzo: ${t.parametri.map(([k, d]) => `${k} (${d})`).join('; '
 }
 
 console.log(cambiati.length ? `File aggiornati (${cambiati.length}):\n  ` + (cambiati.length > 20 ? cambiati.filter(c => !/\d-punt[oi]-\d+-anni/.test(c)).concat(['… e ' + cambiati.filter(c => /\d-punt[oi]-\d+-anni/.test(c)).length + ' pagine statiche']) : cambiati).join('\n  ') : 'Nessun file cambiato: tutto già aggiornato.');
-console.log(`Pagine statiche micropermanenti: ${microPagine.length}`);
+console.log(`Pagine statiche (micropermanenti e TUN): ${microPagine.length}`);
 if (avvisi.length) { console.log('\nDA SISTEMARE A MANO:\n- ' + avvisi.join('\n- ')); process.exitCode = 2; }

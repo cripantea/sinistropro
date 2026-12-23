@@ -13,7 +13,7 @@ Entro quando si prescrive il diritto al risarcimento? Scegli il tipo di danno, m
 
 **Risposta rapida.** Il diritto al risarcimento per un incidente stradale si prescrive in **2 anni** dal giorno del sinistro (art. 2947, comma 2, c.c.); per gli altri fatti illeciti in **5 anni** (art. 2947, comma 1, c.c.). Se il fatto è anche reato vale il termine del reato, se più lungo: 6 anni per le lesioni colpose. Ogni richiesta scritta ricevuta dal debitore fa ripartire il termine da capo, e se l'ultimo giorno è festivo slitta al primo giorno non festivo (art. 2963 c.c.).
 
-Calcolatore offerto da **SinistroPro**, il software per gestire i sinistriValori aggiornati al 22/12/2026 · Codice civile vigente · festività 2026
+Calcolatore offerto da **SinistroPro**, il software per gestire i sinistri Valori aggiornati al 22/12/2026 · Codice civile vigente · festività 2026
 
 **Calcolo prescrizione del sinistro**Calcolatore offerto da [SinistroPro](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?utm_source=widget&utm_medium=embed&utm_campaign=calcolo-prescrizione-sinistro)
 
@@ -21,9 +21,9 @@ Il diritto si prescrive alla fine del giorno
 
 —
 
-Termine applicato**—**
+Termine applicato **—**
 
-Promemoria consigliato (3 mesi prima)**—**
+Promemoria consigliato (3 mesi prima) **—**
 
 Calcolo secondo gli artt. 2943, 2944, 2945, 2947, 2952 e 2963 c.c.: il giorno del fatto non si conta, la scadenza è lo stesso giorno dell'anno finale e slitta al primo giorno non festivo. Le interruzioni giudiziali (causa in corso) sospendono il termine fino alla sentenza: qui non sono calcolate.
 
@@ -31,7 +31,7 @@ Stima indicativa: non sostituisce il parere di un avvocato o di un professionist
 
 Calcolato con [SinistroPro.it](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/)
 
-Valori aggiornati al 22 dicembre 2026 · codice civile, artt. 2943-2963, testo vigente su Normattiva · [dati in JSON](dati.json)
+Valori aggiornati al 22 dicembre 2026 · codice civile, artt. 2943-2963, testo vigente su Normattiva · [dati in JSON](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json)
 
 ## Come si calcola la prescrizione di un sinistro
 
@@ -122,7 +122,7 @@ No. Il calcolo avviene nel tuo browser e il promemoria .ics si crea sul tuo disp
 
 ## Dati aperti e link al risultato
 
-I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json](dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&interruzioni=2027-02-01](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&interruzioni=2027-02-01).
+I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&interruzioni=2027-02-01](https://sinistropro.it/strumenti/calcolo-prescrizione-sinistro/?tipo=rc-auto&data=2026-03-10&interruzioni=2027-02-01).
 
 - `tipo` rc-auto, illecito, polizza o vita
 - `data` data del fatto AAAA-MM-GG

@@ -32,8 +32,10 @@ const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', euro:
 const decodifica = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =>
   e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e.toLowerCase()] ?? m));
 
+let pagina = BASE + '/';
 /** HTML → Markdown per i tag usati dal sito (titoli, paragrafi, elenchi, tabelle, link, details). */
-function markdown(html) {
+function markdown(html, base) {
+  pagina = base;
   let h = html
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|svg|noscript|form|template|iframe|video|audio|canvas|select|button|dialog)\b[\s\S]*?<\/\1>/gi, '')
@@ -69,12 +71,15 @@ function inline(s) {
     .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (m, href, t) => {
       const testo = t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
       if (!testo) return '';
-      const url = href.startsWith('/') ? BASE + href : href;
-      return href.startsWith('#') ? testo : `[${testo}](${url})`;
+      if (href.startsWith('#')) return testo;
+      let url = href;
+      try { url = new URL(href, pagina).href; } catch {}
+      return `[${testo}](${url})`;
     })
     .replace(/<(b|strong)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, x) => (x.trim() ? `**${x.trim()}**` : ''))
     .replace(/<(i|em)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, x) => (x.trim() ? `*${x.trim()}*` : ''))
     .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
+    .replace(/<\/(span|time|small|label)>/gi, ' ')
     .replace(/<[^>]+>/g, ''))
     .replace(/[ \t ]+/g, ' ');
 }
@@ -110,7 +115,7 @@ for (const file of pagine.sort()) {
     .replace(/<header class="fs-header"[\s\S]*?<\/header>/, '')
     .replace(/<footer\b[\s\S]*?<\/footer>\s*$/, '')
     .replace(/<footer\b[\s\S]*?<\/footer>/, '');
-  const md = `---\ntitle: ${JSON.stringify(titolo)}\ndescription: ${JSON.stringify(descr)}\ncanonical: ${url}\nsource: ${BASE}\n---\n\n${markdown(senzaCornice)}`;
+  const md = `---\ntitle: ${JSON.stringify(titolo)}\ndescription: ${JSON.stringify(descr)}\ncanonical: ${url}\nsource: ${BASE}\n---\n\n${markdown(senzaCornice, url)}`;
   const dest = path.join(path.dirname(file), 'index.md');
   if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8') !== md) { fs.writeFileSync(dest, md); scritte++; }
 

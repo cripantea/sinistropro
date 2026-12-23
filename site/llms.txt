@@ -75,6 +75,7 @@ Per le lesioni da 10 a 100 punti si usa la Tabella Unica Nazionale (DPR 13 genna
 - Link con i dati: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=…&eta=…&data=…&giorni_100=…&giorni_75=…&giorni_50=…&giorni_25=…&morale=…&personalizzazione=… (esempio: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&morale=med)
 - Dati JSON: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json
 - Fonti: art. 138 D.Lgs. 7 settembre 2005, n. 209 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art138); DPR 13 gennaio 2025, n. 12 (GU n. 40 del 18/02/2025, S.O. n. 4) (https://www.gazzettaufficiale.it/eli/id/2025/02/18/25G00019/sg); DM MIMIT 28 settembre 2026, GU n. 235 del 09/10/2026, S.O. n. 41 (https://www.mimit.gov.it/images/stories/normativa/DM_macrolesioni_2026_def_signed-nf.pdf)
+- Pagine con la risposta pronta per 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100 punti e da 20 a 70 anni ogni 10: https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/<punti>-punti-<età>-anni/, per esempio https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-40-anni/
 
 ### Calcolo interessi legali e rivalutazione monetaria ISTAT
 

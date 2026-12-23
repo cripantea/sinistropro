@@ -13,7 +13,7 @@ Inserisci la tua classe CU e i sinistri dell'anno: vedi in che classe vai l'anno
 
 **Risposta rapida.** Con un sinistro pagato con responsabilità principale la classe di merito CU sale di 2 l'anno dopo (per esempio da 14 a 16) invece di scendere di 1: in tutto 3 classi di differenza. Con 2 sinistri sale di 5 (da 10 a 15), fino al massimo di 18. Per tornare da 16 a 14 servono 2 anni senza sinistri. Fonte: Tabella 1 del Regolamento IVASS n. 58 del 10 febbraio 2026.
 
-Calcolatore offerto da **SinistroPro**, il software per gestire i sinistriValori aggiornati al 22/12/2026 · Regole del Reg. IVASS 58/2026
+Calcolatore offerto da **SinistroPro**, il software per gestire i sinistri Valori aggiornati al 22/12/2026 · Regole del Reg. IVASS 58/2026
 
 **Simulatore classe di merito**Calcolatore offerto da [SinistroPro](https://sinistropro.it/strumenti/calcolo-classe-di-merito/?utm_source=widget&utm_medium=embed&utm_campaign=calcolo-classe-di-merito)
 
@@ -21,9 +21,9 @@ Classe CU l'anno prossimo
 
 —
 
-Senza sinistri saresti in classe**—**
+Senza sinistri saresti in classe **—**
 
-Anni senza sinistri per tornare alla classe di oggi**—**
+Anni senza sinistri per tornare alla classe di oggi **—**
 
 Andamento se non fai altri sinistri
 
@@ -33,7 +33,7 @@ Stima indicativa: non sostituisce la verifica dell'attestato di rischio con la t
 
 Calcolato con [SinistroPro.it](https://sinistropro.it/strumenti/calcolo-classe-di-merito/)
 
-Valori aggiornati al 22 dicembre 2026 · Regolamento IVASS n. 58 del 10/02/2026, Tabella 1 (GU n. 50 del 02/03/2026) · [dati in JSON](dati.json)
+Valori aggiornati al 22 dicembre 2026 · Regolamento IVASS n. 58 del 10/02/2026, Tabella 1 (GU n. 50 del 02/03/2026) · [dati in JSON](https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json)
 
 ## Come cambia la classe di merito
 
@@ -155,7 +155,7 @@ No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.
 
 ## Dati aperti e link al risultato
 
-I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json](dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1](https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1).
+I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json](https://sinistropro.it/strumenti/calcolo-classe-di-merito/dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1](https://sinistropro.it/strumenti/calcolo-classe-di-merito/?classe=14&sinistri=1).
 
 - `classe` classe CU attuale, da 1 a 18
 - `sinistri` sinistri con responsabilità principale: 0, 1, 2 o 3 (3 o più)

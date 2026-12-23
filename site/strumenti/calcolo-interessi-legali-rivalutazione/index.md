@@ -13,7 +13,7 @@ Su un risarcimento del danno o su qualsiasi somma: inserisci importo e date e ot
 
 **Risposta rapida.** Il tasso degli interessi legali nel 2027 è **3,4%** annuo (DM 14 dicembre 2026, GU n. 291 del 15/12/2026); nel 2026 era l'1,6%. L'ultimo indice ISTAT FOI senza tabacchi pubblicato è di novembre 2026: **105,1** (base 2025=100).
 
-Calcolatore offerto da **SinistroPro**, il software per gestire i sinistriValori aggiornati al 22/12/2026 · Tasso 2027: 3,4% · Indice ISTAT di novembre 2026
+Calcolatore offerto da **SinistroPro**, il software per gestire i sinistri Valori aggiornati al 22/12/2026 · Tasso 2027: 3,4% · Indice ISTAT di novembre 2026
 
 **Interessi legali e rivalutazione**Calcolatore offerto da [SinistroPro](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?utm_source=widget&utm_medium=embed&utm_campaign=calcolo-interessi-legali-rivalutazione)
 
@@ -21,11 +21,11 @@ Totale dovuto
 
 —
 
-Importo iniziale**—**
+Importo iniziale **—**
 
-Rivalutazione ISTAT**—**
+Rivalutazione ISTAT **—**
 
-Interessi legali**—**
+Interessi legali **—**
 
 | Periodo | Giorni | Tasso | Su | Interessi |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Stima indicativa: non sostituisce la valutazione di un professionista o del medi
 
 Calcolato con [SinistroPro.it](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/)
 
-Valori aggiornati al 22 dicembre 2026 · DM 14 dicembre 2026 (GU n. 291 del 15/12/2026); indice ISTAT FOI di novembre 2026 · [dati in JSON](dati.json)
+Valori aggiornati al 22 dicembre 2026 · DM 14 dicembre 2026 (GU n. 291 del 15/12/2026); indice ISTAT FOI di novembre 2026 · [dati in JSON](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json)
 
 ## Come si calcolano interessi legali e rivalutazione
 
@@ -177,7 +177,7 @@ No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.
 
 ## Dati aperti e link al risultato
 
-I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json](dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-11-30&modo=entrambi](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-11-30&modo=entrambi).
+I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-11-30&modo=entrambi](https://sinistropro.it/strumenti/calcolo-interessi-legali-rivalutazione/?importo=10000&dal=2023-06-15&al=2026-11-30&modo=entrambi).
 
 - `importo` somma in euro
 - `dal` data iniziale AAAA-MM-GG (dal 1999-01-01)

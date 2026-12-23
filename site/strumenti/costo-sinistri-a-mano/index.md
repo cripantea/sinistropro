@@ -15,13 +15,13 @@ Oggi il lavoro perso ti costa
 
 — al mese
 
-Ore perse al mese**—**
+Ore perse al mese **—**
 
-Ore che recuperi al mese**—**
+Ore che recuperi al mese **—**
 
-Valore del tempo recuperato al mese**—**
+Valore del tempo recuperato al mese **—**
 
-Costo di SinistroPro al mese, per tutta l'agenzia**99 €**
+Costo di SinistroPro al mese, per tutta l'agenzia **99 €**
 
 ## Da dove viene il tempo perso
 

@@ -62,6 +62,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # serve il commit precedente per sapere quali pagine sono cambiate (IndexNow)
       - name: Chiave SSH
         run: |
           mkdir -p ~/.ssh
@@ -83,3 +85,20 @@ jobs:
             test "$code" = "200" || { echo "La produzione non risponde su $u"; exit 1; }
           done
           curl -s https://sinistropro.it/ | grep -q 'https://login.sinistropro.it/registrati'
+      - name: Avvisa Bing delle pagine cambiate (IndexNow)
+        # Chiave pubblica nel file site/f938089e49abfb95345d3970a9e4ab0f.txt. Un errore qui non ferma la pubblicazione.
+        env:
+          PRIMA: ${{ github.event.before }}
+        run: |
+          KEY=f938089e49abfb95345d3970a9e4ab0f
+          if [ -z "$PRIMA" ] || [ "$PRIMA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$PRIMA" 2>/dev/null; then
+            echo "Nessun commit precedente: niente da segnalare."; exit 0
+          fi
+          URLS=$(git diff --name-only --diff-filter=AM "$PRIMA" HEAD -- site \
+            | grep -E '(^|/)index\.(html|md)$' | grep -v '^site/_stato/' \
+            | sed -E 's#^site/##; s#index\.(html|md)$##; s#^#https://sinistropro.it/#' | sort -u)
+          if [ -z "$URLS" ]; then echo "Nessuna pagina cambiata."; exit 0; fi
+          echo "$URLS"
+          BODY=$(printf '%s\n' "$URLS" | python3 -c 'import json,sys; u=[l.strip() for l in sys.stdin if l.strip()]; print(json.dumps({"host":"sinistropro.it","key":"'$KEY'","keyLocation":"https://sinistropro.it/'$KEY'.txt","urlList":u[:10000]}))')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY" || true)
+          echo "IndexNow: risposta $code ($(printf '%s\n' "$URLS" | wc -l) pagine)"

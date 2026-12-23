@@ -13,23 +13,23 @@ Inserisci la data del sinistro e il giorno in cui la compagnia ha ricevuto la ri
 
 **Risposta rapida.** Dalla richiesta di risarcimento completa la compagnia RC auto deve fare l'offerta entro **30 giorni** se il modulo CAI è firmato da entrambi i conducenti, **60 giorni** per i danni a cose senza CAI congiunto e **90 giorni** con lesioni o decesso (art. 148 D.Lgs. 209/2005). Il diritto al risarcimento si prescrive in 2 anni dal sinistro (art. 2947 c.c.).
 
-Calcolatore offerto da **SinistroPro**, il software per gestire i sinistriValori aggiornati al 22/12/2026 · D.Lgs. 209/2005 vigente
+Calcolatore offerto da **SinistroPro**, il software per gestire i sinistri Valori aggiornati al 22/12/2026 · D.Lgs. 209/2005 vigente
 
 La compagnia deve fare l'offerta entro
 
 —
 
-Promemoria per sollecitare**—**
+Promemoria per sollecitare **—**
 
-Termine entro cui la compagnia può chiedere integrazioni (30 giorni)**—**
+Termine entro cui la compagnia può chiedere integrazioni (30 giorni) **—**
 
-Prescrizione ordinaria (2 anni dal sinistro, salvo interruzioni)**—**
+Prescrizione ordinaria (2 anni dal sinistro, salvo interruzioni) **—**
 
-Promemoria prescrizione (3 mesi prima)**—**
+Promemoria prescrizione (3 mesi prima) **—**
 
 Giorni di calendario. Se la compagnia chiede integrazioni entro 30 giorni, il termine riparte da quando le riceve: in quel caso rifai il calcolo con la nuova data. La prescrizione si interrompe con una richiesta scritta e può essere più lunga se il fatto è reato.
 
-Valori aggiornati al 22 dicembre 2026 · art. 148 D.Lgs. 209/2005 e art. 2947 c.c., testo vigente su Normattiva · [dati in JSON](dati.json)
+Valori aggiornati al 22 dicembre 2026 · art. 148 D.Lgs. 209/2005 e art. 2947 c.c., testo vigente su Normattiva · [dati in JSON](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json)
 
 ## Come si calcolano i termini
 
@@ -107,7 +107,7 @@ Sì, è quello che fa SinistroPro: ogni sinistro ha la data del prossimo avviso 
 
 ## Dati aperti e link al risultato
 
-I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json](dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60).
+I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60](https://sinistropro.it/strumenti/calcolatore-termini-sinistro/?data_sinistro=2026-11-20&data_richiesta=2026-12-01&tipo=60).
 
 - `data_sinistro` data del sinistro AAAA-MM-GG
 - `data_richiesta` data di ricezione della richiesta completa AAAA-MM-GG

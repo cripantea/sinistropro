@@ -13,7 +13,7 @@ Lesioni da 10 a 100 punti di invalidità da incidente stradale o da responsabili
 
 **Risposta rapida.** Per le lesioni da 10 a 100 punti si usa la Tabella Unica Nazionale (DPR 13 gennaio 2025, n. 12) con gli importi del DM MIMIT 28 settembre 2026 (GU n. 235 del 09/10/2026, S.O. n. 41), in vigore da aprile 2026. Esempio: 10 punti a 40 anni valgono **22.080 €** di solo danno biologico e **27.821 €** con danno morale medio; 20 punti a 40 anni **66.975 €** e **90.885 €**.
 
-Calcolatore offerto da **SinistroPro**, il software per gestire i sinistriValori aggiornati al 22/12/2026 · DM 28 settembre 2026
+Calcolatore offerto da **SinistroPro**, il software per gestire i sinistri Valori aggiornati al 22/12/2026 · DM 28 settembre 2026
 
 **Calcolo danno biologico con la TUN**Calcolatore offerto da [SinistroPro](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?utm_source=widget&utm_medium=embed&utm_campaign=calcolo-danno-biologico-tun)
 
@@ -21,15 +21,15 @@ Stima del risarcimento
 
 —
 
-Danno biologico permanente**—**
+Danno biologico permanente **—**
 
-Danno morale sul permanente**—**
+Danno morale sul permanente **—**
 
-Personalizzazione**—**
+Personalizzazione **—**
 
-Danno biologico temporaneo**—**
+Danno biologico temporaneo **—**
 
-Danno morale sul temporaneo**—**
+Danno morale sul temporaneo **—**
 
 | Tabella ufficiale | Importo |
 | --- | --- |
@@ -44,7 +44,7 @@ Stima indicativa: non sostituisce la valutazione di un professionista o del medi
 
 Calcolato con [SinistroPro.it](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/)
 
-Valori aggiornati al 22 dicembre 2026 · DPR 13 gennaio 2025, n. 12; DM MIMIT 28 settembre 2026, GU n. 235 del 09/10/2026, S.O. n. 41 · [dati in JSON](dati.json)
+Valori aggiornati al 22 dicembre 2026 · DPR 13 gennaio 2025, n. 12; DM MIMIT 28 settembre 2026, GU n. 235 del 09/10/2026, S.O. n. 41 · [dati in JSON](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json)
 
 ## Come si calcola il danno con la Tabella Unica Nazionale
 
@@ -94,18 +94,18 @@ Totale 395.862,00 €
 
 | Punti | 20 anni | 30 anni | 40 anni | 50 anni | 60 anni | 70 anni |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10 punti | 24.724 € | 23.388 € | 22.080 € | 20.771 € | 19.463 € | 18.209 € |
-| 15 punti | 47.233 € | 44.681 € | 42.182 € | 39.682 € | 37.182 € | 34.787 € |
-| 20 punti | 74.995 € | 70.943 € | 66.975 € | 63.006 € | 59.037 € | 55.233 € |
-| 25 punti | 107.701 € | 101.883 € | 96.183 € | 90.483 € | 84.783 € | 79.321 € |
-| 30 punti | 145.042 € | 137.206 € | 129.530 € | 121.854 € | 114.178 € | 106.822 € |
-| 40 punti | 232.392 € | 219.837 € | 207.539 € | 195.240 € | 182.942 € | 171.155 € |
-| 50 punti | 334.575 € | 316.499 € | 298.793 € | 281.087 € | 263.381 € | 246.412 € |
-| 60 punti | 449.117 € | 424.854 € | 401.086 € | 377.318 € | 353.550 € | 330.772 € |
-| 70 punti | 573.546 € | 542.561 € | 512.208 € | 481.855 € | 451.502 € | 422.413 € |
-| 80 punti | 705.392 € | 667.284 € | 629.953 € | 592.623 € | 555.292 € | 519.517 € |
-| 90 punti | 842.182 € | 796.684 € | 752.114 € | 707.545 € | 662.975 € | 620.262 € |
-| 100 punti | 981.443 € | 928.421 € | 876.482 € | 824.542 € | 772.602 € | 722.827 € |
+| 10 punti | [24.724 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/10-punti-20-anni/) | [23.388 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/10-punti-30-anni/) | [22.080 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/10-punti-40-anni/) | [20.771 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/10-punti-50-anni/) | [19.463 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/10-punti-60-anni/) | [18.209 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/10-punti-70-anni/) |
+| 15 punti | [47.233 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/15-punti-20-anni/) | [44.681 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/15-punti-30-anni/) | [42.182 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/15-punti-40-anni/) | [39.682 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/15-punti-50-anni/) | [37.182 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/15-punti-60-anni/) | [34.787 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/15-punti-70-anni/) |
+| 20 punti | [74.995 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-20-anni/) | [70.943 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-30-anni/) | [66.975 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-40-anni/) | [63.006 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-50-anni/) | [59.037 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-60-anni/) | [55.233 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-70-anni/) |
+| 25 punti | [107.701 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/25-punti-20-anni/) | [101.883 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/25-punti-30-anni/) | [96.183 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/25-punti-40-anni/) | [90.483 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/25-punti-50-anni/) | [84.783 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/25-punti-60-anni/) | [79.321 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/25-punti-70-anni/) |
+| 30 punti | [145.042 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/30-punti-20-anni/) | [137.206 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/30-punti-30-anni/) | [129.530 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/30-punti-40-anni/) | [121.854 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/30-punti-50-anni/) | [114.178 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/30-punti-60-anni/) | [106.822 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/30-punti-70-anni/) |
+| 40 punti | [232.392 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/40-punti-20-anni/) | [219.837 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/40-punti-30-anni/) | [207.539 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/40-punti-40-anni/) | [195.240 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/40-punti-50-anni/) | [182.942 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/40-punti-60-anni/) | [171.155 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/40-punti-70-anni/) |
+| 50 punti | [334.575 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/50-punti-20-anni/) | [316.499 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/50-punti-30-anni/) | [298.793 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/50-punti-40-anni/) | [281.087 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/50-punti-50-anni/) | [263.381 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/50-punti-60-anni/) | [246.412 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/50-punti-70-anni/) |
+| 60 punti | [449.117 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/60-punti-20-anni/) | [424.854 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/60-punti-30-anni/) | [401.086 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/60-punti-40-anni/) | [377.318 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/60-punti-50-anni/) | [353.550 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/60-punti-60-anni/) | [330.772 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/60-punti-70-anni/) |
+| 70 punti | [573.546 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/70-punti-20-anni/) | [542.561 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/70-punti-30-anni/) | [512.208 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/70-punti-40-anni/) | [481.855 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/70-punti-50-anni/) | [451.502 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/70-punti-60-anni/) | [422.413 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/70-punti-70-anni/) |
+| 80 punti | [705.392 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/80-punti-20-anni/) | [667.284 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/80-punti-30-anni/) | [629.953 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/80-punti-40-anni/) | [592.623 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/80-punti-50-anni/) | [555.292 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/80-punti-60-anni/) | [519.517 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/80-punti-70-anni/) |
+| 90 punti | [842.182 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/90-punti-20-anni/) | [796.684 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/90-punti-30-anni/) | [752.114 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/90-punti-40-anni/) | [707.545 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/90-punti-50-anni/) | [662.975 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/90-punti-60-anni/) | [620.262 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/90-punti-70-anni/) |
+| 100 punti | [981.443 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/100-punti-20-anni/) | [928.421 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/100-punti-30-anni/) | [876.482 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/100-punti-40-anni/) | [824.542 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/100-punti-50-anni/) | [772.602 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/100-punti-60-anni/) | [722.827 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/100-punti-70-anni/) |
 
 ### TUN 2026 a 40 anni: con il danno morale minimo, medio e massimo
 
@@ -113,18 +113,18 @@ Totale 395.862,00 €
 
 | Punti | Solo biologico | Morale minimo | Morale medio | Morale massimo |
 | --- | --- | --- | --- | --- |
-| 10 punti | 22.080 € | 26.717 € | 27.821 € | 28.925 € |
-| 15 punti | 42.182 € | 53.908 € | 56.018 € | 58.127 € |
-| 20 punti | 66.975 € | 87.536 € | 90.885 € | 94.234 € |
-| 25 punti | 96.183 € | 127.731 € | 132.540 € | 137.349 € |
-| 30 punti | 129.530 € | 174.477 € | 180.953 € | 187.430 € |
-| 40 punti | 207.539 € | 285.781 € | 296.158 € | 306.535 € |
-| 50 punti | 298.793 € | 419.207 € | 434.146 € | 449.086 € |
-| 60 punti | 401.086 € | 571.949 € | 592.003 € | 612.057 € |
-| 70 punti | 512.208 € | 741.165 € | 766.775 € | 792.386 € |
-| 80 punti | 629.953 € | 923.511 € | 955.009 € | 986.507 € |
-| 90 punti | 752.114 € | 1.115.385 € | 1.152.991 € | 1.190.597 € |
-| 100 punti | 876.482 € | 1.314.723 € | 1.358.547 € | 1.402.371 € |
+| [10 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/10-punti-40-anni/) | 22.080 € | 26.717 € | 27.821 € | 28.925 € |
+| [15 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/15-punti-40-anni/) | 42.182 € | 53.908 € | 56.018 € | 58.127 € |
+| [20 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/20-punti-40-anni/) | 66.975 € | 87.536 € | 90.885 € | 94.234 € |
+| [25 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/25-punti-40-anni/) | 96.183 € | 127.731 € | 132.540 € | 137.349 € |
+| [30 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/30-punti-40-anni/) | 129.530 € | 174.477 € | 180.953 € | 187.430 € |
+| [40 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/40-punti-40-anni/) | 207.539 € | 285.781 € | 296.158 € | 306.535 € |
+| [50 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/50-punti-40-anni/) | 298.793 € | 419.207 € | 434.146 € | 449.086 € |
+| [60 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/60-punti-40-anni/) | 401.086 € | 571.949 € | 592.003 € | 612.057 € |
+| [70 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/70-punti-40-anni/) | 512.208 € | 741.165 € | 766.775 € | 792.386 € |
+| [80 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/80-punti-40-anni/) | 629.953 € | 923.511 € | 955.009 € | 986.507 € |
+| [90 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/90-punti-40-anni/) | 752.114 € | 1.115.385 € | 1.152.991 € | 1.190.597 € |
+| [100 punti](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/100-punti-40-anni/) | 876.482 € | 1.314.723 € | 1.358.547 € | 1.402.371 € |
 
 ## Domande
 
@@ -158,7 +158,7 @@ No. Il calcolo avviene nel tuo browser e nessun dato viene inviato.
 
 ## Dati aperti e link al risultato
 
-I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json](dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&morale=med](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&morale=med).
+I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&morale=med](https://sinistropro.it/strumenti/calcolo-danno-biologico-tun/?punti=20&eta=40&morale=med).
 
 - `punti` punti di invalidità, da 10 a 100
 - `eta` età, da 1 a 100

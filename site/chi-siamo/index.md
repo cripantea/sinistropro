@@ -39,7 +39,7 @@ Aggiornato il 10 dicembre 2026 · di Luca Pantea, SinistroPro
 | Email | [luca@fusionsoft.it](mailto:luca@fusionsoft.it) |
 | Telefono | 0331 109 6493 |
 | WhatsApp | +39 351 451 4462 |
-| Sito dell'azienda | [fusionsoft.it](https://fusionsoft.it) |
+| Sito dell'azienda | [fusionsoft.it](https://fusionsoft.it/) |
 
 ## Contatti
 

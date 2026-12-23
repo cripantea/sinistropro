@@ -13,7 +13,7 @@ Lesioni lievi da incidente stradale, da 0 a 9 punti di invalidità. Inserisci et
 
 **Risposta rapida.** Nel 2026 il primo punto di invalidità per lesioni lievi da incidente stradale vale **988,45 €** e un giorno di invalidità temporanea totale **57,64 €** (DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026, in vigore da aprile 2026). Un colpo di frusta con 2 punti a 40 anni vale **1.848,40 €** di danno permanente, a cui si aggiunge la temporanea.
 
-Calcolatore offerto da **SinistroPro**, il software per gestire i sinistriValori aggiornati al 22/12/2026 · DM 20 luglio 2026
+Calcolatore offerto da **SinistroPro**, il software per gestire i sinistri Valori aggiornati al 22/12/2026 · DM 20 luglio 2026
 
 **Calcolo danno biologico micropermanenti**Calcolatore offerto da [SinistroPro](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?utm_source=widget&utm_medium=embed&utm_campaign=calcolo-danno-biologico-micropermanenti)
 
@@ -21,13 +21,13 @@ Stima del risarcimento
 
 —
 
-Danno biologico permanente**—**
+Danno biologico permanente **—**
 
-Danno biologico temporaneo**—**
+Danno biologico temporaneo **—**
 
-Aumento per personalizzazione**—**
+Aumento per personalizzazione **—**
 
-Spese mediche**—**
+Spese mediche **—**
 
 Formula dell'art. 139 CdA: primo punto 988,45 € × coefficiente per i punti × riduzione per età × punti; temporanea 57,64 € al giorno × percentuale. Valori del DM MIMIT 20/07/2026 (GU n. 173 del 28/07/2026), in vigore da aprile 2026. Sono esclusi danno patrimoniale diverso dalle spese, rivalutazione e interessi.
 
@@ -35,7 +35,7 @@ Stima indicativa: non sostituisce la valutazione di un professionista o del medi
 
 Calcolato con [SinistroPro.it](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/)
 
-Valori aggiornati al 22 dicembre 2026 · DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026 · [dati in JSON](dati.json)
+Valori aggiornati al 22 dicembre 2026 · DM MIMIT 20 luglio 2026, GU Serie Generale n. 173 del 28/07/2026 · [dati in JSON](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json)
 
 ## Come si calcola il danno da micropermanenti
 
@@ -85,15 +85,15 @@ Totale 4.393,61 €
 
 | Punti | Coeff. | 20 anni | 30 anni | 40 anni | 50 anni | 60 anni | 70 anni | 80 anni |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 punto | 1 | [939,03 €](1-punto-20-anni/) | [889,61 €](1-punto-30-anni/) | [840,18 €](1-punto-40-anni/) | [790,76 €](1-punto-50-anni/) | [741,34 €](1-punto-60-anni/) | [691,92 €](1-punto-70-anni/) | [642,49 €](1-punto-80-anni/) |
-| 2 punti | 1,1 | [2.065,86 €](2-punti-20-anni/) | [1.957,13 €](2-punti-30-anni/) | [1.848,40 €](2-punti-40-anni/) | [1.739,67 €](2-punti-50-anni/) | [1.630,94 €](2-punti-60-anni/) | [1.522,21 €](2-punti-70-anni/) | [1.413,48 €](2-punti-80-anni/) |
-| 3 punti | 1,2 | [3.380,50 €](3-punti-20-anni/) | [3.202,58 €](3-punti-30-anni/) | [3.024,66 €](3-punti-40-anni/) | [2.846,74 €](3-punti-50-anni/) | [2.668,82 €](3-punti-60-anni/) | [2.490,89 €](3-punti-70-anni/) | [2.312,97 €](3-punti-80-anni/) |
-| 4 punti | 1,3 | [4.882,94 €](4-punti-20-anni/) | [4.625,95 €](4-punti-30-anni/) | [4.368,95 €](4-punti-40-anni/) | [4.111,95 €](4-punti-50-anni/) | [3.854,96 €](4-punti-60-anni/) | [3.597,96 €](4-punti-70-anni/) | [3.340,96 €](4-punti-80-anni/) |
-| 5 punti | 1,5 | [7.042,71 €](5-punti-20-anni/) | [6.672,04 €](5-punti-30-anni/) | [6.301,37 €](5-punti-40-anni/) | [5.930,70 €](5-punti-50-anni/) | [5.560,03 €](5-punti-60-anni/) | [5.189,36 €](5-punti-70-anni/) | [4.818,69 €](5-punti-80-anni/) |
-| 6 punti | 1,7 | [9.578,08 €](6-punti-20-anni/) | [9.073,97 €](6-punti-30-anni/) | [8.569,86 €](6-punti-40-anni/) | [8.065,75 €](6-punti-50-anni/) | [7.561,64 €](6-punti-60-anni/) | [7.057,53 €](6-punti-70-anni/) | [6.553,42 €](6-punti-80-anni/) |
-| 7 punti | 1,9 | [12.489,07 €](7-punti-20-anni/) | [11.831,75 €](7-punti-30-anni/) | [11.174,43 €](7-punti-40-anni/) | [10.517,11 €](7-punti-50-anni/) | [9.859,79 €](7-punti-60-anni/) | [9.202,47 €](7-punti-70-anni/) | [8.545,15 €](7-punti-80-anni/) |
-| 8 punti | 2,1 | [15.775,66 €](8-punti-20-anni/) | [14.945,36 €](8-punti-30-anni/) | [14.115,07 €](8-punti-40-anni/) | [13.284,77 €](8-punti-50-anni/) | [12.454,47 €](8-punti-60-anni/) | [11.624,17 €](8-punti-70-anni/) | [10.793,87 €](8-punti-80-anni/) |
-| 9 punti | 2,3 | [19.437,87 €](9-punti-20-anni/) | [18.414,82 €](9-punti-30-anni/) | [17.391,78 €](9-punti-40-anni/) | [16.368,73 €](9-punti-50-anni/) | [15.345,69 €](9-punti-60-anni/) | [14.322,64 €](9-punti-70-anni/) | [13.299,59 €](9-punti-80-anni/) |
+| 1 punto | 1 | [939,03 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-20-anni/) | [889,61 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-30-anni/) | [840,18 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-40-anni/) | [790,76 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-50-anni/) | [741,34 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-60-anni/) | [691,92 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-70-anni/) | [642,49 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/1-punto-80-anni/) |
+| 2 punti | 1,1 | [2.065,86 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-20-anni/) | [1.957,13 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-30-anni/) | [1.848,40 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-40-anni/) | [1.739,67 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-50-anni/) | [1.630,94 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-60-anni/) | [1.522,21 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-70-anni/) | [1.413,48 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/2-punti-80-anni/) |
+| 3 punti | 1,2 | [3.380,50 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-20-anni/) | [3.202,58 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-30-anni/) | [3.024,66 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-40-anni/) | [2.846,74 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-50-anni/) | [2.668,82 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-60-anni/) | [2.490,89 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-70-anni/) | [2.312,97 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/3-punti-80-anni/) |
+| 4 punti | 1,3 | [4.882,94 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-20-anni/) | [4.625,95 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-30-anni/) | [4.368,95 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-40-anni/) | [4.111,95 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-50-anni/) | [3.854,96 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-60-anni/) | [3.597,96 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-70-anni/) | [3.340,96 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/4-punti-80-anni/) |
+| 5 punti | 1,5 | [7.042,71 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-20-anni/) | [6.672,04 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-30-anni/) | [6.301,37 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-40-anni/) | [5.930,70 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-50-anni/) | [5.560,03 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-60-anni/) | [5.189,36 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-70-anni/) | [4.818,69 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/5-punti-80-anni/) |
+| 6 punti | 1,7 | [9.578,08 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-20-anni/) | [9.073,97 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-30-anni/) | [8.569,86 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-40-anni/) | [8.065,75 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-50-anni/) | [7.561,64 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-60-anni/) | [7.057,53 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-70-anni/) | [6.553,42 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/6-punti-80-anni/) |
+| 7 punti | 1,9 | [12.489,07 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-20-anni/) | [11.831,75 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-30-anni/) | [11.174,43 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-40-anni/) | [10.517,11 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-50-anni/) | [9.859,79 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-60-anni/) | [9.202,47 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-70-anni/) | [8.545,15 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/7-punti-80-anni/) |
+| 8 punti | 2,1 | [15.775,66 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-20-anni/) | [14.945,36 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-30-anni/) | [14.115,07 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-40-anni/) | [13.284,77 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-50-anni/) | [12.454,47 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-60-anni/) | [11.624,17 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-70-anni/) | [10.793,87 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/8-punti-80-anni/) |
+| 9 punti | 2,3 | [19.437,87 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-20-anni/) | [18.414,82 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-30-anni/) | [17.391,78 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-40-anni/) | [16.368,73 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-50-anni/) | [15.345,69 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-60-anni/) | [14.322,64 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-70-anni/) | [13.299,59 €](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/9-punti-80-anni/) |
 
 Ogni importo apre la pagina con il calcolo passo per passo.
 
@@ -160,7 +160,7 @@ Sì, gratis: copia il codice nella sezione «Mettilo sul tuo sito». Il calcolat
 
 ## Dati aperti e link al risultato
 
-I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json](dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_50=20](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_50=20).
+I valori ufficiali usati dal calcolatore sono anche in formato JSON, con fonte, decreto e data: [https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/dati.json). Per condividere un calcolo usa «Copia link al risultato» oppure componi l'indirizzo con i parametri, per esempio [/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_50=20](https://sinistropro.it/strumenti/calcolo-danno-biologico-micropermanenti/?punti=2&eta=40&giorni_100=10&giorni_50=20).
 
 - `punti` punti di invalidità permanente, da 0 a 9
 - `eta` età alla data del sinistro
