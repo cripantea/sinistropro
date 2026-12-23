@@ -78,7 +78,11 @@
             </span>
           </button>
           <div v-if="aperto === m.id" class="px-5 pb-4">
-            <div v-if="m.bodyHtml" class="email-body text-sm text-gray-800 leading-relaxed break-words border-l-2 border-gray-200 pl-3" v-html="m.bodyHtml" />
+<p v-if="immaginiEsterne(m.bodyHtml) && !mostraImmagini[m.id]" class="mb-2 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between gap-3">
+                <span>Immagini esterne bloccate, così chi scrive non sa quando aprite l'email.</span>
+                <button type="button" class="font-semibold text-indigo-700 hover:underline shrink-0" @click="mostraImmagini[m.id] = true">Mostra immagini</button>
+              </p>
+              <div v-if="m.bodyHtml" class="email-body text-sm text-gray-800 leading-relaxed break-words border-l-2 border-gray-200 pl-3" v-html="htmlEmail(m.bodyHtml, !!mostraImmagini[m.id])" />
             <p v-else class="text-sm text-gray-800 whitespace-pre-wrap break-words border-l-2 border-gray-200 pl-3">{{ m.bodyText }}</p>
             <div v-if="m.attachments.some((a) => !a.inline)" class="flex flex-wrap gap-2 mt-3">
               <button v-for="a in m.attachments.filter((x) => !x.inline)" :key="a.id" type="button" @click="scarica(a.id)"
@@ -99,6 +103,8 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
+import { htmlEmail, immaginiEsterne } from '@/immaginiEmail'
+const mostraImmagini = reactive<Record<number, boolean>>({})
 import axios from 'axios'
 import { Link } from '@inertiajs/vue3'
 import AllegatiEmail from '@/Components/Email/AllegatiEmail.vue'

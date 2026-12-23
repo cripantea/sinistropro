@@ -65,7 +65,11 @@
 
             <!-- Testo -->
             <div class="px-4 py-3">
-              <div v-if="m.bodyHtml" class="email-body text-sm text-gray-800 leading-relaxed break-words" v-html="m.bodyHtml" />
+<p v-if="immaginiEsterne(m.bodyHtml) && !mostraImmagini[m.id]" class="mb-2 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between gap-3">
+                <span>Immagini esterne bloccate, così chi scrive non sa quando aprite l'email.</span>
+                <button type="button" class="font-semibold text-indigo-700 hover:underline shrink-0" @click="mostraImmagini[m.id] = true">Mostra immagini</button>
+              </p>
+              <div v-if="m.bodyHtml" class="email-body text-sm text-gray-800 leading-relaxed break-words" v-html="htmlEmail(m.bodyHtml, !!mostraImmagini[m.id])" />
               <p v-else-if="m.bodyText" class="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap break-words">{{ m.bodyText }}</p>
               <p v-else class="text-sm text-gray-400 italic">Email senza testo.</p>
             </div>
@@ -139,7 +143,9 @@
 <script setup lang="ts">
 import CollegaSinistro from '@/Components/Email/CollegaSinistro.vue'
 import type { SinistroBreve } from '@/Components/Email/CollegaSinistro.vue'
-import { nextTick, ref, watch } from 'vue'
+import { nextTick, reactive, ref, watch } from 'vue'
+import { htmlEmail, immaginiEsterne } from '@/immaginiEmail'
+const mostraImmagini = reactive<Record<number, boolean>>({})
 import AllegatiEmail from '@/Components/Email/AllegatiEmail.vue'
 import SceltaFirma from '@/Components/Email/SceltaFirma.vue'
 import type { StatoFirme } from '@/Components/Email/GestioneFirme.vue'
